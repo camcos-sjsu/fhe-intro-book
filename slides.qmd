@@ -44,9 +44,9 @@ format:
 
 ## Rank-Based Sorting
 
-## Optimization and Differences
+## Comparison
 
-## Optimization and Differences
+## Comparison
 
 ## Performance Results
 
