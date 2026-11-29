@@ -36,11 +36,21 @@ format:
 
 <!-- Nazeem and Kei -->
 
-## Sorting
+## Initialization
+
+## Initialization
+
+## Article by Mazzone et al.
 
 ## Rank-Based Sorting
 
-## Sorting Results
+## Optimization and Differences
+
+## Optimization and Differences
+
+## Performance Results
+
+## Applications
 
 # Discrete Methods
 
@@ -52,17 +62,21 @@ format:
 
 ## Using Function Structure
 
+```{=html}
 <!-- Ren
 # Additional Topic
 
 ## Topic Title
 -->
+```
 
+```{=html}
 <!-- Ulla or Kevin
 # Applications
 
 ## Applications
 -->
+```
 
 # Conclusion
 
@@ -70,8 +84,10 @@ format:
 
 ## Summary and Future Research
 
+```{=html}
 <!-- Dwyer
 ## Reflections
 -->
+```
 
 ## Questions?
