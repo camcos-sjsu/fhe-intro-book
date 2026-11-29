@@ -6,6 +6,8 @@ book:
   author: "camcos-sjsu"
   date: last-modified
   date-format: iso
+  search: true
+  downloads: [pdf, epub]
   cover-image: cover.png
   cover-image-alt:
     An isometric grid background with a black box at center designed by san-dsgns. 
