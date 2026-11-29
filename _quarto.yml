@@ -2,15 +2,22 @@ project:
   type: book
 
 book:
-  title: "fhe-intro-book"
-  author: "camcos-sjsu"
+  title: "Introduction to FHE in CKKS"
+  author: "CAMCOS"
+  
   date: last-modified
   date-format: iso
   search: true
+  reader-mode: true
   downloads: [pdf, epub]
+  
   cover-image: cover.png
   cover-image-alt:
-    An isometric grid background with a black box at center designed by san-dsgns. 
+    "An isometric grid background with a black box at center created by by san-dsgns."
+  favicon: camcos-logo.png
+  site-url: https://camcos-sjsu.github.io/fhe-intro-book/
+  repo-url: https://github.com/camcos-sjsu/fhe-intro-book
+  
   chapters:
     - index.qmd
     - part: intro.qmd
@@ -86,10 +93,11 @@ format:
       dark: darkly
       light: flatly
     css: styles.css
-    toc: true
+
   pdf:
     pdf-engine: xelatex
-#    documentclass: book
+    documentclass: scrbook
+    cover-image: cover.png
 #    pdf-standard: ua-2
 
 # store any code computations 
