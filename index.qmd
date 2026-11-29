@@ -1,3 +1,1 @@
-# Cover / Title Page {.unnumbered}
-
-**NOTE** From the Monday meeting: Perhaps we make this a homepage of sorts, with graphics and something from the team
+# Cover {.unnumbered}
