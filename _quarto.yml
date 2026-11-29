@@ -14,7 +14,7 @@ book:
   cover-image: cover.png
   cover-image-alt:
     "An isometric grid background with a black box at center created by by san-dsgns."
-  favicon: camcos-logo.png
+  favicon: cover.png
   site-url: https://camcos-sjsu.github.io/fhe-intro-book/
   repo-url: https://github.com/camcos-sjsu/fhe-intro-book
   
@@ -97,7 +97,8 @@ format:
   pdf:
     pdf-engine: xelatex
     documentclass: scrbook
-    cover-image: cover.png
+    header-incldues: 
+      \titlehead{\includegraphics{cover.png}}
 #    pdf-standard: ua-2
 
 # store any code computations 
