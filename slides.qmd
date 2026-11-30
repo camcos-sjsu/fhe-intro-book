@@ -56,11 +56,48 @@ format:
 
 <!-- Sam -->
 
-## Modular Arithmetic and Roots of Unity
+## Computing with roots of unity in CKKS
+
+Suppose our data consists of integers modulo $n$. We can encode each integer
+$a$ as $\zeta^a$, where $\zeta = e^{2\pi i/n}$.
+
+With this encoding, one multiplication gives us modular addition:
+
+$$
+\zeta^a \cdot \zeta^b = \zeta^{a+b}.
+$$
+
+Can we use roots of unity to make other operations cheaper too?
 
 ## Lookup Tables
 
-## Using Function Structure
+Given $\zeta^a$ and $\zeta^b$, we want to compute $\zeta^{ab}$.
+
+Since there are only finitely many input pairs, we can interpolate
+a polynomial $P$ that agrees with the multiplication table:
+
+$$
+P(\zeta^a,\zeta^b)=\zeta^{ab}
+\qquad \text{for all } a,b\in\{0,\ldots,n-1\}.
+$$
+
+We construct $P$ ahead of time in plain text and evaluate it on the encrypted inputs.
+
+## Using symmetry in the multiplication table
+
+Let $u=\zeta^a$ and $v=\zeta^b$. Swapping $a$ and $b$ gives the same
+product, so the terms $u^2v$ and $uv^2$ have the same coefficient
+in our interpolation polynomial.
+
+We can group them:
+$$
+u^2v + uv^2 = uv(u+v).
+$$
+
+Suppose we've already computed $u^2$, $v^2$, and $uv$.
+
+- **Separately:** $u^2 \cdot v$ and $u \cdot v^2$ take two more multiplications.
+- **Grouped:** $uv \cdot (u+v)$ takes one more multiplication.
 
 ```{=html}
 <!-- Ren
