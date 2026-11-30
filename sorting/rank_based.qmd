@@ -35,15 +35,15 @@ First, we need to find the overall order statistics of each element. To find whi
 
 To determine the rank of a vector:
 
-1.  Perform $REPL(v) = A$ to replicate the row vector of n elements into a matrix of n x n.
+1.  Perform $repl(v) = A$ to replicate the row vector of n elements into a matrix of n x n.
 
-2.  $CMP(A, A^T)$ to compare the replicated matrix with its transpose
+2.  $cmp(A, A^T)$ to compare the replicated matrix with its transpose
 
     -   To do so, we will take the difference between the two matrices to output a matrix of -1, 0, 1 values: $A - A^T = M$
 
 3.  Let $M = sign(M)$ isolating the positive values to create a matrix of just 0 and 1
 
-4.  $R = SUM(M)$ by summing either the columns or rows depending on the initial difference matrix, we will have a final output of the statistic rank from 0 to n-1
+4.  $R = sum(M)$ by summing either the columns or rows depending on the initial difference matrix, we will have a final output of the statistic rank from 0 to n-1
 
 5.  $R = R + 1$ by adding 1 to each element in R, we will end with a vector of ranks 1 to n
 
@@ -53,13 +53,13 @@ The example below works through $x = [30, 10, 40, 20]$, following the value $30$
 \newcommand{\focus}[1]{\textcolor[RGB]{230,159,0}{\mathbf{#1}}}
 ```
 
-::: {.content-visible when-format="html"}
-::: {.hidden}
+:::: {.content-visible when-format="html"}
+::: hidden
 $$
 \newcommand{\focus}[1]{\textcolor[RGB]{230,159,0}{\mathbf{#1}}}
 $$
 :::
-:::
+::::
 
 $$
 \overset{\displaystyle A}{\begin{bmatrix}
@@ -123,9 +123,9 @@ To sort a vector of degree n, we need the following:
 
 The process goes as follows:
 
-1.  $C = IND( A - B )$ to set all elements that are 0 to value 1 with rest being 0
+1.  $C = ind( A - B )$ to set all elements that are 0 to value 1 with rest being 0
 2.  Take the product of our replicated matrix and the indicator matrix $P = C * X$
-3.  Sum the rows $f = SUM(P)$
+3.  Sum the rows $f = sum(P)$
 4.  By transposing our final matrix, we will then end with a sorted row vector $f$
 
 The example below continues $x = [30, 10, 40, 20]$ with the ranks $[3, 1, 4, 2]$ found above, following the value $30$ in orange. Here the matrix of replicated ranks plays the role of $A$ in step 1, $B$ has row $i$ filled with $i$, and the replicated input is the $A$ of step 2, written $X$ to keep them apart.
@@ -153,7 +153,7 @@ $$
 \end{bmatrix}}
 $$
 
-**Step 1.** Subtracting $B$ from $A$ gives $0$ exactly where the rank in column $j$ equals the row number $i$, and $\mathrm{IND}$ turns those zeros into $1$s. Each row of $C$ marks the one input whose rank is that row number, and $30$ (rank $3$) is marked in row $3$.
+**Step 1.** Subtracting $B$ from $A$ gives $0$ exactly where the rank in column $j$ equals the row number $i$, and $\mathrm{ind}$ turns those zeros into $1$s. Each row of $C$ marks the one input whose rank is that row number, and $30$ (rank $3$) is marked in row $3$.
 
 $$
 \overset{\displaystyle C}{\begin{bmatrix}
@@ -187,7 +187,6 @@ $$
 
 **Step 2.** The entrywise product $P = C * X$ keeps one input per row. Summing each row of $P$ gives $f = [10, 20, 30, 40]$, and transposing it gives the sorted row vector, with $30$ landing in position $3$, its rank.
 
-
 ### Ties
 
 When a given vector includes non distinct elements, we will have to perform a tie correction.
@@ -202,13 +201,13 @@ To do so:
 
 1.  We will first create an equality matrix by comparing the replicated matrix and it's transpose outputting 1 if the index is equal and 0 else.
 
-    $M1 = EQ( A, A^T)$
+    $M1 = eq( A, A^T)$
 
 2.  Multiply M1 with a upper triangular matrix to convert the tie elements into two distinct elements
 
     $M2 = M1 * U$
 
-3.  $s1 = SUM(M1)$ and $s2 = SUM(M2)$
+3.  $s1 = sum(M1)$ and $s2 = sum(M2)$
 
 4.  $O=s1-s2$
 
