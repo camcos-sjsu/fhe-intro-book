@@ -14,6 +14,8 @@ format:
       text: |
         \setbeamertemplate{navigation symbols}{}
         \setbeamertemplate{footline}[frame number]
+        \usepackage{xcolor}
+        \newcommand{\focus}[1]{\textcolor{red}{#1}}
 ---
 
 # Introduction
@@ -42,13 +44,167 @@ format:
 
 ## Article by Mazzone et al.
 
+\Large
+
+::: {.incremental}
+- Application of statistical ranks to sorting
+- Why?
+  - A "good swap" is computational heavy
+  - Rank-based sorting applies simple techniques integrated in FHE (addition,     multiplication, rotation)
+:::
+
+
 ## Rank-Based Sorting
+::: {.incremental}
+$$
+\overset{\displaystyle A}{\begin{bmatrix}
+\focus{30} & 10 & 40 & 20 \\
+\focus{30} & 10 & 40 & 20 \\
+\focus{30} & 10 & 40 & 20 \\
+\focus{30} & 10 & 40 & 20
+\end{bmatrix}}
+-
+\overset{\displaystyle A^T}{\begin{bmatrix}
+\focus{30} & \focus{30} & \focus{30} & \focus{30} \\
+10 & 10 & 10 & 10 \\
+40 & 40 & 40 & 40 \\
+20 & 20 & 20 & 20
+\end{bmatrix}}
+=
+\overset{\displaystyle M}{\begin{bmatrix}
+\focus{0} & -20 & 10 & -10 \\
+\focus{20} & 0 & 30 & 10 \\
+\focus{-10} & -30 & 0 & -20 \\
+\focus{10} & -10 & 20 & 0
+\end{bmatrix}}
+$$
+\pause
+
+$$
+\overset{\displaystyle \mathrm{sign}(M)}{\begin{bmatrix}
+\focus{0} & 0 & 1 & 0 \\
+\focus{1} & 0 & 1 & 1 \\
+\focus{0} & 0 & 0 & 0 \\
+\focus{1} & 0 & 1 & 0
+\end{bmatrix}}
+\xrightarrow{\text{SUM}}
+\overset{\displaystyle R}{\begin{bmatrix}
+\focus{2} \\
+0 \\
+3 \\
+1
+\end{bmatrix}}
+\xrightarrow{+1}
+\overset{\displaystyle R + 1}{\begin{bmatrix}
+\focus{3} \\
+1 \\
+4 \\
+2
+\end{bmatrix}}
+$$ 
+:::
 
 ## Comparison
+
+:::{.incremental}
+
+- 
+
+:::
 
 ## Comparison
 
 ## Performance Results
+
+## Roots of Unity in Sort
+```{r}
+#| label: fig-roots-of-unity
+#| echo: false
+#| warning: false
+#| message: false
+#| fig-align: center
+#| fig-width: 9
+#| fig-height: 4.6
+#| dev.args: !expr list(bg = "transparent")
+#| fig-cap: "Modular addition on the unit circle for $N = 7$. Rotating by $4$ steps (orange) and then $5$ steps (blue) lands on $\\zeta^2$ (green), since $4 + 5 \\equiv 2 \\pmod 7$."
+#| fig-alt: "A unit circle with seven evenly spaced points labeled zeta to the 0 through zeta to the 6, counterclockwise from the right. An orange arc rotates four steps from zeta to the 0 to zeta to the 4. A blue arc continues five more steps, passing zeta to the 0 again, and ends at the angle of zeta to the 2, which is marked in green."
+
+library(ggplot2)
+
+N <- 7
+k <- 4
+l <- 5
+result <- (k + l) %% N
+stopifnot(Mod(exp(2i * pi * k / N) * exp(2i * pi * l / N) - exp(2i * pi * result / N)) < 1e-12)
+
+angle <- function(step) 2 * pi * step / N
+arc <- function(from, to, r) {
+  a <- seq(angle(from), angle(to), length.out = 200)
+  data.frame(x = r * cos(a), y = r * sin(a))
+}
+
+neutral <- "grey50"
+colors <- c(neutral = neutral, k = "#E69F00", l = "#56B4E9", result = "#009E73")
+
+points <- data.frame(step = 0:(N - 1), role = "neutral")
+points$role[points$step == k] <- "k"
+points$role[points$step == l] <- "l"
+points$role[points$step == result] <- "result"
+points$x <- cos(angle(points$step))
+points$y <- sin(angle(points$step))
+points$label <- ifelse(
+  points$role == "neutral",
+  paste0("zeta^", points$step),
+  paste0("bold(zeta^", points$step, ")")
+)
+
+circle <- arc(0, N, 1)
+arc_k <- arc(0, k, 0.8)
+arc_l <- arc(k, k + l, 0.62)
+
+ggplot() +
+  geom_path(data = circle, aes(x = x, y = y), color = neutral, linewidth = 0.4) +
+  geom_segment(
+    aes(
+      x = 0.62 * cos(angle(result)), y = 0.62 * sin(angle(result)),
+      xend = cos(angle(result)), yend = sin(angle(result))
+    ),
+    color = colors[["result"]], linewidth = 0.6, linetype = "dashed"
+  ) +
+  geom_path(
+    data = arc_k, aes(x = x, y = y),
+    color = colors[["k"]], linewidth = 0.9,
+    arrow = arrow(length = unit(0.1, "inches"), type = "closed")
+  ) +
+  geom_path(
+    data = arc_l, aes(x = x, y = y),
+    color = colors[["l"]], linewidth = 0.9,
+    arrow = arrow(length = unit(0.1, "inches"), type = "closed")
+  ) +
+  geom_point(data = points, aes(x = x, y = y, color = role), size = 3) +
+  geom_text(
+    data = points,
+    aes(x = 1.2 * x, y = 1.2 * y, label = label, color = role),
+    parse = TRUE, size = 7
+  ) +
+  annotate(
+    "text",
+    x = 0, y = 0.12, label = "4 steps",
+    color = colors[["k"]], size = 5, fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 0, y = -0.12, label = "5 steps",
+    color = colors[["l"]], size = 5, fontface = "bold"
+  ) +
+  scale_color_manual(values = colors, guide = "none") +
+  coord_fixed(xlim = c(-1.3, 1.3), ylim = c(-1.25, 1.25), clip = "off") +
+  theme_void() +
+  theme(
+    plot.background = element_rect(fill = "transparent", color = NA),
+    panel.background = element_rect(fill = "transparent", color = NA)
+  )
+```
 
 ## Applications
 
