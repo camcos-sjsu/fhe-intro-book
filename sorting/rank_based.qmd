@@ -9,25 +9,25 @@ With CKKS’s addition, multiplication, and rotation, we can evaluate a sorting 
 
 ### Methods
 
-To understand the process of the rank-based sorting, we will need the following methods. The methods will be followed with either L or R to signify left and right:
+To understand the process of the rank-based sorting, we will need the following methods:
 
--   CMP (Comparison)
+- $cmp$ (Comparison)
 
--   IND (Indicator)
+- $ind$ (Indicator)
 
--   SUM
+- $sum$
 
--   REPL (Replicate)
+- $repl$ (Replicate)
 
--   RANK
+- $rank$
 
--   EQ (Equality)
+- $eq$ (Equality)
 
 ### Assumption
 
 Before conducting the sort, we need to take care of one main assumption.
 
--   All elements in the vector are distinct, unless we consider tie corrections
+- All elements in the vector are distinct, unless we consider tie corrections
 
 ### Rank
 
@@ -39,7 +39,7 @@ To determine the rank of a vector:
 
 2.  $cmp(A, A^T)$ to compare the replicated matrix with its transpose
 
-    -   To do so, we will take the difference between the two matrices to output a matrix of -1, 0, 1 values: $A - A^T = M$
+    - To do so, we will take the difference between the two matrices to output a matrix of -1, 0, 1 values: $A - A^T = M$
 
 3.  Let $M = sign(M)$ isolating the positive values to create a matrix of just 0 and 1
 
@@ -115,11 +115,11 @@ $$
 
 To sort a vector of degree n, we need the following:
 
--   A matrix of replicated rows of our input (Matrix X)
+- A matrix of replicated rows of our input (Matrix X)
 
--   A matrix of replicated rank row vectors (Matrix A)
+- A matrix of replicated rank row vectors (Matrix A)
 
--   A plain text constant matrix with all elements in each row being one singular number from 1 to n (Matrix B)
+- A plain text constant matrix with all elements in each row being one singular number from 1 to n (Matrix B)
 
 The process goes as follows:
 
@@ -193,9 +193,9 @@ When a given vector includes non distinct elements, we will have to perform a ti
 
 To do so, we will need the following:
 
--   A matrix of replicated rows of our input: A
+- A matrix of replicated rows of our input: A
 
--   An upper triangular matrix U
+- An upper triangular matrix U
 
 To do so:
 
@@ -211,7 +211,7 @@ To do so:
 
 4.  $O=s1-s2$
 
-    -   This final vector will have offset values of only 1 and 0.
+    - This final vector will have offset values of only 1 and 0.
 
 5.  $t = R + O$ where $t$ will be our final rank vector by conducting the sum of the original ranks and the offset
 
