@@ -12,26 +12,32 @@ $P(x_1), P(x_2),\dots,P(x_n)$.
 
 The **Shannon entropy** is defined as
 
-
 $$H(x):=-\sum_{i=1}^nP(x_i)\log P(x_i),$$
 
 where $P(x_i)$ represents the probability of each outcome $x_i$.
 
-First, commenting on the input: 1. Shannon entropy only works on a
-probability distribution, so all the input must be non-negative and add
-up to 1. 2. For sake of focus, we will assume that *this is already
-solved.* 3. Otherwise, this seems to be a routine case of a
-"normalization step" where each user input is divided by their sum,
-which is a combination of a **sum** and a **division** of the form 
+First, commenting on the input:
+
+1\. Shannon entropy only works on a probability distribution, so all the
+input must be non-negative and add up to 1.
+
+2\. For sake of focus, we will assume that *this is already solved.* 3.
+Otherwise, this seems to be a routine case of a "normalization step"
+where each user input is divided by their sum, which is a combination of
+a **sum** and a **division** of the form
 $$ P(x_i)=\frac{x_i}{\sum_{j=1}^{n} x_j}. $$
 
 We should then end up with a vector $x = (P(x_1), \ldots, P(x_n))$.
 
 Now, we need the logarithms of the probabilities. These can also be done
 in various ways; when applicable, we black-box the details, deferring to
-previous sections: 1. we can use a Taylor series approximation, centered
-necessarily away from $0$. 2. we can have the user simply give the
-$\log(x_i)$ as part of their input.
+previous sections:
+
+1.  We can use a Taylor series approximation, centered necessarily away
+    from $0$.
+
+2.  We can have the user simply give the $\log(x_i)$ as part of their
+    input.
 
 In any case, we should end up with a vector $l$ with each
 $l_i = \log(P(x_i))$.
