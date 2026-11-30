@@ -767,13 +767,13 @@ window.Quarto = {
 <p>First, we need to find the overall order statistics of each element. To find which element is in the “k-th” place, we need to start with the rank function. The rank will allow us to determine which element should be in the i’th position for our sort.</p>
 <p>To determine the rank of a vector:</p>
 <ol type="1">
-<li><p>Perform <span class="math inline">\(REPL(v) = A\)</span> to replicate the row vector of n elements into a matrix of n x n.</p></li>
-<li><p><span class="math inline">\(CMP(A, A^T)\)</span> to compare the replicated matrix with its transpose</p>
+<li><p>Perform <span class="math inline">\(repl(v) = A\)</span> to replicate the row vector of n elements into a matrix of n x n.</p></li>
+<li><p><span class="math inline">\(cmp(A, A^T)\)</span> to compare the replicated matrix with its transpose</p>
 <ul>
 <li>To do so, we will take the difference between the two matrices to output a matrix of -1, 0, 1 values: <span class="math inline">\(A - A^T = M\)</span></li>
 </ul></li>
 <li><p>Let <span class="math inline">\(M = sign(M)\)</span> isolating the positive values to create a matrix of just 0 and 1</p></li>
-<li><p><span class="math inline">\(R = SUM(M)\)</span> by summing either the columns or rows depending on the initial difference matrix, we will have a final output of the statistic rank from 0 to n-1</p></li>
+<li><p><span class="math inline">\(R = sum(M)\)</span> by summing either the columns or rows depending on the initial difference matrix, we will have a final output of the statistic rank from 0 to n-1</p></li>
 <li><p><span class="math inline">\(R = R + 1\)</span> by adding 1 to each element in R, we will end with a vector of ranks 1 to n</p></li>
 </ol>
 <p>The example below works through <span class="math inline">\(x = [30, 10, 40, 20]\)</span>, following the value <span class="math inline">\(30\)</span> in orange.</p>
@@ -839,9 +839,9 @@ window.Quarto = {
 </ul>
 <p>The process goes as follows:</p>
 <ol type="1">
-<li><span class="math inline">\(C = IND( A - B )\)</span> to set all elements that are 0 to value 1 with rest being 0</li>
+<li><span class="math inline">\(C = ind( A - B )\)</span> to set all elements that are 0 to value 1 with rest being 0</li>
 <li>Take the product of our replicated matrix and the indicator matrix <span class="math inline">\(P = C * X\)</span></li>
-<li>Sum the rows <span class="math inline">\(f = SUM(P)\)</span></li>
+<li>Sum the rows <span class="math inline">\(f = sum(P)\)</span></li>
 <li>By transposing our final matrix, we will then end with a sorted row vector <span class="math inline">\(f\)</span></li>
 </ol>
 <p>The example below continues <span class="math inline">\(x = [30, 10, 40, 20]\)</span> with the ranks <span class="math inline">\([3, 1, 4, 2]\)</span> found above, following the value <span class="math inline">\(30\)</span> in orange. Here the matrix of replicated ranks plays the role of <span class="math inline">\(A\)</span> in step 1, <span class="math inline">\(B\)</span> has row <span class="math inline">\(i\)</span> filled with <span class="math inline">\(i\)</span>, and the replicated input is the <span class="math inline">\(A\)</span> of step 2, written <span class="math inline">\(X\)</span> to keep them apart.</p>
@@ -867,7 +867,7 @@ window.Quarto = {
 \focus{0} &amp; 0 &amp; 1 &amp; 0
 \end{bmatrix}}
 \]</span></p>
-<p><strong>Step 1.</strong> Subtracting <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> gives <span class="math inline">\(0\)</span> exactly where the rank in column <span class="math inline">\(j\)</span> equals the row number <span class="math inline">\(i\)</span>, and <span class="math inline">\(\mathrm{IND}\)</span> turns those zeros into <span class="math inline">\(1\)</span>s. Each row of <span class="math inline">\(C\)</span> marks the one input whose rank is that row number, and <span class="math inline">\(30\)</span> (rank <span class="math inline">\(3\)</span>) is marked in row <span class="math inline">\(3\)</span>.</p>
+<p><strong>Step 1.</strong> Subtracting <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> gives <span class="math inline">\(0\)</span> exactly where the rank in column <span class="math inline">\(j\)</span> equals the row number <span class="math inline">\(i\)</span>, and <span class="math inline">\(\mathrm{ind}\)</span> turns those zeros into <span class="math inline">\(1\)</span>s. Each row of <span class="math inline">\(C\)</span> marks the one input whose rank is that row number, and <span class="math inline">\(30\)</span> (rank <span class="math inline">\(3\)</span>) is marked in row <span class="math inline">\(3\)</span>.</p>
 <p><span class="math display">\[
 \overset{\displaystyle C}{\begin{bmatrix}
 \focus{0} &amp; 1 &amp; 0 &amp; 0 \\
@@ -910,10 +910,10 @@ window.Quarto = {
 <p>To do so:</p>
 <ol type="1">
 <li><p>We will first create an equality matrix by comparing the replicated matrix and it’s transpose outputting 1 if the index is equal and 0 else.</p>
-<p><span class="math inline">\(M1 = EQ( A, A^T)\)</span></p></li>
+<p><span class="math inline">\(M1 = eq( A, A^T)\)</span></p></li>
 <li><p>Multiply M1 with a upper triangular matrix to convert the tie elements into two distinct elements</p>
 <p><span class="math inline">\(M2 = M1 * U\)</span></p></li>
-<li><p><span class="math inline">\(s1 = SUM(M1)\)</span> and <span class="math inline">\(s2 = SUM(M2)\)</span></p></li>
+<li><p><span class="math inline">\(s1 = sum(M1)\)</span> and <span class="math inline">\(s2 = sum(M2)\)</span></p></li>
 <li><p><span class="math inline">\(O=s1-s2\)</span></p>
 <ul>
 <li>This final vector will have offset values of only 1 and 0.</li>
