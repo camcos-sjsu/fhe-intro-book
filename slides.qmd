@@ -283,6 +283,54 @@ Suppose we've already computed $u^2$, $v^2$, and $uv$.
 -->
 ```
 
+## Row grouping for general $n$
+
+Group the lookup polynomial by powers of $u$:
+
+$$
+P(u,v)=R_0(v)+uR_1(v)+\cdots+u^{n-1}R_{n-1}(v).
+$$
+
+Each $R_i(v)$ is a linear combination of the same powers of $v$,
+so we compute those powers once and reuse them in every row.
+
+Once the powers of $u$ and $v$ are ready, each row with $i\geq 1$
+takes one ciphertext-ciphertext multiplication. That gives
+$n-1$ additional multiplications.
+
+
+## Computing sign from the height of a root
+
+Suppose $a\in\{-3,-2,-1,0,1,2,3\}$. Encode $a$ as $\zeta^a$,
+where $\zeta=e^{2\pi i/8}$.
+
+Positive inputs lie above the real axis, negative inputs lie below it,
+and $0$ is encoded as $1$. So the height $h=\operatorname{Im}(\zeta^a)$
+determines the sign of $a$.
+
+| Height $h$ | $-1$ | $-1/\sqrt{2}$ | $0$ | $1/\sqrt{2}$ | $1$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Input $a$ | $-2$ | $-3,-1$ | $0$ | $1,3$ | $2$ |
+| Sign | $-1$ | $-1$ | $0$ | $1$ | $1$ |
+
+Seven inputs give us only five distinct heights to interpolate on.
+
+## Odd symmetry reduces the lookup to two conditions
+
+Of the five heights, only two are positive: $1/\sqrt{2}$ and $1$.
+Since sign is odd, we choose an odd polynomial
+$$
+P(h)=c_1h+c_3h^3.
+$$
+
+We choose the coefficients so that
+$$
+P(1/\sqrt{2})=1 \qquad\text{and}\qquad P(1)=1.
+$$
+
+Then $P(0)=0$ and $P(-h)=-P(h)$ automatically. These two conditions
+determine the sign at all seven original inputs.
+
 # Conclusion
 
 <!-- Ulla -->
