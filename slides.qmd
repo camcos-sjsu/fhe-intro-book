@@ -40,7 +40,14 @@ format:
 
 ## Initialization
 
-## Initialization
+\Large
+
+- Previously, we covered
+  - Bubble sort
+  - Odd-Even sort
+  - Bitonic sort
+
+
 
 ## Article by Mazzone et al.
 
@@ -106,15 +113,16 @@ $$
 
 ## Comparison
 
+\Large
 :::{.incremental}
 
-- 
+- Usage of 0.5 vs -1,0,1
+- Discrete vs Continuous
+- Application for Roots of Unity
 
 :::
 
 ## Comparison
-
-## Performance Results
 
 ## Roots of Unity in Sort
 ```{r}
@@ -205,6 +213,10 @@ ggplot() +
     panel.background = element_rect(fill = "transparent", color = NA)
   )
 ```
+
+## Performance Results
+
+
 
 ## Applications
 
