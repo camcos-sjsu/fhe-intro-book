@@ -23,26 +23,40 @@ format:
 
 ## About the Project
 
+## In Collaboration With
+
+The Field Extension Institute by 0xPARC.
+
+<!-- include FEI logo -->
+
 # Building the Book
 
 <!-- Yav -->
 
-## Quarto and the Tech Stack
+## Tech Stack: Quarto
 
--   We used Quarto to write the book.
+- We used Quarto to write the book.
 
--   Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
+- Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
 
--   It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
+- It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
 
--   Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, 0xParC.
+- Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, 0xParC.
 
--   Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
+- Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
 
-## Quarto and the Tech Stack (2)
+## Tech Stack: git
 
--   We collaborated using *git* and *GitHub*, which are version control systems that allow multiple people to work on the same project simultaneously.
--   We published the book to GitHub Pages, which is a free hosting service for static websites.
+- We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
+- We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
+- We published the book to GitHub Pages, which is a free hosting service for static websites.
+
+# Sample of the Math Featured
+
+## FHE and CKKS
+
+- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
+- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
 
 ## A Quick Review of FHE
 
@@ -57,30 +71,29 @@ Our simplified CKKS setup is as follows:
 
 ## A Quick Review of FHE (2)
 
--   **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
--   (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
--   **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
--   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
+<!-- utilize visuals from book if possible -->
 
-    ## Levels and Precision
-    - Numbers get worse in three ways as we compute on them: noise, level, and time.
-    -   **precision** refers to a way an encryption of a number "decays with time"
+- **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
+- (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
+- **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
+- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
 
-        -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
-        -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
+  ## Levels and Precision
+  - Numbers get worse in three ways as we compute on them: noise, level, and time.
+  -   **precision** refers to a way an encryption of a number "decays with time"
 
-    -   **(encryption) level** refers to the decryptability.
+      -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
+      -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
-        -   For example, assume a fresh ciphertext starts off at "level 35."
-        -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
+  -   **(encryption) level** refers to the decryptability.
 
-    -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
-    Robert -->
+      -   For example, assume a fresh ciphertext starts off at "level 35."
+      -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
-## FHE and CKKS
+  -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+  Robert -->
 
--   Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
--   CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
+# Sorting 
 
 <!-- Nazeem and Kei -->
 
@@ -90,21 +103,21 @@ Our simplified CKKS setup is as follows:
 
 Previously, we covered:
 
--   Bubble sort
+- Bubble sort
 
--   Odd-Even sort
+- Odd-Even sort
 
--   Bitonic sort
+- Bitonic sort
 
 ## Article by Mazzone et al.
 
 \Large
 
 ::: incremental
--   Application of statistical ranks to sorting
--   Why?
-    -   A "good swap" is computational heavy
-    -   Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
+- Application of statistical ranks to sorting
+- Why?
+  - A "good swap" is computational heavy
+  - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
 :::
 
 ## Statistical Rank
@@ -335,11 +348,11 @@ $$
 ::: incremental
 The differences from the original strategy
 
--   Usage of 0.5 vs 0 and 1
+- Usage of 0.5 vs 0 and 1
 
--   Discrete vs Continuous
+- Discrete vs Continuous
 
--   Application for Roots of Unity
+- Application for Roots of Unity
 :::
 
 ## Roots of Unity in Sort
@@ -476,8 +489,8 @@ $$
 
 Suppose we've already computed $u^2$, $v^2$, and $uv$.
 
--   **Separately:** $u^2 \cdot v$ and $u \cdot v^2$ take two more multiplications.
--   **Grouped:** $uv \cdot (u+v)$ takes one more multiplication.
+- **Separately:** $u^2 \cdot v$ and $u \cdot v^2$ take two more multiplications.
+- **Grouped:** $uv \cdot (u+v)$ takes one more multiplication.
 
 ```{=html}
 <!-- Ren
@@ -538,10 +551,20 @@ Then $P(0)=0$ and $P(-h)=-P(h)$ automatically. These two conditions determine th
 
 ## Summary and Future Research
 
-```{=html}
-<!-- Dwyer
-## Reflections
--->
-```
-
 ## Questions?
+
+# Bonus Discussion
+
+<!-- Dwyer -->
+
+## State of Mathematics
+
+<!-- 3b1b chart -->
+
+## Textbooks Tie-in 
+
+In parallel to rise of AI, lots of discussion with faculty and students regarding textbooks.
+
+<!-- -->
+
+##
