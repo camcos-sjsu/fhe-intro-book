@@ -520,30 +520,288 @@ Each $R_i(v)$ is a linear combination of the same powers of $v$, so we compute t
 
 Once the powers of $u$ and $v$ are ready, each row with $i\geq 1$ takes one ciphertext-ciphertext multiplication. That gives $n-1$ additional multiplications.
 
-## Computing sign from the height of a root
+## A lookup table for discrete sign
 
-Suppose $a\in\{-3,-2,-1,0,1,2,3\}$. Encode $a$ as $\zeta^a$, where $\zeta=e^{2\pi i/8}$.
+Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-Positive inputs lie above the real axis, negative inputs lie below it, and $0$ is encoded as $1$. So the height $h=\operatorname{Im}(\zeta^a)$ determines the sign of $a$.
+For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$. We want a polynomial $S$ with the following values:
 
-| Height $h$ | $-1$ | $-1/\sqrt{2}$ | $0$ | $1/\sqrt{2}$ | $1$ |
-|:-----------|:----:|:-------------:|:---:|:------------:|:---:|
-| Input $a$  | $-2$ |    $-3,-1$    | $0$ |    $1,3$     | $2$ |
-| Sign       | $-1$ |     $-1$      | $0$ |     $1$      | $1$ |
+```{r}
+#| label: discrete-sign-seven-roots
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 5.4
+#| fig-height: 3.2
+#| out-height: "2.8cm"
+#| dev: pdf
+
+library(ggplot2)
+
+sign_circle <- function(n, show_heights = FALSE) {
+  # The seven inputs are always -3, ..., 3.
+  # With eight roots, the point at exponent 4 is unused.
+  stopifnot(n %in% c(7, 8), !show_heights || n == 8)
+
+  k <- 0:(n - 1)
+  a <- ifelse(k <= 3, k, k - n)
+  a[abs(a) > 3] <- NA_integer_
+
+  angle <- 2 * pi * k / n
+  roots <- data.frame(a = a, x = cos(angle), y = sin(angle))
+  used <- roots[!is.na(roots$a), ]
+  unused <- roots[is.na(roots$a), ]
+
+  used$sign <- ifelse(used$a > 0, "positive",
+                      ifelse(used$a < 0, "negative", "zero"))
+
+  colors <- c(positive = "#E69F00", negative = "#56B4E9",
+              zero = "grey50")
+
+  # Plotmath labels give the first circle the same notation as the table.
+  if (n == 7) {
+    exponent <- used$a %% n
+    root_label <- ifelse(exponent == 0, "1",
+                         ifelse(exponent == 1, "zeta",
+                                paste0("zeta^", exponent)))
+    used$label <- sprintf("%d~'('*%s*')'", used$a, root_label)
+  } else {
+    used$label <- as.character(used$a)
+  }
+
+  theta <- seq(0, 2 * pi, length.out = 361)
+  circle <- data.frame(x = cos(theta), y = sin(theta))
+
+  p <- ggplot() +
+    geom_path(data = circle, aes(x, y),
+              color = "grey50", linewidth = 0.45) +
+        annotate("segment", x = -1, xend = 1, y = 0, yend = 0,
+             color = "grey82", linewidth = 0.35) +
+    annotate("segment", x = 0, xend = 0, y = -1.05, yend = 1.05,
+             color = "grey70", linewidth = 0.4) +
+    annotate("text", x = 0.08, y = 0.88, label = "Im",
+             hjust = 0, color = "grey45", size = 4)
+
+  if (show_heights) {
+    h <- 1 / sqrt(2)
+    heights <- data.frame(
+      y = c(h, -h),
+      sign = c("positive", "negative"),
+      label = c("h == 1/sqrt(2)", "h == -1/sqrt(2)")
+    )
+
+    p <- p +
+      geom_segment(
+        data = heights,
+        aes(x = -h, xend = h, y = y, yend = y, color = sign),
+        linewidth = 0.85
+      ) +
+      geom_text(
+        data = heights,
+        aes(x = 0, y = 0.72 * y, label = label),
+        parse = TRUE, size = 5
+      )
+  }
+
+  p +
+    geom_point(data = used, aes(x, y, color = sign), size = 3.5) +
+    geom_text(
+      data = used,
+      aes(x = 1.23 * x, y = 1.18 * y, label = label,
+          hjust = (1 - x) / 2),
+      parse = TRUE, size = 5.5
+    ) +
+    geom_point(data = unused, aes(x, y), shape = 21,
+               fill = "white", color = "grey50", size = 3.5) +
+    geom_text(data = unused, aes(x = x - 0.12, y = y),
+              label = "unused", hjust = 1, color = "grey45", size = 5) +
+    scale_color_manual(values = colors, guide = "none") +
+    coord_fixed(xlim = c(-1.85, 1.85), ylim = c(-1.32, 1.32),
+                expand = FALSE) +
+    theme_void() +
+    theme(
+      plot.background = element_rect(fill = "transparent", color = NA),
+      panel.background = element_rect(fill = "transparent", color = NA),
+      plot.margin = margin(1, 1, 1, 1)
+    )
+}
+
+sign_circle(7)
+``` 
+
+$$
+\begin{array}{c|rrrrrrr}
+a         & -3 & -2 & -1 & 0 & 1 & 2 & 3 \\
+\xi^a     & \xi^4 & \xi^5 & \xi^6 & 1 & \xi & \xi^2 & \xi^3 \\
+S(\xi^a)  & -1 & -1 & -1 & 0 & 1 & 1 & 1
+\end{array}
+$$
+
+We can interpolate on these seven roots. In general, interpolating on all $2b+1$ roots gives a polynomial of degree at most $2b$.
+
+## Choosing the roots so that sign is visible
+
+Take $n = 2b+2$ for symmetry with $\zeta = e^{2\pi i/n}$ as usual. Encode each integer $a$ in $[-b,b]$ as $\zeta^a$, leaving the root $\zeta^{b+1} = -1$ unused.
+
+```{r}
+#| label: discrete-sign-eight-roots
+#| echo: false
+#| fig-align: center
+#| fig-width: 5.4
+#| fig-height: 3.2
+#| out-height: "3.5cm"
+#| dev: pdf
+
+sign_circle(8)
+```
+
+First, notice that the sign depends entirely on the imaginary part of the root. Additionally, notice that roots reflected across the imaginary axis have the same imaginary part.
+
+## Different inputs can have the same height
+
+
+```{r}
+#| label: discrete-sign-shared-heights
+#| echo: false
+#| fig-align: center
+#| fig-width: 5.4
+#| fig-height: 3.2
+#| out-height: "3.5cm"
+#| dev: pdf
+
+sign_circle(8, show_heights = TRUE)
+```
+
 
 Seven inputs give us only five distinct heights to interpolate on.
 
-## Odd symmetry reduces the lookup to two conditions
 
-Of the five heights, only two are positive: $1/\sqrt{2}$ and $1$. Since sign is odd, we choose an odd polynomial $$
-P(h)=c_1h+c_3h^3.
+## Odd symmetry reduces five conditions to two
+
+We can make one further improvement by using the fact that the sign function is odd.
+
+Suppose we choose a polynomial $P$ with only odd-degree terms. Then $P(-h) = -P(h)$ and $P(0) = 0$.
+
+For $b=3$, it is enough to choose $P$ so that
+$$
+P\left(\frac{1}{\sqrt{2}}\right)=1
+\qquad\text{and}\qquad
+P(1)=1.
 $$
 
-We choose the coefficients so that $$
-P(1/\sqrt{2})=1 \qquad\text{and}\qquad P(1)=1.
+```{r}
+#| label: discrete-sign-odd-reflection
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 5.4
+#| fig-height: 3.4
+#| out-height: "3.6cm"
+#| dev: pdf
+
+library(ggplot2)
+
+positive <- data.frame(h = c(1 / sqrt(2), 1), value = 1)
+negative <- data.frame(h = -positive$h, value = -positive$value)
+
+ggplot() +
+  geom_hline(yintercept = 0, color = "grey65", linewidth = 0.4) +
+  geom_vline(xintercept = 0, color = "grey65", linewidth = 0.4) +
+  geom_segment(
+    data = positive,
+    aes(x = h, y = value, xend = -h, yend = -value),
+    color = "grey75", linewidth = 0.5, linetype = "dashed"
+  ) +
+  geom_point(data = positive, aes(h, value), color = "#E69F00", size = 4) +
+  geom_point(data = negative, aes(h, value), color = "#56B4E9", size = 4) +
+  annotate("point", x = 0, y = 0, color = "grey45", size = 3) +
+  annotate("text", x = 0.08, y = -0.12, label = "(0,0)",
+           hjust = 0, vjust = 1, size = 4.5) +
+  annotate("text", x = 1.28, y = 0.13, label = "italic(h)",
+           parse = TRUE, size = 5) +
+  annotate("text", x = 0.05, y = 1.30, label = "P(h)",
+           parse = TRUE, hjust = 0, size = 5) +
+  scale_x_continuous(
+    breaks = c(-1, -1 / sqrt(2), 1 / sqrt(2), 1),
+    labels = expression(-1, -1/sqrt(2), 1/sqrt(2), 1)
+  ) +
+  scale_y_continuous(breaks = c(-1, 1)) +
+  coord_fixed(xlim = c(-1.35, 1.35), ylim = c(-1.16, 1.42),
+              expand = FALSE) +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.title = element_blank(),
+    axis.text = element_text(color = "grey25"),
+    panel.grid = element_blank(),
+    plot.background = element_rect(fill = "transparent", color = NA)
+  )
+```
+
+## Finding the polynomial when $b=3$
+
+Odd polynomials hold the property of only containing odd powers, so write
+$$
+P(y)=c_1y+c_2y^3.
 $$
 
-Then $P(0)=0$ and $P(-h)=-P(h)$ automatically. These two conditions determine the sign at all seven original inputs.
+Substituting the two positive heights gives
+$$
+\begin{aligned}
+P(1/\sqrt{2})=1
+&\quad\Longrightarrow\quad
+c_1+\tfrac12 c_2=\sqrt{2},\\
+P(1)=1
+&\quad\Longrightarrow\quad
+c_1+c_2=1.
+\end{aligned}
+$$
+
+Solving gives
+$$
+P(y)=(2\sqrt{2}-1)y+(2-2\sqrt{2})y^3.
+$$
+
+For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\sqrt{2})=-1$.
+
+## The Vandermonde system for general $b$
+
+Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write
+$$
+P(y)=c_1y+c_2y^3+\cdots+c_my^{2m-1}.
+$$
+
+Dividing each equation $P(h_i)=1$ by $h_i$ gives
+$$
+\begin{pmatrix}
+1 & h_1^2 & \cdots & (h_1^2)^{m-1}\\
+1 & h_2^2 & \cdots & (h_2^2)^{m-1}\\
+\vdots & \vdots & & \vdots\\
+1 & h_m^2 & \cdots & (h_m^2)^{m-1}
+\end{pmatrix}
+\begin{pmatrix}c_1\\c_2\\\vdots\\c_m\end{pmatrix}
+=
+\begin{pmatrix}1/h_1\\1/h_2\\\vdots\\1/h_m\end{pmatrix}.
+$$
+
+This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Since the heights are positive and distinct, their squares are distinct. We can therefore solve for the coefficients uniquely, ahead of time in plaintext.
+
+## Computational savings
+
+Take $b=7$. For the original lookup on the $15$th roots, conjugation gives $z^{15-k}=\overline{z^k}$, so it is enough to compute powers through $z^7$.
+
+For the height method, use the $16$th roots and extract $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
+
+| Multiplication layer | Original lookup | Height method |
+|:---:|:---:|:---:|
+| 1 | $z^2$ | $h^2$ |
+| 2 | $z^3,\ z^4$ | $h^3,\ h^4$ |
+| 3 | $z^5,\ z^6,\ z^7$ | $h^5,\ h^7$ |
+
+The original method takes **6 ciphertext-ciphertext multiplications** and the height method takes **5**, both at depth **3**. We can skip $h^6$ because $h^7=h^4h^3$.
+
+As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth. 
 
 # Conclusion
 
