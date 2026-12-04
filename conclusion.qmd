@@ -6,66 +6,38 @@ editor:
 
 # Concluding Remarks and Future Directions
 
-We begin by acknowledging our sponsor, 0xPARC, and supervisors, Dr.
-Dashiell Fryer and Dr. Yan Zhang. We thank you for your invaluable
-support, collaboration and mentorship.
-
-Our work can serve as an introductory textbook on mathematical
-foundations, computational methods and applications of FHE. Readers are
-exposed to a wide range of operations, algorithms and more. These
-include: function approximations, division, comparisons, statistical
-computations, sorting, and matrix operations, alongside compelling
-alternative, discrete computational representations, and some notes on
-the underlying mechanics of CKKS.
-
-Looking forward, we see a wide range of opportunities for future work in
-this context. We will begin by discussing where there may be room for
-concrete mathematical advancement or continued work, and subsequently
-theorize a bit on general future directions and real-world applications
-in this field.
+Our work is an exploration into the mathematical
+foundations, computational methods and applications of CKKS-style FHE. Looking forward, we see a wide range of opportunities for future work in
+this context. We will begin by discussing some concrete mathematical directions, then theorize a bit on general future directions, including real-world applications.
 
 ## Further Directions: Concrete
 
-Future mathematical work in this domain could explore more efficient
-methods for computing **multiplicative inverse (division)**, e.g.
-determining suitable convergence ranges for Newton and Goldschmidt
-methods as well as investigating potentially faster algorithms. Along
-with division, another foundational and highly applicable object to
-refine is our approximation(s) of the **sign function**– having a
-sufficient implementation for this would in turn enable many additional
-operations. In particular, we could investigate whether **Fourier
-transforms** of sign-function approximations such as the hyperbolic
-tangent, could help us obtain useful approximations of $1/x$. This could
-potentially serve as starting points for Newton's method.
+In the CKKS paradigm, our intuition is that some core operation usually feels difficult (but not unsolvable) given a particular representation; changing representations would make those operations easier at the cost of others. So progress forward at this level would come from understanding the tradeoffs of different representations and being able to flexibly choose them given the particular task.
 
-It is also of interest to explore the possibility of **simultaneous
-computation on multiple representations** of an element: e.g., storing a
-value with both its discrete and approximate numerical representation,
-performing any relevent computations on both, and potentially developing
-a function that selects whichever representation is more efficient or
-appropriate for a given operation. Related work could further look into
-**Boolean algebra**. In particular, its connections to machine
-arithmetic and modular reduction. There is existing research on such
-topics which should be examined.
+Much of our starting exploration is with the "standard" *floating point representation* (usually throwing away the power of complex numbers to just treat our numbers as real). In this domain, the bottleneck seems to be *multiplicative inverse (division)*, e.g.
+determining suitable convergence ranges for Newton's and Goldschmidt
+methods as well as investigating potentially faster algorithms. There is also the foundational and highly applicable *sign function* which would enable many further operations in discrete mathematics. We started some explorations, such as with Fourier transforms and the hyperbolic tangent. Further such explorations can benefit work on both operations, possibly at the same time.
 
-We could also further refine **multiple linear regression**. And,
-broadly speaking, it may be of interest to optimize **matrix
-representations and operations** within FHE.
+We also spent some parallel time on more "discrete" representations such as using *roots of unity* or using *binary expansions*. These all give treadeoffs ( for example, multiplication becomes harder in roots of unity, but inverses and sign functions -- at least modular variations -- become much easier). The binary expansion makes most classic algorithms possible at the cost of some overhead, especially operations such as sorting which seem most easily done in binary in our explorations. Our work shows some starting explorations using techniques from *Boolean algebra*, *Lagrange interpolation*, and *lookup tables*, but many of these techniques can obviously be explored further.
 
-## Further Directions: Theoretical
+Some other example areas we did not provide details on include:
+1. the possibility of  *simultaneous
+computation on multiple representations* of an element: e.g. storing a
+value with two (or more) different representations and transforms, then doing computations that use more appropriate representations at different sub-computations.
+2. *linear-algebraic methods*, such as *multiple linear regression*. More generally, optimizing *matrix
+representations and operations* within FHE.
 
-Now continuing with some theoretical directions: we claim the evolving
-technological landscape. The nearly societal adoption of artificial
-intelligence, presents not just ample opportunity but also substantial
-value for the integration of FHE. As individuals and institutions
-increasingly use AI to perform tasks on sensitive data, questions on
-privacy and security become central.
+## Further Directions: Broader
 
-This appears even more relevant with recent shifts from generative to
+Engaging the elephant in the room first to not be distracted by it later: the evolving
+technological landscape (coupled with the beginning of a massive societal adoption of artificial
+intelligence / AI) presents both opportunity and cautions for many technologies and ideas, including FHE, especially as individuals and institutions
+increasingly use AI to perform tasks on sensitive data. This appears more relevant with shifts from generative to
 agentic AI usage. In the longer term, there could be a critical synergy
 between FHE and agentic AI: AI being leveraged to create, validate and
-strengthen such FHE systems, then agents being deployed in high-stakes
-domains to securely process/compute on sensitive data. Such domains
+strengthen such FHE systems, then agents being deployed to perform (possibly high-stakes) "FHE computations" with each other to discover preferences, joint computations, and suggested outcomes in a way that no party obtains information from others in an unwanted way. 
+
+Taking a step back from the AI dimension for a bit (because it will likely to be relevant in every application!), we can then ask ourselves: "where is FHE technologies likely to become important?" By nature, a reasonable answer is "domains where we want to securely process/compute on sensitive data." Such domains
 could include government, medicine/science/academia,
 finance/commerce/banking, and personal online presences such as social
 media or online dating. We'll brainstorm various specific use cases
@@ -73,48 +45,49 @@ below, and expand on/flesh out a few.
 
 ### Government and Public Services
 
-FHE could enable age verification or other forms of identity
-verification akin to having a sort of **national ID**: governments could
-adopt privacy-preserving digital national ID systems, which is relevant
-for: voter eligibility verification, access to healthcare and
+One of the most basic examples of uses of FHE is enabling age verification or other forms of identity
+verification. Governments or other entities could
+adopt privacy-preserving digital ID systems (at national or smaller organizational levels), which is relevant
+for voter eligibility verification, access to healthcare and
 educational institutions, authentication for government/social services,
 etc. Some nations/regions already operate somewhat like this (Estonia,
 Singapore, India, European Union), but none necessarily use specifically
 FHE-based systems.
 
+While it is easy to think in dystopian directions of national IDs and surveilance, we note that the benefits of FHE come in the opposite direction, which is **allowing individuals to let their information to be vetted in a less invasive way than they are already doing**. 
+
+As a representative example, when a citizen is carded at the door of a bar, go to a DMV, or some other place that involves age verification, they have to show a physical card (or printed falsifiable paper) to a human who could, in principle, obtain much more information than required through doing their job. Concretely - the bar's bouncer (or someone looking over their shoulder) will know your exact age after checking your age, whereas an FHE computation could demonstrably prove that your age is over some specific number while not giving away the number at all.
+
 ### Medicine, Science and Academia
 
 The field of medicine is ripe with sensitive data, providing many
 hypothetical use-cases for FHE. For instance, FHE could enable
-AI-assisted **diagnoses, clinical trial matching, genetic research**
-etc. without requiring unencrypted access to patient medical records. A
-valuable concept is FHE-facilitated **collaborative research** between
+AI-assisted *diagnoses, clinical trial matching, genetic research*
+etc. without requiring unencrypted access to patient medical records. There could be 
+FHE-facilitated *collaborative research* between
 hospitals and academic/scientific institutions across different states
 or even countries. Researchers or institutions could jointly compute on
 encrypted datasets without directly sharing protected patient
-information.
+information, solving certain incentive problems that occur when more trust is required. 
 
-These concepts could of course naturally extend to **non-medical
-research** of any kind involving sensitive data. Other academic use
-cases could include **transcript verification**, evaluating applicant
+These concepts could of course naturally extend to non-medical research of any kind involving sensitive data. Other use
+cases could include transcript verification, evaluating applicant
 eligibility for admissions, scholarships, graduation etc., or perhaps
-conducting **institution-wide analyses** on student demographics,
-academic outcomes, or any other sensitive statistics. The sensitive
+conducting *institution-wide analyses* on student demographics, academic outcomes, or any other sensitive statistics. The sensitive
 statistics may be used to inform funding and resource allocation
 decisions, all while keeping relevant data encrypted.
 
-### Personal Applications, Online Dating
+### Personal applications
 
 FHE could find a place not just institutionally/systemically but also in
 our personal domains. These can include job hunting/matching with
 employers, social media, online dating, etc. There is existing FHE
-research on these topics, see links if interested: Privacy-Preserving
+research on these topics, such as Privacy-Preserving
 User Profile Matching in Social Networks (2020)[^conclusion-1], Hidden
 Elo: Private Matchmaking through Encrypted Rating Systems
 (2026)[^conclusion-2], Private Verification in Multi-stakeholder
 Environment and its Application to Stable Matching
-(2024)[^conclusion-3]. As a fun final exercise, let's explore potential
-intersections between FHE and online dating in more depth.
+(2024)[^conclusion-3]. 
 
 [^conclusion-1]: https://www.researchgate.net/publication/332668112_Privacy-Preserving_User_Profile_Matching_in_Social_Networks
 
@@ -122,7 +95,7 @@ intersections between FHE and online dating in more depth.
 
 [^conclusion-3]: https://www.researchgate.net/publication/378851486_Private_Verification_in_Multi-stakeholder_Environment_and_its_Application_to_Stable_Matching
 
-Online dating is ever on the rise– an avenue once considered
+Online dating is ever on the rise -- an avenue once considered
 unconventional is now incredibly mainstream, with some claiming that
 online dating is now the leading way for couples to
 meet.\[\^stanforddating\] This modern dating landscape is accompanied by
@@ -132,8 +105,13 @@ could allow developers and the like to maximize the positive outcomes of
 online dating while also optimizing for, or entirely ensuring, user
 safety.
 
-Let's review a real-life example as motivation: the "Tea" app's creators
-had positive intentions– to protect women from some of the risks their
+As a fun final exercise, let's explore potential
+intersections between FHE and online dating in more depth.
+
+### Example: Online Dating
+
+We review real-life example as motivation: the "Tea" app's creators
+had positive intentions -- to protect women from some of the risks their
 specific demographic faces in the dating landscape. Women could
 anonymously share information, in particular warnings or "red flags",
 about men they had dated or interacted with online.
