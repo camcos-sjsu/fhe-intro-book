@@ -101,7 +101,7 @@ format:
     include-in-header:
       text: |
         \usepackage{eso-pic}
-        \extratitle{\AddToShipoutPictureBG*{\AtPageCenter{\makebox[0pt]{\raisebox{-.5\paperheight}{\includegraphics[height=\paperheight]{cover.png}}}}}\thispagestyle{empty}\mbox{}}
+        \extratitle{\AddToShipoutPictureBG*{\AtPageLowerLeft{\hspace*{-3pt}\raisebox{-3pt}{\includegraphics[width=\dimexpr\paperwidth+6pt\relax]{cover.png}}}}\thispagestyle{empty}\mbox{}}
 #    pdf-standard: ua-2
 
 # store any code computations 
