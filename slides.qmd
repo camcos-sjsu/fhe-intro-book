@@ -21,13 +21,19 @@ format:
 
 # Introduction
 
-## About the Project
+Writing an Introductory Textbook on
+Fully Homomorphic Encryption
 
 ## In Collaboration With
 
 The Field Extension Institute by 0xPARC.
 
 <!-- include FEI logo -->
+
+## Special Thanks To
+
+Dr. Jane M. Day for her endowment to CAMCOS
+with support from Dr. Barbara Bekins.
 
 # Building the Book
 
