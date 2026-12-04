@@ -93,7 +93,7 @@ Our simplified CKKS setup is as follows:
   -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
   Robert -->
 
-# Sorting 
+# Sorting
 
 <!-- Nazeem and Kei -->
 
@@ -628,7 +628,7 @@ sign_circle <- function(n, show_heights = FALSE) {
 }
 
 sign_circle(7)
-``` 
+```
 
 $$
 \begin{array}{c|rrrrrrr}
@@ -660,7 +660,6 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 
 ## Different inputs can have the same height
 
-
 ```{r}
 #| label: discrete-sign-shared-heights
 #| echo: false
@@ -673,9 +672,7 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 sign_circle(8, show_heights = TRUE)
 ```
 
-
 Seven inputs give us only five distinct heights to interpolate on.
-
 
 ## Odd symmetry reduces five conditions to two
 
@@ -683,8 +680,7 @@ We can make one further improvement by using the fact that the sign function is 
 
 Suppose we choose a polynomial $P$ with only odd-degree terms. Then $P(-h) = -P(h)$ and $P(0) = 0$.
 
-For $b=3$, it is enough to choose $P$ so that
-$$
+For $b=3$, it is enough to choose $P$ so that $$
 P\left(\frac{1}{\sqrt{2}}\right)=1
 \qquad\text{and}\qquad
 P(1)=1.
@@ -741,13 +737,11 @@ ggplot() +
 
 ## Finding the polynomial when $b=3$
 
-Odd polynomials hold the property of only containing odd powers, so write
-$$
+Odd polynomials hold the property of only containing odd powers, so write $$
 P(y)=c_1y+c_2y^3.
 $$
 
-Substituting the two positive heights gives
-$$
+Substituting the two positive heights gives $$
 \begin{aligned}
 P(1/\sqrt{2})=1
 &\quad\Longrightarrow\quad
@@ -758,8 +752,7 @@ c_1+c_2=1.
 \end{aligned}
 $$
 
-Solving gives
-$$
+Solving gives $$
 P(y)=(2\sqrt{2}-1)y+(2-2\sqrt{2})y^3.
 $$
 
@@ -767,13 +760,11 @@ For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\
 
 ## The Vandermonde system for general $b$
 
-Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write
-$$
+Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write $$
 P(y)=c_1y+c_2y^3+\cdots+c_my^{2m-1}.
 $$
 
-Dividing each equation $P(h_i)=1$ by $h_i$ gives
-$$
+Dividing each equation $P(h_i)=1$ by $h_i$ gives $$
 \begin{pmatrix}
 1 & h_1^2 & \cdots & (h_1^2)^{m-1}\\
 1 & h_2^2 & \cdots & (h_2^2)^{m-1}\\
@@ -793,21 +784,51 @@ Take $b=7$. For the original lookup on the $15$th roots, conjugation gives $z^{1
 
 For the height method, use the $16$th roots and extract $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
 
-| Multiplication layer | Original lookup | Height method |
-|:---:|:---:|:---:|
-| 1 | $z^2$ | $h^2$ |
-| 2 | $z^3,\ z^4$ | $h^3,\ h^4$ |
-| 3 | $z^5,\ z^6,\ z^7$ | $h^5,\ h^7$ |
+| Multiplication layer |  Original lookup  | Height method |
+|:--------------------:|:-----------------:|:-------------:|
+|          1           |       $z^2$       |     $h^2$     |
+|          2           |    $z^3,\ z^4$    |  $h^3,\ h^4$  |
+|          3           | $z^5,\ z^6,\ z^7$ |  $h^5,\ h^7$  |
 
 The original method takes **6 ciphertext-ciphertext multiplications** and the height method takes **5**, both at depth **3**. We can skip $h^6$ because $h^7=h^4h^3$.
 
-As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth. 
+As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth.
 
-# Conclusion
+# Concluding Remarks and Future Directions
 
 <!-- Ulla -->
 
-## Summary and Future Research
+## Concrete Further Research
+
+- **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
+- **Sign function:** Develop better approximations to enable additional operations.
+- **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
+- **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
+- **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
+- **Further optimization:** Multiple linear regression, matrix representations and operations.
+
+## Theoretical Future Applications
+
+- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+- **Potential synergy:**
+  - AI to develop, validate, and strengthen FHE systems.
+  - FHE to enable AI agents to compute on encrypted sensitive data.
+
+## Theoretical Future Applications
+
+- **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
+- **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
+- **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
+- **Personal Applications:** Private job matching, social media, online dating.
+
+## Acknowledgements
+
+- **0xPARC** for sponsorship of and collaboration with our research
+- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+- **SJSU Department of Mathematics and Statistics**
+- Our **audience** today!
 
 ## Questions?
 
@@ -819,10 +840,10 @@ As $b$ grows, this method saves about half of ciphertext--ciphertext multiplicat
 
 <!-- 3b1b chart -->
 
-## Textbooks Tie-in 
+## Textbooks Tie-in
 
 In parallel to rise of AI, lots of discussion with faculty and students regarding textbooks.
 
 <!-- -->
 
-##
+## 
