@@ -57,7 +57,6 @@ with support from Dr. Barbara Bekins.
 - We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
 - We published the book to GitHub Pages, which is a free hosting service for static websites.
 
-# Sample of the Math Featured
 
 ## FHE and CKKS
 
@@ -97,6 +96,14 @@ Our simplified CKKS setup is as follows:
       -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
   -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+  
+  ## Intra-vector Sum
+Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
+
+  ## How do we get different Functions?
+ Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
+
+We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
   Robert -->
 
 # Sorting
