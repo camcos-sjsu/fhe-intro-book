@@ -1,195 +1,199 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://camcos-sjsu.github.io/fhe-intro-book/index.html</loc>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
+  </url>
+  <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/setup.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/level-precision.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/intravector-sums.html</loc>
-    <lastmod>2026-12-04T22:49:56.089Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/taylor-approx.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/sqrt-user-input.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/general/logarithm.html</loc>
-    <lastmod>2026-12-04T22:49:56.090Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.417Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/division/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.088Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/division/geometric-series.html</loc>
-    <lastmod>2026-12-04T22:49:56.088Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/division/newtons-method.html</loc>
-    <lastmod>2026-12-04T22:49:56.088Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/division/hybrid-approach.html</loc>
-    <lastmod>2026-12-04T22:49:56.088Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/division/softmax.html</loc>
-    <lastmod>2026-12-04T22:49:56.089Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.416Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sign/discrete-math.html</loc>
-    <lastmod>2026-12-04T22:49:56.094Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sign/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.094Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sign/logistic.html</loc>
-    <lastmod>2026-12-04T22:49:56.094Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sign/tanh.html</loc>
-    <lastmod>2026-12-04T22:49:56.094Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sign/applicability.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/higher-moments.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/difference-matrix.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.425Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/mode.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/median.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/two-coeff.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/statistics/linear-regression.html</loc>
-    <lastmod>2026-12-04T22:49:56.101Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.426Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.098Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.423Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/bubble.html</loc>
-    <lastmod>2026-12-04T22:49:56.096Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.422Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/odd_even.html</loc>
-    <lastmod>2026-12-04T22:49:56.098Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.423Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/bitonic.html</loc>
-    <lastmod>2026-12-04T22:49:56.095Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.421Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/rank_based.html</loc>
-    <lastmod>2026-12-04T22:49:56.098Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.423Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/sorting/max.html</loc>
-    <lastmod>2026-12-04T22:49:56.098Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.423Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/roots-of-unity.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/lookup-tables.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/binary-approach.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.414Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/extended-binary-expansion.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/index-one-hot.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/discrete-sign-and-notes-on-sorting.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/discrete-model/summary.html</loc>
-    <lastmod>2026-12-04T22:49:56.087Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.415Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/other/intro.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/other/matrix-multiplication.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/other/shannon-entropy.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/other/adaptive-division.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.419Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/other/logarithm-revisited.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/conclusion.html</loc>
-    <lastmod>2026-12-04T22:49:56.078Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.408Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/ckks-under-the-hood.html</loc>
-    <lastmod>2026-12-04T22:49:56.078Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.408Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/references.html</loc>
-    <lastmod>2026-12-04T22:49:56.093Z</lastmod>
+    <lastmod>2026-12-04T22:56:28.420Z</lastmod>
   </url>
   <url>
     <loc>https://camcos-sjsu.github.io/fhe-intro-book/Introduction-to-FHE-in-CKKS.pdf</loc>
-    <lastmod>2026-12-04T22:54:14.759Z</lastmod>
+    <lastmod>2026-12-04T22:59:57.093Z</lastmod>
   </url>
 </urlset>

@@ -4,9 +4,9 @@
     "href": "index.html",
     "title": "Introduction to FHE in CKKS",
     "section": "",
-    "text": "Cover",
+    "text": "Welcome\nThis is the website for “Introduction to Fully Homomorphic Encryption in CKKS”. This book will teach you how to implement and fully use Fully Homomorphic Encryption (FHE), sprinkling in our own discoveries. This book is written for advanced undergraduate and or beginning masters students. If you are already comfortable with FHE, we recommend skipping past the beginning chapter and only looking at select sections of the book. Although each section is self-contained, we do assume that you have read through from the beginning to get a feel for what functions build into which paradigms.\n\n\n\n\n\n\nTipRemarks\n\n\n\nThis book was originally created using quarto markdown, and published using Github Pages. The book is hosted on Github, future semesters are welcome to build on this book with their own discoveries.",
     "crumbs": [
-      "Cover"
+      "Welcome"
     ]
   },
   {
