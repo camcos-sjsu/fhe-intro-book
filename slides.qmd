@@ -520,6 +520,81 @@ Suppose we've already computed $u^2$, $v^2$, and $uv$.
 ## Applications
 -->
 ```
+## Applications
+
+## Application: Scheduling a Meeting Privately
+
+::::: columns
+:::: {.column width="50%"}
+- A group needs a meeting time, but nobody wants to share their calendar.
+- Each person **encrypts** their week: $1$ = busy, $0$ = free.
+- A server combines the encrypted calendars **without seeing any of them**.
+- Only the result is decrypted: "everyone is free at 10 AM."
+- Same idea: hospital shift planning, booking shared rooms, class times across programs.
+::::
+
+:::: {.column width="46%"}
+\small
+
+|        | 9 AM | 10 AM | 11 AM | 12 PM |
+|:-------|:----:|:-----:|:-----:|:-----:|
+| Bob    |  1   |   0   |   0   |   1   |
+| Kevin    |  0   |   0   |   1   |   1   |
+| Mark    |  0   |   0   |   0   |   1   |
+
+\vspace{0.5em}
+The server only ever holds ciphertexts of these rows.
+::::
+:::::
+
+## The Simple Approach: Just Add
+
+\Large
+
+$$
+\mathtt{enc}(1,0,0,1) + \mathtt{enc}(0,0,1,1) + \mathtt{enc}(0,0,0,1) = \mathtt{enc}(1,\focus{0},1,3)
+$$
+
+\normalsize
+
+- The server **adds** the encrypted calendars: each slot now holds how many people are busy.
+- The key holder decrypts $(1, 0, 1, 3)$ and picks the smallest: \focus{10 AM}.
+- Uses only addition, so it is exact and cheap, for any number of people.
+- **The catch:** the key holder sees the busy count for *every* slot (not who is busy, but how many).
+- To reveal only the best slots, the server must **compare** the encrypted counts.
+
+## Hiding More: Comparing Counts Exactly
+
+::::: columns
+:::: {.column width="53%"}
+\small
+
+- **Goal:** decrypt only the best slots.**
+- With 3 people use $\omega = i$: free $\mapsto 1$, busy $\mapsto i$, then **multiply** per slot.
+- Each busy person turns the result a quarter turn, so the product **lands on a different point for each count:** $1, i, -1, -i$ mean $0, 1, 2, 3$ busy.
+- We never turn it back into a number. An exact polynomial **tests the point:** $\tfrac14(1 + t + t^2 + t^3)$ is $1$ if $t = 1$ ("everyone free") and $0$ otherwise.
+- If no slot passes, test "1 busy" next. Decrypt only the first level with a slot.
+::::
+
+:::: {.column width="43%"}
+\footnotesize
+
+| Slot  | Ana$\cdot$Ben$\cdot$Cal | Count | Test |
+|:------|:-----------------------:|:-----:|:----:|
+| 9 AM  | $i \cdot 1 \cdot 1 = i$   | 1 | 0 |
+| 10 AM | $1 \cdot 1 \cdot 1 = 1$   | 0 | \focus{1} |
+| 11 AM | $1 \cdot i \cdot 1 = i$   | 1 | 0 |
+| 12 PM | $i \cdot i \cdot i = -i$  | 3 | 0 |
+
+\vspace{0.6em}
+**What the key holder sees**
+
+| Method           | Decrypted      |
+|:-----------------|:--------------:|
+| Just add         | $(1,0,1,3)$    |
+| Exact comparison | $(0,\focus{1},0,0)$ |
+::::
+:::::
 
 ## Row grouping for general $n$
 
