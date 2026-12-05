@@ -465,148 +465,88 @@ ggplot() +
 
 # Discrete Methods
 
-<!-- Sam -->
+In this section we assume that we have discrete inputs which are given as roots of unity.  
 
-## Computing with roots of unity in CKKS
+We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
 
-Suppose our data consists of integers modulo $n$. We can encode each integer $a$ as $\zeta^a$, where $\zeta = e^{2\pi i/n}$.
+## A lookup table for modular multiplication
 
-With this encoding, one multiplication gives us modular addition:
+Suppose we are given $u=\zeta^a$ and $v=\zeta^b$. Multiplying $u$ and $v$ gives $\zeta^{a+b}$. How can we get $\zeta^{ab}$?
 
-$$
-\zeta^a \cdot \zeta^b = \zeta^{a+b}.
-$$
+Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
-Can we use roots of unity to make other operations cheaper too?
-
-## Lookup Tables
-
-Given $\zeta^a$ and $\zeta^b$, we want to compute $\zeta^{ab}$.
-
-Since there are only finitely many input pairs, we can interpolate a polynomial $P$ that agrees with the multiplication table:
-
+The idea is to interpolate a polynomial that agrees with this table:
 $$
 P(\zeta^a,\zeta^b)=\zeta^{ab}
 \qquad \text{for all } a,b\in\{0,\ldots,n-1\}.
 $$
 
-We construct $P$ ahead of time in plain text and evaluate it on the encrypted inputs.
+Evaluating this polynomial on the encrypted inputs then performs the lookup.
 
-## Using symmetry in the multiplication table
+## Multivariate interpolation
 
-Let $u=\zeta^a$ and $v=\zeta^b$. Swapping $a$ and $b$ gives the same product, so the terms $u^2v$ and $uv^2$ have the same coefficient in our interpolation polynomial.
+**Keep the inputs separate.** Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
 
-We can group them: $$
-u^2v + uv^2 = uv(u+v).
+%Own slide for this%
+
+
+## Combine Inputs
+**Combine the inputs.** Since $ab=ba$, we only need to distinguish unordered pairs. We set
+$$
+t=u+v+cuv,
+$$
+choosing $c$ so that different unordered pairs give different values of $t$.
+
+For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
+
+% Include testing, it wasn't effecient%
+
+## Using symmetry in the bivariate polynomial
+
+We can also use the fact that $ab=ba$ while keeping the inputs separate. Since the multiplication table is symmetric, its bivariate interpolation polynomial satisfies $P(u,v)=P(v,u)$.
+
+For example, $u^2v$ and $uv^2$ have the same coefficient. We can group them:
+$$
+u^2v+uv^2=uv(u+v).
 $$
 
-Suppose we've already computed $u^2$, $v^2$, and $uv$.
+Suppose we have already computed $u^2$, $v^2$, and $uv$. Computing $u^2v$ and $uv^2$ separately takes two more multiplications. Computing $uv(u+v)$ takes one.
 
-- **Separately:** $u^2 \cdot v$ and $u \cdot v^2$ take two more multiplications.
-- **Grouped:** $uv \cdot (u+v)$ takes one more multiplication.
-
-```{=html}
-<!-- Ren
-# Additional Topic
-
-## Topic Title
--->
-```
-
-```{=html}
-<!-- Ulla or Kevin
-# Applications
-
-## Applications
--->
-```
-## Applications
-
-## Application: Scheduling a Meeting Privately
-
-::::: columns
-:::: {.column width="50%"}
-- A group needs a meeting time, but nobody wants to share their calendar.
-- Each person **encrypts** their week: $1$ = busy, $0$ = free.
-- A server combines the encrypted calendars **without seeing any of them**.
-- Only the result is decrypted: "everyone is free at 10 AM."
-- Same idea: hospital shift planning, booking shared rooms, class times across programs.
-::::
-
-:::: {.column width="46%"}
-\small
-
-|        | 9 AM | 10 AM | 11 AM | 12 PM |
-|:-------|:----:|:-----:|:-----:|:-----:|
-| Bob    |  1   |   0   |   0   |   1   |
-| Kevin    |  0   |   0   |   1   |   1   |
-| Mark    |  0   |   0   |   0   |   1   |
-
-\vspace{0.5em}
-The server only ever holds ciphertexts of these rows.
-::::
-:::::
-
-## The Simple Approach: Just Add
-
-\Large
-
+More generally, for $i<j$ we can group
 $$
-\mathtt{enc}(1,0,0,1) + \mathtt{enc}(0,0,1,1) + \mathtt{enc}(0,0,0,1) = \mathtt{enc}(1,\focus{0},1,3)
+u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
 $$
 
-\normalsize
+## Comparing the evaluations for $n=4$
 
-- The server **adds** the encrypted calendars: each slot now holds how many people are busy.
-- The key holder decrypts $(1, 0, 1, 3)$ and picks the smallest: \focus{10 AM}.
-- Uses only addition, so it is exact and cheap, for any number of people.
-- **The catch:** the key holder sees the busy count for *every* slot (not who is busy, but how many).
-- To reveal only the best slots, the server must **compare** the encrypted counts.
+| Evaluation | Ciphertext-ciphertext multiplications | Depth |
+|:---|:---:|:---:|
+| Bivariate, computing each monomial | 13 | 3 |
+| Combined input, computing $t$ through $t^9$ | 9 | 5 |
+| Bivariate with symmetry | 8 | 3 |
+| Bivariate with symmetry and conjugation | 6 | 3 |
 
-## Hiding More: Comparing Counts Exactly
+Combining the inputs reduces the number of interpolation points, but we first have to form $t$ and then reach degree $9$.
 
-::::: columns
-:::: {.column width="53%"}
-\small
+For fourth roots of unity, $u^3=\overline{u}$ and $v^3=\overline{v}$. In the symmetry calculation, two conjugations save another two multiplications.
 
-- **Goal:** decrypt only the best slots.**
-- With 3 people use $\omega = i$: free $\mapsto 1$, busy $\mapsto i$, then **multiply** per slot.
-- Each busy person turns the result a quarter turn, so the product **lands on a different point for each count:** $1, i, -1, -i$ mean $0, 1, 2, 3$ busy.
-- We never turn it back into a number. An exact polynomial **tests the point:** $\tfrac14(1 + t + t^2 + t^3)$ is $1$ if $t = 1$ ("everyone free") and $0$ otherwise.
-- If no slot passes, test "1 busy" next. Decrypt only the first level with a slot.
-::::
+## What happens for larger $n$?
 
-:::: {.column width="43%"}
-\footnotesize
-
-| Slot  | Ana$\cdot$Ben$\cdot$Cal | Count | Test |
-|:------|:-----------------------:|:-----:|:----:|
-| 9 AM  | $i \cdot 1 \cdot 1 = i$   | 1 | 0 |
-| 10 AM | $1 \cdot 1 \cdot 1 = 1$   | 0 | \focus{1} |
-| 11 AM | $1 \cdot i \cdot 1 = i$   | 1 | 0 |
-| 12 PM | $i \cdot i \cdot i = -i$  | 3 | 0 |
-
-\vspace{0.6em}
-**What the key holder sees**
-
-| Method           | Decrypted      |
-|:-----------------|:--------------:|
-| Just add         | $(1,0,1,3)$    |
-| Exact comparison | $(0,\focus{1},0,0)$ |
-::::
-:::::
-
-## Row grouping for general $n$
-
-Group the lookup polynomial by powers of $u$:
-
+Another way to evaluate the same polynomial is to group by rows:
 $$
-P(u,v)=R_0(v)+uR_1(v)+\cdots+u^{n-1}R_{n-1}(v).
+P(u,v)=B_0(v)+uB_1(v)+\cdots+u^{n-1}B_{n-1}(v).
 $$
 
-Each $R_i(v)$ is a linear combination of the same powers of $v$, so we compute those powers once and reuse them in every row.
+Each $B_i(v)$ uses the same powers of $v$, so we compute those powers once. Once the powers of $u$ and $v$ are ready, all $n-1$ row products can be computed in parallel.
 
-Once the powers of $u$ and $v$ are ready, each row with $i\geq 1$ takes one ciphertext-ciphertext multiplication. That gives $n-1$ additional multiplications.
+For $n=2^\ell$ with $\ell\geq 3$, using conjugation in both methods gives:
+
+| Grouping | Ciphertext-ciphertext multiplications | Depth |
+|:---|:---:|:---:|
+| By rows | $2n-3$ | $\ell$ |
+| By symmetry | $\frac94 n-5$ | $\ell+1$ |
+
+At $n=8$, both take $13$ multiplications, and row grouping uses one fewer layer. For larger powers of two, row grouping also uses fewer multiplications.
 
 ## A lookup table for discrete sign
 
@@ -716,7 +656,7 @@ sign_circle <- function(n, show_heights = FALSE) {
 }
 
 sign_circle(7)
-```
+``` 
 
 $$
 \begin{array}{c|rrrrrrr}
@@ -748,6 +688,7 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 
 ## Different inputs can have the same height
 
+
 ```{r}
 #| label: discrete-sign-shared-heights
 #| echo: false
@@ -760,7 +701,9 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 sign_circle(8, show_heights = TRUE)
 ```
 
+
 Seven inputs give us only five distinct heights to interpolate on.
+
 
 ## Odd symmetry reduces five conditions to two
 
@@ -768,12 +711,13 @@ We can make one further improvement by using the fact that the sign function is 
 
 Suppose we choose a polynomial $P$ with only odd-degree terms. Then $P(-h) = -P(h)$ and $P(0) = 0$.
 
-For $b=3$, it is enough to choose $P$ so that $$
+For $b=3$, it is enough to choose $P$ so that
+$$
 P\left(\frac{1}{\sqrt{2}}\right)=1
 \qquad\text{and}\qquad
 P(1)=1.
 $$
-
+%Add unit circle here%
 ```{r}
 #| label: discrete-sign-odd-reflection
 #| echo: false
@@ -825,11 +769,13 @@ ggplot() +
 
 ## Finding the polynomial when $b=3$
 
-Odd polynomials hold the property of only containing odd powers, so write $$
+Odd polynomials hold the property of only containing odd powers, so write
+$$
 P(y)=c_1y+c_2y^3.
 $$
 
-Substituting the two positive heights gives $$
+Substituting the two positive heights gives
+$$
 \begin{aligned}
 P(1/\sqrt{2})=1
 &\quad\Longrightarrow\quad
@@ -840,7 +786,8 @@ c_1+c_2=1.
 \end{aligned}
 $$
 
-Solving gives $$
+Solving gives
+$$
 P(y)=(2\sqrt{2}-1)y+(2-2\sqrt{2})y^3.
 $$
 
@@ -848,11 +795,13 @@ For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\
 
 ## The Vandermonde system for general $b$
 
-Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write $$
+Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write
+$$
 P(y)=c_1y+c_2y^3+\cdots+c_my^{2m-1}.
 $$
 
-Dividing each equation $P(h_i)=1$ by $h_i$ gives $$
+Dividing each equation $P(h_i)=1$ by $h_i$ gives
+$$
 \begin{pmatrix}
 1 & h_1^2 & \cdots & (h_1^2)^{m-1}\\
 1 & h_2^2 & \cdots & (h_2^2)^{m-1}\\
@@ -864,23 +813,24 @@ Dividing each equation $P(h_i)=1$ by $h_i$ gives $$
 \begin{pmatrix}1/h_1\\1/h_2\\\vdots\\1/h_m\end{pmatrix}.
 $$
 
-This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Since the heights are positive and distinct, their squares are distinct. We can therefore solve for the coefficients uniquely, ahead of time in plaintext.
+This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Therefore, the matrix is invertible and we can solve for the coefficients uniquely, ahead of time in plaintext.
 
 ## Computational savings
 
 Take $b=7$. For the original lookup on the $15$th roots, conjugation gives $z^{15-k}=\overline{z^k}$, so it is enough to compute powers through $z^7$.
 
-For the height method, use the $16$th roots and extract $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
+For the height method, use the $16$th roots and interpolate on $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
 
-| Multiplication layer |  Original lookup  | Height method |
-|:--------------------:|:-----------------:|:-------------:|
-|          1           |       $z^2$       |     $h^2$     |
-|          2           |    $z^3,\ z^4$    |  $h^3,\ h^4$  |
-|          3           | $z^5,\ z^6,\ z^7$ |  $h^5,\ h^7$  |
+| Multiplication layer | Original lookup | Height method |
+|:---:|:---:|:---:|
+| 1 | $z^2$ | $h^2$ |
+| 2 | $z^3,\ z^4$ | $h^3,\ h^4$ |
+| 3 | $z^5,\ z^6,\ z^7$ | $h^5,\ h^7$ |
 
 The original method takes **6 ciphertext-ciphertext multiplications** and the height method takes **5**, both at depth **3**. We can skip $h^6$ because $h^7=h^4h^3$.
 
-As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth.
+As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth. 
+
 
 # Concluding Remarks and Future Directions
 
