@@ -21,13 +21,19 @@ format:
 
 # Introduction
 
-## About the Project
+Writing an Introductory Textbook on
+Fully Homomorphic Encryption
 
 ## In Collaboration With
 
 The Field Extension Institute by 0xPARC.
 
 <!-- include FEI logo -->
+
+## Special Thanks To
+
+Dr. Jane M. Day for her endowment to CAMCOS
+with support from Dr. Barbara Bekins.
 
 # Building the Book
 
@@ -51,7 +57,6 @@ The Field Extension Institute by 0xPARC.
 - We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
 - We published the book to GitHub Pages, which is a free hosting service for static websites.
 
-# Sample of the Math Featured
 
 ## FHE and CKKS
 
@@ -91,9 +96,17 @@ Our simplified CKKS setup is as follows:
       -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
   -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+  
+  ## Intra-vector Sum
+Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
+
+  ## How do we get different Functions?
+ Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
+
+We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
   Robert -->
 
-# Sorting 
+# Sorting
 
 <!-- Nazeem and Kei -->
 
@@ -452,73 +465,88 @@ ggplot() +
 
 # Discrete Methods
 
-<!-- Sam -->
+In this section we assume that we have discrete inputs which are given as roots of unity.  
 
-## Computing with roots of unity in CKKS
+We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
 
-Suppose our data consists of integers modulo $n$. We can encode each integer $a$ as $\zeta^a$, where $\zeta = e^{2\pi i/n}$.
+## A lookup table for modular multiplication
 
-With this encoding, one multiplication gives us modular addition:
+Suppose we are given $u=\zeta^a$ and $v=\zeta^b$. Multiplying $u$ and $v$ gives $\zeta^{a+b}$. How can we get $\zeta^{ab}$?
 
-$$
-\zeta^a \cdot \zeta^b = \zeta^{a+b}.
-$$
+Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
-Can we use roots of unity to make other operations cheaper too?
-
-## Lookup Tables
-
-Given $\zeta^a$ and $\zeta^b$, we want to compute $\zeta^{ab}$.
-
-Since there are only finitely many input pairs, we can interpolate a polynomial $P$ that agrees with the multiplication table:
-
+The idea is to interpolate a polynomial that agrees with this table:
 $$
 P(\zeta^a,\zeta^b)=\zeta^{ab}
 \qquad \text{for all } a,b\in\{0,\ldots,n-1\}.
 $$
 
-We construct $P$ ahead of time in plain text and evaluate it on the encrypted inputs.
+Evaluating this polynomial on the encrypted inputs then performs the lookup.
 
-## Using symmetry in the multiplication table
+## Multivariate interpolation
 
-Let $u=\zeta^a$ and $v=\zeta^b$. Swapping $a$ and $b$ gives the same product, so the terms $u^2v$ and $uv^2$ have the same coefficient in our interpolation polynomial.
+**Keep the inputs separate.** Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
 
-We can group them: $$
-u^2v + uv^2 = uv(u+v).
+%Own slide for this%
+
+
+## Combine Inputs
+**Combine the inputs.** Since $ab=ba$, we only need to distinguish unordered pairs. We set
+$$
+t=u+v+cuv,
+$$
+choosing $c$ so that different unordered pairs give different values of $t$.
+
+For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
+
+% Include testing, it wasn't effecient%
+
+## Using symmetry in the bivariate polynomial
+
+We can also use the fact that $ab=ba$ while keeping the inputs separate. Since the multiplication table is symmetric, its bivariate interpolation polynomial satisfies $P(u,v)=P(v,u)$.
+
+For example, $u^2v$ and $uv^2$ have the same coefficient. We can group them:
+$$
+u^2v+uv^2=uv(u+v).
 $$
 
-Suppose we've already computed $u^2$, $v^2$, and $uv$.
+Suppose we have already computed $u^2$, $v^2$, and $uv$. Computing $u^2v$ and $uv^2$ separately takes two more multiplications. Computing $uv(u+v)$ takes one.
 
-- **Separately:** $u^2 \cdot v$ and $u \cdot v^2$ take two more multiplications.
-- **Grouped:** $uv \cdot (u+v)$ takes one more multiplication.
-
-```{=html}
-<!-- Ren
-# Additional Topic
-
-## Topic Title
--->
-```
-
-```{=html}
-<!-- Ulla or Kevin
-# Applications
-
-## Applications
--->
-```
-
-## Row grouping for general $n$
-
-Group the lookup polynomial by powers of $u$:
-
+More generally, for $i<j$ we can group
 $$
-P(u,v)=R_0(v)+uR_1(v)+\cdots+u^{n-1}R_{n-1}(v).
+u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
 $$
 
-Each $R_i(v)$ is a linear combination of the same powers of $v$, so we compute those powers once and reuse them in every row.
+## Comparing the evaluations for $n=4$
 
-Once the powers of $u$ and $v$ are ready, each row with $i\geq 1$ takes one ciphertext-ciphertext multiplication. That gives $n-1$ additional multiplications.
+| Evaluation | Ciphertext-ciphertext multiplications | Depth |
+|:---|:---:|:---:|
+| Bivariate, computing each monomial | 13 | 3 |
+| Combined input, computing $t$ through $t^9$ | 9 | 5 |
+| Bivariate with symmetry | 8 | 3 |
+| Bivariate with symmetry and conjugation | 6 | 3 |
+
+Combining the inputs reduces the number of interpolation points, but we first have to form $t$ and then reach degree $9$.
+
+For fourth roots of unity, $u^3=\overline{u}$ and $v^3=\overline{v}$. In the symmetry calculation, two conjugations save another two multiplications.
+
+## What happens for larger $n$?
+
+Another way to evaluate the same polynomial is to group by rows:
+$$
+P(u,v)=B_0(v)+uB_1(v)+\cdots+u^{n-1}B_{n-1}(v).
+$$
+
+Each $B_i(v)$ uses the same powers of $v$, so we compute those powers once. Once the powers of $u$ and $v$ are ready, all $n-1$ row products can be computed in parallel.
+
+For $n=2^\ell$ with $\ell\geq 3$, using conjugation in both methods gives:
+
+| Grouping | Ciphertext-ciphertext multiplications | Depth |
+|:---|:---:|:---:|
+| By rows | $2n-3$ | $\ell$ |
+| By symmetry | $\frac94 n-5$ | $\ell+1$ |
+
+At $n=8$, both take $13$ multiplications, and row grouping uses one fewer layer. For larger powers of two, row grouping also uses fewer multiplications.
 
 ## A lookup table for discrete sign
 
@@ -689,7 +717,7 @@ P\left(\frac{1}{\sqrt{2}}\right)=1
 \qquad\text{and}\qquad
 P(1)=1.
 $$
-
+%Add unit circle here%
 ```{r}
 #| label: discrete-sign-odd-reflection
 #| echo: false
@@ -785,13 +813,13 @@ $$
 \begin{pmatrix}1/h_1\\1/h_2\\\vdots\\1/h_m\end{pmatrix}.
 $$
 
-This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Since the heights are positive and distinct, their squares are distinct. We can therefore solve for the coefficients uniquely, ahead of time in plaintext.
+This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Therefore, the matrix is invertible and we can solve for the coefficients uniquely, ahead of time in plaintext.
 
 ## Computational savings
 
 Take $b=7$. For the original lookup on the $15$th roots, conjugation gives $z^{15-k}=\overline{z^k}$, so it is enough to compute powers through $z^7$.
 
-For the height method, use the $16$th roots and extract $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
+For the height method, use the $16$th roots and interpolate on $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
 
 | Multiplication layer | Original lookup | Height method |
 |:---:|:---:|:---:|
@@ -803,11 +831,42 @@ The original method takes **6 ciphertext-ciphertext multiplications** and the he
 
 As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth. 
 
-# Conclusion
+
+# Concluding Remarks and Future Directions
 
 <!-- Ulla -->
 
-## Summary and Future Research
+## Concrete Further Research
+
+- **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
+- **Sign function:** Develop better approximations to enable additional operations.
+- **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
+- **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
+- **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
+- **Further optimization:** Multiple linear regression, matrix representations and operations.
+
+## Theoretical Future Applications
+
+- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+- **Potential synergy:**
+  - AI to develop, validate, and strengthen FHE systems.
+  - FHE to enable AI agents to compute on encrypted sensitive data.
+
+## Theoretical Future Applications
+
+- **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
+- **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
+- **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
+- **Personal Applications:** Private job matching, social media, online dating.
+
+## Acknowledgements
+
+- **0xPARC** for sponsorship of and collaboration with our research
+- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+- **SJSU Department of Mathematics and Statistics**
+- Our **audience** today!
 
 ## Questions?
 
@@ -819,10 +878,10 @@ As $b$ grows, this method saves about half of ciphertext--ciphertext multiplicat
 
 <!-- 3b1b chart -->
 
-## Textbooks Tie-in 
+## Textbooks Tie-in
 
 In parallel to rise of AI, lots of discussion with faculty and students regarding textbooks.
 
 <!-- -->
 
-##
+## 

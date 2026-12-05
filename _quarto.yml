@@ -97,8 +97,11 @@ format:
   pdf:
     pdf-engine: xelatex
     documentclass: scrbook
-    header-incldues: 
-      \titlehead{\includegraphics{cover.png}}
+    # full-page cover before the title page (KOMA \extratitle)
+    include-in-header:
+      text: |
+        \usepackage{eso-pic}
+        \extratitle{\AddToShipoutPictureBG*{\AtPageLowerLeft{\hspace*{-3pt}\raisebox{-3pt}{\includegraphics[width=\dimexpr\paperwidth+6pt\relax]{cover.png}}}}\thispagestyle{empty}\mbox{}}
 #    pdf-standard: ua-2
 
 # store any code computations 
