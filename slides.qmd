@@ -818,23 +818,19 @@ $$
 \begin{pmatrix}1/h_1\\1/h_2\\\vdots\\1/h_m\end{pmatrix}.
 $$
 
-This is a **Vandermonde matrix** on $h_1^2,\ldots,h_m^2$. Therefore, the matrix is invertible and we can solve for the coefficients uniquely, ahead of time in plaintext.
+This is a **Vandermonde matrix**, so is invertible and we can solve for the coefficients uniquely.
 
-## Computational savings
+## Fewer multiplications at the same depth
 
-Take $b=7$. For the original lookup on the $15$th roots, conjugation gives $z^{15-k}=\overline{z^k}$, so it is enough to compute powers through $z^7$.
+Discrete sign on $[-7,7]$.
 
-For the height method, use the $16$th roots and interpolate on $h=(z-\bar z)/(2i)$. There are four positive heights, so $P$ uses only $h,h^3,h^5,h^7$.
+| Method | Ciphertext–ciphertext multiplications | Depth |
+|:---|:---:|:---:|
+| Direct lookup with conjugation | 6 | 3 |
+| **Height and odd method** | **5** | **3** |
 
-| Multiplication layer | Original lookup | Height method |
-|:---:|:---:|:---:|
-| 1 | $z^2$ | $h^2$ |
-| 2 | $z^3,\ z^4$ | $h^3,\ h^4$ |
-| 3 | $z^5,\ z^6,\ z^7$ | $h^5,\ h^7$ |
-
-The original method takes **6 ciphertext-ciphertext multiplications** and the height method takes **5**, both at depth **3**. We can skip $h^6$ because $h^7=h^4h^3$.
-
-As $b$ grows, this method saves about half of ciphertext--ciphertext multiplications with the same depth. 
+For large $b$, the height method uses roughly half as many
+multiplications at the same depth.
 
 
 # Concluding Remarks and Future Directions
