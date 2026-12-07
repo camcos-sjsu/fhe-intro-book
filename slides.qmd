@@ -461,98 +461,112 @@ ggplot() +
 
 ## Performance Results
 
-## Applications
+##Discrete Methods: Last Semester
 
-# Discrete Methods
+- Let inputs be stored as roots of unity to capture modular data
+  - Store $a$ as $\zeta^a$
+- We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
+- We can use Lagrange interpolation to get a single input function
 
-In this section we assume that we have discrete inputs which are given as roots of unity.  
-
+::: {.notes}
+Last semester we used Lagrange interpolation for one-input lookups.
+This semester we asked how to handle two inputs, starting with modular multiplication.
 We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
-
+:::
 ## A lookup table for modular multiplication
 
-Suppose we are given $u=\zeta^a$ and $v=\zeta^b$. Multiplying $u$ and $v$ gives $\zeta^{a+b}$. How can we get $\zeta^{ab}$?
+How can we get $\zeta^{ab}$?
 
 Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
-The idea is to interpolate a polynomial that agrees with this table:
+We would like to interpolate a polynomial such that
 $$
 P(\zeta^a,\zeta^b)=\zeta^{ab}
 \qquad \text{for all } a,b\in\{0,\ldots,n-1\}.
 $$
 
-Evaluating this polynomial on the encrypted inputs then performs the lookup.
-
-## Multivariate interpolation
-
-**Keep the inputs separate.** Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
-
-%Own slide for this%
-
+Evaluating this polynomial on the encrypted inputs performs the lookup.
 
 ## Combine Inputs
-**Combine the inputs.** Since $ab=ba$, we only need to distinguish unordered pairs. We set
+
+The idea is to combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish unordered pairs. 
+
+We set
 $$
 t=u+v+cuv,
 $$
-choosing $c$ so that different unordered pairs give different values of $t$.
+
 
 For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
 
-% Include testing, it wasn't effecient%
+
+
+
+
+## Multivariate interpolation
+
+Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
+
+- Hold $u$ constant at each value and interpolate $v$
+- Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
+
+**n=4:** 13 multiplications at depth 3
+
+## Row grouping + conjugation
+
+- Group rows
+$$
+P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
+$$
+
+- Conjugate to get higher powers of $u$ and $v$
+$$
+z^{n-k}=\overline{z^k}
+$$
+
+**$n=4$:** 5 multiplications at depth 2, significantly better than single-variate
 
 ## Using symmetry in the bivariate polynomial
 
-We can also use the fact that $ab=ba$ while keeping the inputs separate. Since the multiplication table is symmetric, its bivariate interpolation polynomial satisfies $P(u,v)=P(v,u)$.
+Since the function is symmetric, the polynomial is also symmetric.
 
-For example, $u^2v$ and $uv^2$ have the same coefficient. We can group them:
+- For example, $u^2v$ and $uv^2$ have the same coefficient.
 $$
 u^2v+uv^2=uv(u+v).
 $$
-
-Suppose we have already computed $u^2$, $v^2$, and $uv$. Computing $u^2v$ and $uv^2$ separately takes two more multiplications. Computing $uv(u+v)$ takes one.
 
 More generally, for $i<j$ we can group
 $$
 u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
 $$
 
-## Comparing the evaluations for $n=4$
+## Row grouping had the lowest cost at $n=4$
 
-| Evaluation | Ciphertext-ciphertext multiplications | Depth |
+| Evaluation | Ciphertext–ciphertext multiplications | Depth |
 |:---|:---:|:---:|
-| Bivariate, computing each monomial | 13 | 3 |
-| Combined input, computing $t$ through $t^9$ | 9 | 5 |
-| Bivariate with symmetry | 8 | 3 |
-| Bivariate with symmetry and conjugation | 6 | 3 |
+| Bivariate, monomial by monomial | 13 | 3 |
+| Combined input, powers through $t^9$ | 9 | 5 |
+| Bivariate, symmetry grouping | 8 | 3 |
+| Bivariate, symmetry grouping + conjugation | 6 | 3 |
+| **Bivariate, row grouping + conjugation** | **5** | **2** |
 
-Combining the inputs reduces the number of interpolation points, but we first have to form $t$ and then reach degree $9$.
+## Row grouping is still better as $n$ grows
 
-For fourth roots of unity, $u^3=\overline{u}$ and $v^3=\overline{v}$. In the symmetry calculation, two conjugations save another two multiplications.
+$n=2^\ell\geq 8$, with conjugation in both methods.
 
-## What happens for larger $n$?
-
-Another way to evaluate the same polynomial is to group by rows:
-$$
-P(u,v)=B_0(v)+uB_1(v)+\cdots+u^{n-1}B_{n-1}(v).
-$$
-
-Each $B_i(v)$ uses the same powers of $v$, so we compute those powers once. Once the powers of $u$ and $v$ are ready, all $n-1$ row products can be computed in parallel.
-
-For $n=2^\ell$ with $\ell\geq 3$, using conjugation in both methods gives:
-
-| Grouping | Ciphertext-ciphertext multiplications | Depth |
+| Grouping | Ciphertext–ciphertext multiplications | Depth |
 |:---|:---:|:---:|
-| By rows | $2n-3$ | $\ell$ |
-| By symmetry | $\frac94 n-5$ | $\ell+1$ |
+| Rows | $2n-3$ | $\ell$ |
+| Symmetry | $\frac94 n-5$ | $\ell+1$ |
 
-At $n=8$, both take $13$ multiplications, and row grouping uses one fewer layer. For larger powers of two, row grouping also uses fewer multiplications.
+**$n=8$:**, both use 13 multiplications.  
+**$n\ge16$:** row grouping also uses multiplications.
 
 ## A lookup table for discrete sign
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$. We want a polynomial $S$ with the following values:
+For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$. 
 
 ```{r}
 #| label: discrete-sign-seven-roots
@@ -658,13 +672,6 @@ sign_circle <- function(n, show_heights = FALSE) {
 sign_circle(7)
 ``` 
 
-$$
-\begin{array}{c|rrrrrrr}
-a         & -3 & -2 & -1 & 0 & 1 & 2 & 3 \\
-\xi^a     & \xi^4 & \xi^5 & \xi^6 & 1 & \xi & \xi^2 & \xi^3 \\
-S(\xi^a)  & -1 & -1 & -1 & 0 & 1 & 1 & 1
-\end{array}
-$$
 
 We can interpolate on these seven roots. In general, interpolating on all $2b+1$ roots gives a polynomial of degree at most $2b$.
 
@@ -705,11 +712,9 @@ sign_circle(8, show_heights = TRUE)
 Seven inputs give us only five distinct heights to interpolate on.
 
 
-## Odd symmetry reduces five conditions to two
+## Odd symmetry reduces points of interpolation again
 
-We can make one further improvement by using the fact that the sign function is odd.
-
-Suppose we choose a polynomial $P$ with only odd-degree terms. Then $P(-h) = -P(h)$ and $P(0) = 0$.
+The sign function has the property of being odd.  That is, $-P(h) = P(-h)$
 
 For $b=3$, it is enough to choose $P$ so that
 $$
@@ -717,7 +722,7 @@ P\left(\frac{1}{\sqrt{2}}\right)=1
 \qquad\text{and}\qquad
 P(1)=1.
 $$
-%Add unit circle here%
+
 ```{r}
 #| label: discrete-sign-odd-reflection
 #| echo: false
