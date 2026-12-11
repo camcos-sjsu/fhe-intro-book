@@ -21,8 +21,7 @@ format:
 
 # Introduction
 
-Writing an Introductory Textbook on
-Fully Homomorphic Encryption
+Writing an Introductory Textbook on Fully Homomorphic Encryption
 
 ## In Collaboration With
 
@@ -32,8 +31,7 @@ The Field Extension Institute by 0xPARC.
 
 ## Special Thanks To
 
-Dr. Jane M. Day for her endowment to CAMCOS
-with support from Dr. Barbara Bekins.
+Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins.
 
 # Building the Book
 
@@ -41,27 +39,26 @@ with support from Dr. Barbara Bekins.
 
 ## Tech Stack: Quarto
 
-- We used Quarto to write the book.
+-   We used Quarto to write the book.
 
-- Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
+-   Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
 
-- It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
+-   It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
 
-- Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, 0xParC.
+-   Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, 0xParC.
 
-- Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
+-   Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
 
 ## Tech Stack: git
 
-- We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
-- We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
-- We published the book to GitHub Pages, which is a free hosting service for static websites.
-
+-   We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
+-   We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
+-   We published the book to GitHub Pages, which is a free hosting service for static websites.
 
 ## FHE and CKKS
 
-- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
-- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
+-   Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
+-   CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
 
 ## A Quick Review of FHE
 
@@ -78,33 +75,33 @@ Our simplified CKKS setup is as follows:
 
 <!-- utilize visuals from book if possible -->
 
-- **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
-- (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
-- **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
-- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
+-   **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
+-   (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
+-   **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
+-   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
 
-  ## Levels and Precision
-  - Numbers get worse in three ways as we compute on them: noise, level, and time.
-  -   **precision** refers to a way an encryption of a number "decays with time"
+      ## Levels and Precision
+      - Numbers get worse in three ways as we compute on them: noise, level, and time.
+      -   **precision** refers to a way an encryption of a number "decays with time"
 
-      -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
-      -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
+          -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
+          -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
-  -   **(encryption) level** refers to the decryptability.
+      -   **(encryption) level** refers to the decryptability.
 
-      -   For example, assume a fresh ciphertext starts off at "level 35."
-      -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
+          -   For example, assume a fresh ciphertext starts off at "level 35."
+          -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
-  -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
-  
-  ## Intra-vector Sum
-Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
+      -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+      
+      ## Intra-vector Sum
+    Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
 
-  ## How do we get different Functions?
- Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
+      ## How do we get different Functions?
+     Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
 
-We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
-  Robert -->
+    We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
+      Robert -->
 
 # Sorting
 
@@ -116,21 +113,21 @@ We show the Taylor approximation of the **exponential function** as an illustrat
 
 Previously, we covered:
 
-- Bubble sort
+-   Bubble sort
 
-- Odd-Even sort
+-   Odd-Even sort
 
-- Bitonic sort
+-   Bitonic sort
 
 ## Article by Mazzone et al.
 
 \Large
 
 ::: incremental
-- Application of statistical ranks to sorting
-- Why?
-  - A "good swap" is computational heavy
-  - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
+-   Application of statistical ranks to sorting
+-   Why?
+    -   A "good swap" is computational heavy
+    -   Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
 :::
 
 ## Statistical Rank
@@ -152,6 +149,7 @@ $$
 ## Statistical Rank
 
 ::: incremental
+Let's Say $A$ is our replicated input matrix.
 $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{30} & 10 & 40 & 20 \\
@@ -175,12 +173,13 @@ $$
 \end{bmatrix}}
 $$ \pause
 
+By applying our sign function, we can sum the rows + 1 to get our rank vector.
 $$
 \overset{\displaystyle \mathrm{sign}(M)}{\begin{bmatrix}
-\focus{0} & 0 & 1 & 0 \\
-\focus{1} & 0 & 1 & 1 \\
+\focus{0} & 1 & 0 & 1 \\
 \focus{0} & 0 & 0 & 0 \\
-\focus{1} & 0 & 1 & 0
+\focus{1} & 1 & 0 & 1 \\
+\focus{0} & 1 & 0 & 0
 \end{bmatrix}}
 \xrightarrow{\text{SUM}}
 \overset{\displaystyle R}{\begin{bmatrix}
@@ -200,7 +199,8 @@ $$
 :::
 
 ## Rank-Based Sorting
-
+After calculating our rank vector, we can start our sort. \newline
+We will start with a replicated rank vector matrix and a dummy matrix B.
 $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{3} & 1 & 4 & 2 \\
@@ -215,6 +215,13 @@ $$
 3 & 3 & 3 & 3 \\
 4 & 4 & 4 & 4
 \end{bmatrix}}
+\xrightarrow{\text{}}
+\overset{\displaystyle A-B}{\begin{bmatrix}
+2 & 0 & 3 & 1 \\
+1 & -1 & 2 & 0 \\
+0 & -2 & 1 & -1 \\
+-1 & -3 & 0 & -2
+\end{bmatrix}}
 \xrightarrow{\text{IND}}
 \overset{\displaystyle C}{\begin{bmatrix}
 \focus{0} & 1 & 0 & 0 \\
@@ -225,7 +232,7 @@ $$
 $$
 
 \pause
-
+By multiplying with our replicated input, we can end with our sorted vector.
 $$
 \overset{\displaystyle C}{\begin{bmatrix}
 \focus{0} & 1 & 0 & 0 \\
@@ -257,7 +264,8 @@ $$
 $$
 
 ## Tie Correction
-
+When a tie is present we will need a tie correction. \newline
+Start with our replicated input matrix and its transpose. \newline
 $$
 \overset{\displaystyle A}{\begin{bmatrix}
 30 & \tied{10} & \tied{10} & 20 \\
@@ -282,7 +290,7 @@ $$
 $$
 
 \pause
-
+By multiplying with an upper diagonal matrix, we can offset the tie.
 $$
 \overset{\displaystyle M_1}{\begin{bmatrix}
 1 & 0 & 0 & 0 \\
@@ -308,8 +316,33 @@ $$
 
 ## Tie Correction
 
-Let s1 be the sum of M1, and s2 be the sum of M2
+Let s1 be the sum of M1, and s2 be the sum of M2.
 
+$$
+\overset{\displaystyle M_1}{\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \tied{1} & \tied{1} & 0 \\
+0 & \tied{1} & \tied{1} & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}}
+\xrightarrow{\text{SUM}}
+\overset{\displaystyle s_1}{\begin{bmatrix}
+1 \\ 2 \\ 2 \\ 1
+\end{bmatrix}}
+\qquad
+\overset{\displaystyle M_2}{\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \tied{1} & \tied{1} & 0 \\
+0 & \tied{0} & \tied{1} & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}}
+\xrightarrow{\text{SUM}}
+\overset{\displaystyle s_2}{\begin{bmatrix}
+1 \\ 2 \\ 1 \\ 1
+\end{bmatrix}}
+$$
+\pause
+By subtracting s1 with s2, we end with an offset vector to add to the original rank calculation.
 $$
 \overset{\displaystyle s_1}{\begin{bmatrix}
 1 \\
@@ -361,11 +394,11 @@ $$
 ::: incremental
 The differences from the original strategy
 
-- Usage of 0.5 vs 0 and 1
+-   Usage of 0.5 vs 0 and 1
 
-- Discrete vs Continuous
+-   Discrete vs Continuous
 
-- Application for Roots of Unity
+-   Application for Roots of Unity
 :::
 
 ## Roots of Unity in Sort
@@ -463,24 +496,22 @@ ggplot() +
 
 ##Discrete Methods: Last Semester
 
-- Let inputs be stored as roots of unity to capture modular data
-  - Store $a$ as $\zeta^a$
-- We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
-- We can use Lagrange interpolation to get a single input function
+-   Let inputs be stored as roots of unity to capture modular data
+    -   Store $a$ as $\zeta^a$
+-   We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
+-   We can use Lagrange interpolation to get a single input function
 
-::: {.notes}
-Last semester we used Lagrange interpolation for one-input lookups.
-This semester we asked how to handle two inputs, starting with modular multiplication.
-We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
+::: notes
+Last semester we used Lagrange interpolation for one-input lookups. This semester we asked how to handle two inputs, starting with modular multiplication. We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
 :::
+
 ## A lookup table for modular multiplication
 
 How can we get $\zeta^{ab}$?
 
 Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
-We would like to interpolate a polynomial such that
-$$
+We would like to interpolate a polynomial such that $$
 P(\zeta^a,\zeta^b)=\zeta^{ab}
 \qquad \text{for all } a,b\in\{0,\ldots,n-1\}.
 $$
@@ -489,61 +520,51 @@ Evaluating this polynomial on the encrypted inputs performs the lookup.
 
 ## Combine Inputs
 
-The idea is to combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish unordered pairs. 
+The idea is to combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish unordered pairs.
 
-We set
-$$
+We set $$
 t=u+v+cuv,
 $$
 
-
 For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
-
-
-
-
 
 ## Multivariate interpolation
 
 Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
 
-- Hold $u$ constant at each value and interpolate $v$
-- Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
+-   Hold $u$ constant at each value and interpolate $v$
+-   Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
 
 **n=4:** 13 multiplications at depth 3
 
 ## Row grouping + conjugation
 
-- Group rows
-$$
-P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
-$$
+-   Group rows $$
+    P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
+    $$
 
-- Conjugate to get higher powers of $u$ and $v$
-$$
-z^{n-k}=\overline{z^k}
-$$
+-   Conjugate to get higher powers of $u$ and $v$ $$
+    z^{n-k}=\overline{z^k}
+    $$
 
-**$n=4$:** 5 multiplications at depth 2, significantly better than single-variate
+$n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
 ## Using symmetry in the bivariate polynomial
 
 Since the function is symmetric, the polynomial is also symmetric.
 
-- For example, $u^2v$ and $uv^2$ have the same coefficient.
-$$
-u^2v+uv^2=uv(u+v).
-$$
+-   For example, $u^2v$ and $uv^2$ have the same coefficient. $$
+    u^2v+uv^2=uv(u+v).
+    $$
 
-More generally, for $i<j$ we can group
-$$
+More generally, for $i<j$ we can group $$
 u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
 $$
 
 ## Row grouping had the lowest cost at $n=4$
 
 | Evaluation | Ciphertext–ciphertext multiplications | Depth |
-|:---|:---:|:---:|
+|:---|:--:|:--:|
 | Bivariate, monomial by monomial | 13 | 3 |
 | Combined input, powers through $t^9$ | 9 | 5 |
 | Bivariate, symmetry grouping | 8 | 3 |
@@ -554,19 +575,19 @@ $$
 
 $n=2^\ell\geq 8$, with conjugation in both methods.
 
-| Grouping | Ciphertext–ciphertext multiplications | Depth |
-|:---|:---:|:---:|
-| Rows | $2n-3$ | $\ell$ |
-| Symmetry | $\frac94 n-5$ | $\ell+1$ |
+| Grouping | Ciphertext–ciphertext multiplications |  Depth   |
+|:---------|:-------------------------------------:|:--------:|
+| Rows     |                $2n-3$                 |  $\ell$  |
+| Symmetry |             $\frac94 n-5$             | $\ell+1$ |
 
-**$n=8$:**, both use 13 multiplications.  
-**$n\ge16$:** row grouping also uses multiplications.
+$n=8$:, both use 13 multiplications.\
+$n\ge16$: row grouping also uses multiplications.
 
 ## A lookup table for discrete sign
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$. 
+For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$.
 
 ```{r}
 #| label: discrete-sign-seven-roots
@@ -670,8 +691,7 @@ sign_circle <- function(n, show_heights = FALSE) {
 }
 
 sign_circle(7)
-``` 
-
+```
 
 We can interpolate on these seven roots. In general, interpolating on all $2b+1$ roots gives a polynomial of degree at most $2b$.
 
@@ -695,7 +715,6 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 
 ## Different inputs can have the same height
 
-
 ```{r}
 #| label: discrete-sign-shared-heights
 #| echo: false
@@ -708,16 +727,13 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 sign_circle(8, show_heights = TRUE)
 ```
 
-
 Seven inputs give us only five distinct heights to interpolate on.
-
 
 ## Odd symmetry reduces points of interpolation again
 
-The sign function has the property of being odd.  That is, $-P(h) = P(-h)$
+The sign function has the property of being odd. That is, $-P(h) = P(-h)$
 
-For $b=3$, it is enough to choose $P$ so that
-$$
+For $b=3$, it is enough to choose $P$ so that $$
 P\left(\frac{1}{\sqrt{2}}\right)=1
 \qquad\text{and}\qquad
 P(1)=1.
@@ -774,13 +790,11 @@ ggplot() +
 
 ## Finding the polynomial when $b=3$
 
-Odd polynomials hold the property of only containing odd powers, so write
-$$
+Odd polynomials hold the property of only containing odd powers, so write $$
 P(y)=c_1y+c_2y^3.
 $$
 
-Substituting the two positive heights gives
-$$
+Substituting the two positive heights gives $$
 \begin{aligned}
 P(1/\sqrt{2})=1
 &\quad\Longrightarrow\quad
@@ -791,8 +805,7 @@ c_1+c_2=1.
 \end{aligned}
 $$
 
-Solving gives
-$$
+Solving gives $$
 P(y)=(2\sqrt{2}-1)y+(2-2\sqrt{2})y^3.
 $$
 
@@ -800,13 +813,11 @@ For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\
 
 ## The Vandermonde system for general $b$
 
-Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write
-$$
+Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write $$
 P(y)=c_1y+c_2y^3+\cdots+c_my^{2m-1}.
 $$
 
-Dividing each equation $P(h_i)=1$ by $h_i$ gives
-$$
+Dividing each equation $P(h_i)=1$ by $h_i$ gives $$
 \begin{pmatrix}
 1 & h_1^2 & \cdots & (h_1^2)^{m-1}\\
 1 & h_2^2 & \cdots & (h_2^2)^{m-1}\\
@@ -824,14 +835,12 @@ This is a **Vandermonde matrix**, so is invertible and we can solve for the coef
 
 Discrete sign on $[-7,7]$.
 
-| Method | Ciphertext–ciphertext multiplications | Depth |
-|:---|:---:|:---:|
-| Direct lookup with conjugation | 6 | 3 |
-| **Height and odd method** | **5** | **3** |
+| Method                         | Ciphertext–ciphertext multiplications | Depth |
+|:-------------------------------|:-------------------------------------:|:-----:|
+| Direct lookup with conjugation |                   6                   |   3   |
+| **Height and odd method**      |                 **5**                 | **3** |
 
-For large $b$, the height method uses roughly half as many
-multiplications at the same depth.
-
+For large $b$, the height method uses roughly half as many multiplications at the same depth.
 
 # Concluding Remarks and Future Directions
 
@@ -839,35 +848,35 @@ multiplications at the same depth.
 
 ## Concrete Further Research
 
-- **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
-- **Sign function:** Develop better approximations to enable additional operations.
-- **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
-- **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
-- **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
-- **Further optimization:** Multiple linear regression, matrix representations and operations.
+-   **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
+-   **Sign function:** Develop better approximations to enable additional operations.
+-   **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
+-   **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
+-   **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
+-   **Further optimization:** Multiple linear regression, matrix representations and operations.
 
 ## Theoretical Future Applications
 
-- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
-- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
-- **Potential synergy:**
-  - AI to develop, validate, and strengthen FHE systems.
-  - FHE to enable AI agents to compute on encrypted sensitive data.
+-   **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+-   **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+-   **Potential synergy:**
+    -   AI to develop, validate, and strengthen FHE systems.
+    -   FHE to enable AI agents to compute on encrypted sensitive data.
 
 ## Theoretical Future Applications
 
-- **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
-- **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
-- **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
-- **Personal Applications:** Private job matching, social media, online dating.
+-   **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
+-   **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
+-   **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
+-   **Personal Applications:** Private job matching, social media, online dating.
 
 ## Acknowledgements
 
-- **0xPARC** for sponsorship of and collaboration with our research
-- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
-- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
-- **SJSU Department of Mathematics and Statistics**
-- Our **audience** today!
+-   **0xPARC** for sponsorship of and collaboration with our research
+-   **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+-   Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+-   **SJSU Department of Mathematics and Statistics**
+-   Our **audience** today!
 
 ## Questions?
 
