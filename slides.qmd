@@ -494,7 +494,7 @@ ggplot() +
 
 ## Performance Results
 
-##Discrete Methods: Last Semester
+# Discrete Methods: Last Semester
 
 -   Let inputs be stored as roots of unity to capture modular data
     -   Store $a$ as $\zeta^a$
