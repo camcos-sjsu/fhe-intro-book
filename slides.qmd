@@ -842,6 +842,150 @@ Discrete sign on $[-7,7]$.
 
 For large $b$, the height method uses roughly half as many multiplications at the same depth.
 
+# Applications
+
+## Application: Scheduling a Meeting Privately
+
+::::: columns
+:::: {.column width="50%"}
+- A group needs a meeting time, but nobody wants to share their calendar.
+- Each person **encrypts** their week: $1$ = busy, $0$ = free.
+- A server combines the encrypted calendars **without seeing any of them**.
+- Only the result is decrypted: "everyone is free at 10 AM."
+- Same idea: hospital shift planning, booking shared rooms, class times across programs.
+::::
+
+:::: {.column width="46%"}
+\small
+
+|        | 9 AM | 10 AM | 11 AM | 12 PM |
+|:-------|:----:|:-----:|:-----:|:-----:|
+| Bob    |  1   |   0   |   0   |   1   |
+| Dave    |  0   |   0   |   1   |   1   |
+| Mark    |  0   |   0   |   0   |   1   |
+
+\vspace{0.5em}
+The server only ever holds ciphertexts of these rows.
+::::
+:::::
+
+## Two Naive Approaches
+
+**1. Multiply the complements** (free $= 1 - \text{busy}$)
+$$
+\underbrace{\mathtt{enc}(0,1,1,0)}_{\text{Bob free}} \cdot \underbrace{\mathtt{enc}(1,1,0,0)}_{\text{Dave free}} \cdot \underbrace{\mathtt{enc}(1,1,1,0)}_{\text{Mark free}} = \mathtt{enc}(0,\focus{1},0,0)
+$$
+
+- A slot stays $1$ only if **everyone** is free (multiplying is an AND): \focus{10 AM}.
+- **Catch:** if no time works for everyone, the answer is all zeros. It cannot find the *best* time.
+
+**2. Just add the calendars**
+$$
+\mathtt{enc}(1,0,0,1) + \mathtt{enc}(0,0,1,1) + \mathtt{enc}(0,0,0,1) = \mathtt{enc}(1,\focus{0},1,3)
+$$
+
+- Each slot holds how many people are busy; the key holder decrypts and picks the smallest: \focus{10 AM}.
+- **Catch:** this does find the best time, but the key holder sees the busy count for *every* slot.
+
+## Finding the Best Time: Discrete Sign
+
+::::: columns
+:::: {.column width="47%"}
+\small
+
+\begin{itemize}
+\setlength{\itemsep}{1.1em}
+\item Now Dave is busy at 10 AM and Mark at 9 AM. Multiplying the complements gives $(0,0,0,0)$: no answer.
+\item \textbf{Discrete sign} (roots of unity) can rank the slots. With 3 people: free $\mapsto 1$, busy $\mapsto i$, multiply per slot. Each busy person is a quarter turn, so the product is $i^{\#\text{busy}}$.
+\item Exact test $\tfrac14(1 + t + t^2 + t^3)$: $1$ if $t = 1$, else $0$. Ask ``0 busy?''; if no slot passes, turn back by $-i$ and ask ``1 busy?'', and so on.
+\item Decrypt only the first level with a slot.
+\end{itemize}
+::::
+
+:::: {.column width="49%"}
+\footnotesize
+
+| Slot  | Bob$\cdot$Dave$\cdot$Mark | Busy | 0 busy? | 1 busy? |
+|:------|:------------------------:|:----:|:-------:|:-------:|
+| 9 AM  | $i \cdot 1 \cdot i = -1$ | 2 | 0 | 0 |
+| 10 AM | $1 \cdot i \cdot 1 = i$  | 1 | 0 | \focus{1} |
+| 11 AM | $1 \cdot i \cdot 1 = i$  | 1 | 0 | \focus{1} |
+| 12 PM | $i \cdot i \cdot i = -i$ | 3 | 0 | 0 |
+
+\vspace{0.6em}
+\centerline{\textbf{What the key holder sees}}
+\vspace{-1.2em}
+
+| Method                 | Decrypted           |
+|:-----------------------|:-------------------:|
+| Multiply complements   | $(0,0,0,0)$         |
+| Just add the calendars | $(2,1,1,3)$         |
+| Discrete sign          | $(0,\focus{1},\focus{1},0)$ |
+::::
+:::::
+
+## Application: Anonymous Course Evaluation
+
+::::: columns
+:::: {.column width="52%"}
+- Students rate a course from 1 to 5 stars, but nobody wants their own rating traced back to them.
+- Each student **encrypts** their rating; the server never sees any of them.
+- **Mean:** add everyone's ratings, then multiply by the public constant $1/n$ (the Book's mean).
+- **Mode:** the Book's mode (difference matrix) needs an equality test. With only 5 possible ratings, adding one-hot votes is enough.
+- Only **6 numbers** are decrypted: the mean and the five counts, not who gave which rating.
+::::
+
+:::: {.column width="44%"}
+\small
+
+**Example: 6 students**
+
+Ratings (never seen): 4, 4, 5, 5, 3, 1
+
+\vspace{0.5em}
+
+| Stars | Count |
+|:-----:|:-----:|
+| 1 | 1 |
+| 2 | 0 |
+| 3 | 1 |
+| 4 | \focus{2} |
+| 5 | \focus{2} |
+
+\vspace{0.3em}
+Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
+::::
+:::::
+
+## How It Works: Just Add One-Hot Ratings
+
+::::: columns
+:::: {.column width="50%"}
+\small
+
+- Each student makes a **one-hot** vector on their own device (a 1 under their rating, 0 elsewhere) and encrypts it.
+- **Why one-hot?** Each student knows their own rating, so they encode it themselves and counting is just addition. (From plain numbers, our discrete methods could still count exactly, at the cost of a few multiplications.)
+- The server **adds** all the vectors: the sum is the count for each rating.
+- **Mean:** weight the counts by the public star values $1,\dots,5$, add, multiply by $1/n$, giving $22/6 \approx 3.67$.
+- Decrypt the counts; the **mode** is the largest, read off in plaintext.
+::::
+
+:::: {.column width="46%"}
+\small
+
+| Rating   | 1 | 2 | 3 | 4 | 5 |
+|:---------|:-:|:-:|:-:|:-:|:-:|
+| 4        | 0 | 0 | 0 | 1 | 0 |
+| 4        | 0 | 0 | 0 | 1 | 0 |
+| 5        | 0 | 0 | 0 | 0 | 1 |
+| 5        | 0 | 0 | 0 | 0 | 1 |
+| 3        | 0 | 0 | 1 | 0 | 0 |
+| 1        | 1 | 0 | 0 | 0 | 0 |
+| **Sum**  | 1 | 0 | 1 | \focus{2} | \focus{2} |
+
+::::
+:::::
+
 # Concluding Remarks and Future Directions
 
 <!-- Ulla -->
