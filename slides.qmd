@@ -1,6 +1,13 @@
 ---
 title: "FA 2026 Presentation"
-author: "Presenter Names"
+author:
+  - Kevin Chang
+  - John Dwyer
+  - Sam Ford
+  - Nazeem Kamel
+  - Kei Matsumoto
+  - Ulla Wilcox
+  - Robert Yav
 institute: "San José State University"
 editor: visual
 format:
@@ -25,9 +32,9 @@ Writing an Introductory Textbook on Fully Homomorphic Encryption
 
 ## In Collaboration With
 
-The Field Extension Institute by 0xPARC.
+\includegraphics{sldies_files/feibird.png}
 
-<!-- include FEI logo -->
+Field Extension Institute
 
 ## Special Thanks To
 
@@ -39,26 +46,26 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 
 ## Tech Stack: Quarto
 
--   We used Quarto to write the book.
+- We used Quarto to write the book.
 
--   Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
+- Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
 
--   It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
+- It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
 
--   Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, 0xParC.
+- Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, FEI.
 
--   Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
+- Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
 
 ## Tech Stack: git
 
--   We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
--   We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
--   We published the book to GitHub Pages, which is a free hosting service for static websites.
+- We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
+- We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
+- We published the book to GitHub Pages, which is a free hosting service for static websites.
 
 ## FHE and CKKS
 
--   Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
--   CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
+- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
+- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
 
 ## A Quick Review of FHE
 
@@ -75,33 +82,33 @@ Our simplified CKKS setup is as follows:
 
 <!-- utilize visuals from book if possible -->
 
--   **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
--   (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
--   **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
--   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
+- **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
+- (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
+- **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
+- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
 
-      ## Levels and Precision
-      - Numbers get worse in three ways as we compute on them: noise, level, and time.
-      -   **precision** refers to a way an encryption of a number "decays with time"
+    ## Levels and Precision
+    - Numbers get worse in three ways as we compute on them: noise, level, and time.
+    -   **precision** refers to a way an encryption of a number "decays with time"
 
-          -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
-          -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
+        -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
+        -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
-      -   **(encryption) level** refers to the decryptability.
+    -   **(encryption) level** refers to the decryptability.
 
-          -   For example, assume a fresh ciphertext starts off at "level 35."
-          -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
+        -   For example, assume a fresh ciphertext starts off at "level 35."
+        -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
-      -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
-      
-      ## Intra-vector Sum
-    Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
+    -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
 
-      ## How do we get different Functions?
-     Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
+    ## Intra-vector Sum
+  Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
 
-    We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
-      Robert -->
+    ## How do we get different Functions?
+   Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
+
+  We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
+    Robert -->
 
 # Sorting
 
@@ -113,21 +120,21 @@ Our simplified CKKS setup is as follows:
 
 Previously, we covered:
 
--   Bubble sort
+- Bubble sort
 
--   Odd-Even sort
+- Odd-Even sort
 
--   Bitonic sort
+- Bitonic sort
 
 ## Article by Mazzone et al.
 
 \Large
 
 ::: incremental
--   Application of statistical ranks to sorting
--   Why?
-    -   A "good swap" is computational heavy
-    -   Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
+- Application of statistical ranks to sorting
+- Why?
+  - A "good swap" is computational heavy
+  - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
 :::
 
 ## Statistical Rank
@@ -149,8 +156,7 @@ $$
 ## Statistical Rank
 
 ::: incremental
-Let's Say $A$ is our replicated input matrix.
-$$
+Let's Say $A$ is our replicated input matrix. $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{30} & 10 & 40 & 20 \\
 \focus{30} & 10 & 40 & 20 \\
@@ -173,8 +179,7 @@ $$
 \end{bmatrix}}
 $$ \pause
 
-By applying our sign function, we can sum the rows + 1 to get our rank vector.
-$$
+By applying our sign function, we can sum the rows + 1 to get our rank vector. $$
 \overset{\displaystyle \mathrm{sign}(M)}{\begin{bmatrix}
 \focus{0} & 1 & 0 & 1 \\
 \focus{0} & 0 & 0 & 0 \\
@@ -199,9 +204,8 @@ $$
 :::
 
 ## Rank-Based Sorting
-After calculating our rank vector, we can start our sort. \newline
-We will start with a replicated rank vector matrix and a dummy matrix B.
-$$
+
+After calculating our rank vector, we can start our sort. \newline We will start with a replicated rank vector matrix and a dummy matrix B. $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{3} & 1 & 4 & 2 \\
 \focus{3} & 1 & 4 & 2 \\
@@ -232,8 +236,8 @@ $$
 $$
 
 \pause
-By multiplying with our replicated input, we can end with our sorted vector.
-$$
+
+By multiplying with our replicated input, we can end with our sorted vector. $$
 \overset{\displaystyle C}{\begin{bmatrix}
 \focus{0} & 1 & 0 & 0 \\
 \focus{0} & 0 & 0 & 1 \\
@@ -264,9 +268,8 @@ $$
 $$
 
 ## Tie Correction
-When a tie is present we will need a tie correction. \newline
-Start with our replicated input matrix and its transpose. \newline
-$$
+
+When a tie is present we will need a tie correction. \newline Start with our replicated input matrix and its transpose. \newline $$
 \overset{\displaystyle A}{\begin{bmatrix}
 30 & \tied{10} & \tied{10} & 20 \\
 30 & \tied{10} & \tied{10} & 20 \\
@@ -290,8 +293,8 @@ $$
 $$
 
 \pause
-By multiplying with an upper diagonal matrix, we can offset the tie.
-$$
+
+By multiplying with an upper diagonal matrix, we can offset the tie. $$
 \overset{\displaystyle M_1}{\begin{bmatrix}
 1 & 0 & 0 & 0 \\
 0 & \tied{1} & \tied{1} & 0 \\
@@ -340,10 +343,7 @@ $$
 \overset{\displaystyle s_2}{\begin{bmatrix}
 1 \\ 2 \\ 1 \\ 1
 \end{bmatrix}}
-$$
-\pause
-By subtracting s1 with s2, we end with an offset vector to add to the original rank calculation.
-$$
+$$ \pause By subtracting s1 with s2, we end with an offset vector to add to the original rank calculation. $$
 \overset{\displaystyle s_1}{\begin{bmatrix}
 1 \\
 \tied{2} \\
@@ -394,11 +394,11 @@ $$
 ::: incremental
 The differences from the original strategy
 
--   Usage of 0.5 vs 0 and 1
+- Usage of 0.5 vs 0 and 1
 
--   Discrete vs Continuous
+- Discrete vs Continuous
 
--   Application for Roots of Unity
+- Application for Roots of Unity
 :::
 
 ## Roots of Unity in Sort
@@ -496,10 +496,10 @@ ggplot() +
 
 # Discrete Methods: Last Semester
 
--   Let inputs be stored as roots of unity to capture modular data
-    -   Store $a$ as $\zeta^a$
--   We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
--   We can use Lagrange interpolation to get a single input function
+- Let inputs be stored as roots of unity to capture modular data
+  - Store $a$ as $\zeta^a$
+- We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
+- We can use Lagrange interpolation to get a single input function
 
 ::: notes
 Last semester we used Lagrange interpolation for one-input lookups. This semester we asked how to handle two inputs, starting with modular multiplication. We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
@@ -532,20 +532,20 @@ For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polyno
 
 Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
 
--   Hold $u$ constant at each value and interpolate $v$
--   Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
+- Hold $u$ constant at each value and interpolate $v$
+- Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
 
 **n=4:** 13 multiplications at depth 3
 
 ## Row grouping + conjugation
 
--   Group rows $$
-    P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
-    $$
+- Group rows $$
+  P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
+  $$
 
--   Conjugate to get higher powers of $u$ and $v$ $$
-    z^{n-k}=\overline{z^k}
-    $$
+- Conjugate to get higher powers of $u$ and $v$ $$
+  z^{n-k}=\overline{z^k}
+  $$
 
 $n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
@@ -553,9 +553,9 @@ $n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
 Since the function is symmetric, the polynomial is also symmetric.
 
--   For example, $u^2v$ and $uv^2$ have the same coefficient. $$
-    u^2v+uv^2=uv(u+v).
-    $$
+- For example, $u^2v$ and $uv^2$ have the same coefficient. $$
+  u^2v+uv^2=uv(u+v).
+  $$
 
 More generally, for $i<j$ we can group $$
 u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
@@ -836,7 +836,7 @@ This is a **Vandermonde matrix**, so is invertible and we can solve for the coef
 Discrete sign on $[-7,7]$.
 
 | Method                         | Ciphertext–ciphertext multiplications | Depth |
-|:-------------------------------|:-------------------------------------:|:-----:|
+|:-------------------------|:------------------------------:|:-------------:|
 | Direct lookup with conjugation |                   6                   |   3   |
 | **Height and odd method**      |                 **5**                 | **3** |
 
@@ -847,40 +847,39 @@ For large $b$, the height method uses roughly half as many multiplications at th
 ## Application: Scheduling a Meeting Privately
 
 ::::: columns
-:::: {.column width="50%"}
+::: {.column width="50%"}
 - A group needs a meeting time, but nobody wants to share their calendar.
 - Each person **encrypts** their week: $1$ = busy, $0$ = free.
 - A server combines the encrypted calendars **without seeing any of them**.
 - Only the result is decrypted: "everyone is free at 10 AM."
 - Same idea: hospital shift planning, booking shared rooms, class times across programs.
-::::
+:::
 
-:::: {.column width="46%"}
+::: {.column width="46%"}
 \small
 
-|        | 9 AM | 10 AM | 11 AM | 12 PM |
-|:-------|:----:|:-----:|:-----:|:-----:|
-| Bob    |  1   |   0   |   0   |   1   |
-| Dave    |  0   |   0   |   1   |   1   |
-| Mark    |  0   |   0   |   0   |   1   |
+|      | 9 AM | 10 AM | 11 AM | 12 PM |
+|:-----|:----:|:-----:|:-----:|:-----:|
+| Bob  |  1   |   0   |   0   |   1   |
+| Dave |  0   |   0   |   1   |   1   |
+| Mark |  0   |   0   |   0   |   1   |
 
 \vspace{0.5em}
+
 The server only ever holds ciphertexts of these rows.
-::::
+:::
 :::::
 
 ## Two Naive Approaches
 
-**1. Multiply the complements** (free $= 1 - \text{busy}$)
-$$
+**1. Multiply the complements** (free $= 1 - \text{busy}$) $$
 \underbrace{\mathtt{enc}(0,1,1,0)}_{\text{Bob free}} \cdot \underbrace{\mathtt{enc}(1,1,0,0)}_{\text{Dave free}} \cdot \underbrace{\mathtt{enc}(1,1,1,0)}_{\text{Mark free}} = \mathtt{enc}(0,\focus{1},0,0)
 $$
 
 - A slot stays $1$ only if **everyone** is free (multiplying is an AND): \focus{10 AM}.
 - **Catch:** if no time works for everyone, the answer is all zeros. It cannot find the *best* time.
 
-**2. Just add the calendars**
-$$
+**2. Just add the calendars** $$
 \mathtt{enc}(1,0,0,1) + \mathtt{enc}(0,0,1,1) + \mathtt{enc}(0,0,0,1) = \mathtt{enc}(1,\focus{0},1,3)
 $$
 
@@ -890,7 +889,7 @@ $$
 ## Finding the Best Time: Discrete Sign
 
 ::::: columns
-:::: {.column width="47%"}
+::: {.column width="47%"}
 \small
 
 \begin{itemize}
@@ -900,42 +899,42 @@ $$
 \item Exact test $\tfrac14(1 + t + t^2 + t^3)$: $1$ if $t = 1$, else $0$. Ask ``0 busy?''; if no slot passes, turn back by $-i$ and ask ``1 busy?'', and so on.
 \item Decrypt only the first level with a slot.
 \end{itemize}
-::::
+:::
 
-:::: {.column width="49%"}
+::: {.column width="49%"}
 \footnotesize
 
-| Slot  | Bob$\cdot$Dave$\cdot$Mark | Busy | 0 busy? | 1 busy? |
-|:------|:------------------------:|:----:|:-------:|:-------:|
-| 9 AM  | $i \cdot 1 \cdot i = -1$ | 2 | 0 | 0 |
-| 10 AM | $1 \cdot i \cdot 1 = i$  | 1 | 0 | \focus{1} |
-| 11 AM | $1 \cdot i \cdot 1 = i$  | 1 | 0 | \focus{1} |
-| 12 PM | $i \cdot i \cdot i = -i$ | 3 | 0 | 0 |
+| Slot  | Bob$\cdot$Dave$\cdot$Mark | Busy | 0 busy? |  1 busy?  |
+|:------|:-------------------------:|:----:|:-------:|:---------:|
+| 9 AM  | $i \cdot 1 \cdot i = -1$  |  2   |    0    |     0     |
+| 10 AM |  $1 \cdot i \cdot 1 = i$  |  1   |    0    | \focus{1} |
+| 11 AM |  $1 \cdot i \cdot 1 = i$  |  1   |    0    | \focus{1} |
+| 12 PM | $i \cdot i \cdot i = -i$  |  3   |    0    |     0     |
 
 \vspace{0.6em}
 \centerline{\textbf{What the key holder sees}}
 \vspace{-1.2em}
 
-| Method                 | Decrypted           |
-|:-----------------------|:-------------------:|
-| Multiply complements   | $(0,0,0,0)$         |
-| Just add the calendars | $(2,1,1,3)$         |
+| Method                 |          Decrypted          |
+|:-----------------------|:---------------------------:|
+| Multiply complements   |         $(0,0,0,0)$         |
+| Just add the calendars |         $(2,1,1,3)$         |
 | Discrete sign          | $(0,\focus{1},\focus{1},0)$ |
-::::
+:::
 :::::
 
 ## Application: Anonymous Course Evaluation
 
 ::::: columns
-:::: {.column width="52%"}
+::: {.column width="52%"}
 - Students rate a course from 1 to 5 stars, but nobody wants their own rating traced back to them.
 - Each student **encrypts** their rating; the server never sees any of them.
 - **Mean:** add everyone's ratings, then multiply by the public constant $1/n$ (the Book's mean).
 - **Mode:** the Book's mode (difference matrix) needs an equality test. With only 5 possible ratings, adding one-hot votes is enough.
 - Only **6 numbers** are decrypted: the mean and the five counts, not who gave which rating.
-::::
+:::
 
-:::: {.column width="44%"}
+::: {.column width="44%"}
 \small
 
 **Example: 6 students**
@@ -944,23 +943,24 @@ Ratings (never seen): 4, 4, 5, 5, 3, 1
 
 \vspace{0.5em}
 
-| Stars | Count |
-|:-----:|:-----:|
-| 1 | 1 |
-| 2 | 0 |
-| 3 | 1 |
-| 4 | \focus{2} |
-| 5 | \focus{2} |
+| Stars |   Count   |
+|:-----:|:---------:|
+|   1   |     1     |
+|   2   |     0     |
+|   3   |     1     |
+|   4   | \focus{2} |
+|   5   | \focus{2} |
 
 \vspace{0.3em}
+
 Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
-::::
+:::
 :::::
 
 ## How It Works: Just Add One-Hot Ratings
 
 ::::: columns
-:::: {.column width="50%"}
+::: {.column width="50%"}
 \small
 
 - Each student makes a **one-hot** vector on their own device (a 1 under their rating, 0 elsewhere) and encrypts it.
@@ -968,22 +968,21 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
 - The server **adds** all the vectors: the sum is the count for each rating.
 - **Mean:** weight the counts by the public star values $1,\dots,5$, add, multiply by $1/n$, giving $22/6 \approx 3.67$.
 - Decrypt the counts; the **mode** is the largest, read off in plaintext.
-::::
+:::
 
-:::: {.column width="46%"}
+::: {.column width="46%"}
 \small
 
-| Rating   | 1 | 2 | 3 | 4 | 5 |
-|:---------|:-:|:-:|:-:|:-:|:-:|
-| 4        | 0 | 0 | 0 | 1 | 0 |
-| 4        | 0 | 0 | 0 | 1 | 0 |
-| 5        | 0 | 0 | 0 | 0 | 1 |
-| 5        | 0 | 0 | 0 | 0 | 1 |
-| 3        | 0 | 0 | 1 | 0 | 0 |
-| 1        | 1 | 0 | 0 | 0 | 0 |
-| **Sum**  | 1 | 0 | 1 | \focus{2} | \focus{2} |
-
-::::
+| Rating  |  1  |  2  |  3  |     4     |     5     |
+|:--------|:---:|:---:|:---:|:---------:|:---------:|
+| 4       |  0  |  0  |  0  |     1     |     0     |
+| 4       |  0  |  0  |  0  |     1     |     0     |
+| 5       |  0  |  0  |  0  |     0     |     1     |
+| 5       |  0  |  0  |  0  |     0     |     1     |
+| 3       |  0  |  0  |  1  |     0     |     0     |
+| 1       |  1  |  0  |  0  |     0     |     0     |
+| **Sum** |  1  |  0  |  1  | \focus{2} | \focus{2} |
+:::
 :::::
 
 # Concluding Remarks and Future Directions
@@ -992,35 +991,35 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
 
 ## Concrete Further Research
 
--   **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
--   **Sign function:** Develop better approximations to enable additional operations.
--   **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
--   **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
--   **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
--   **Further optimization:** Multiple linear regression, matrix representations and operations.
+- **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
+- **Sign function:** Develop better approximations to enable additional operations.
+- **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
+- **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
+- **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
+- **Further optimization:** Multiple linear regression, matrix representations and operations.
 
 ## Theoretical Future Applications
 
--   **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
--   **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
--   **Potential synergy:**
-    -   AI to develop, validate, and strengthen FHE systems.
-    -   FHE to enable AI agents to compute on encrypted sensitive data.
+- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+- **Potential synergy:**
+  - AI to develop, validate, and strengthen FHE systems.
+  - FHE to enable AI agents to compute on encrypted sensitive data.
 
 ## Theoretical Future Applications
 
--   **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
--   **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
--   **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
--   **Personal Applications:** Private job matching, social media, online dating.
+- **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
+- **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
+- **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
+- **Personal Applications:** Private job matching, social media, online dating.
 
 ## Acknowledgements
 
--   **0xPARC** for sponsorship of and collaboration with our research
--   **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
--   Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
--   **SJSU Department of Mathematics and Statistics**
--   Our **audience** today!
+- **Field Extension Institute** for sponsorship of and collaboration with our research
+- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+- **SJSU Department of Mathematics and Statistics**
+- Our **audience** today!
 
 ## Questions?
 
@@ -1038,4 +1037,4 @@ In parallel to rise of AI, lots of discussion with faculty and students regardin
 
 <!-- -->
 
-## 
+##
