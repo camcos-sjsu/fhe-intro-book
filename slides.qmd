@@ -26,19 +26,28 @@ format:
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
 ---
 
+<!--"waiting room" slide with QR code for linktr.ee to textbook, repo -->
+
 # Introduction
 
 Writing an Introductory Textbook on Fully Homomorphic Encryption
 
 ## In Collaboration With
 
-\includegraphics{sldies_files/feibird.png}
+\includegraphics{slides_files/feibird.png}
 
 Field Extension Institute
 
 ## Special Thanks To
 
 Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins.
+
+## FHE and CKKS
+
+<!--retrofit last sem slides?-->
+
+- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
+- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
 
 # Building the Book
 
@@ -62,10 +71,7 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 - We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
 - We published the book to GitHub Pages, which is a free hosting service for static websites.
 
-## FHE and CKKS
-
-- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
-- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
+<!-- fortunately, we are able to -->
 
 ## A Quick Review of FHE
 
@@ -836,7 +842,7 @@ This is a **Vandermonde matrix**, so is invertible and we can solve for the coef
 Discrete sign on $[-7,7]$.
 
 | Method                         | Ciphertext–ciphertext multiplications | Depth |
-|:-------------------------|:------------------------------:|:-------------:|
+|:------------------------|:---------------------------:|:----------------:|
 | Direct lookup with conjugation |                   6                   |   3   |
 | **Height and odd method**      |                 **5**                 | **3** |
 
@@ -1000,26 +1006,18 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
 
 ## Theoretical Future Applications
 
-- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
-- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
-- **Potential synergy:**
-  - AI to develop, validate, and strengthen FHE systems.
-  - FHE to enable AI agents to compute on encrypted sensitive data.
-
-## Theoretical Future Applications
-
 - **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
 - **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
 - **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
 - **Personal Applications:** Private job matching, social media, online dating.
 
-## Acknowledgements
+## Theoretical Future Applications
 
-- **Field Extension Institute** for sponsorship of and collaboration with our research
-- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
-- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
-- **SJSU Department of Mathematics and Statistics**
-- Our **audience** today!
+- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+- **Potential synergy:**
+  - AI to develop, validate, and strengthen FHE systems.
+  - FHE to enable AI agents to compute on encrypted sensitive data.
 
 ## Questions?
 
@@ -1037,4 +1035,11 @@ In parallel to rise of AI, lots of discussion with faculty and students regardin
 
 <!-- -->
 
-##
+# Acknowledgements
+
+**Field Extension Institute** for sponsorship of and collaboration with our research
+
+- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+- **SJSU Department of Mathematics and Statistics**
+- Our **audience** today!
