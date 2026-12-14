@@ -539,16 +539,157 @@ ggplot() +
 
 ## Performance Results
 
-# Discrete Methods: Last Semester
+# Discrete Methods
 
-- Let inputs be stored as roots of unity to capture modular data
-  - Store $a$ as $\zeta^a$
-- We can easily add roots of unity: $\zeta^a \zeta^b = \zeta^{a+b}$
-- We can use Lagrange interpolation to get a single input function
+#Different encodings offer different trade-offs
 
-::: notes
-Last semester we used Lagrange interpolation for one-input lookups. This semester we asked how to handle two inputs, starting with modular multiplication. We know that performing addition with roots of unity is easy ($\zeta^a \zeta^b = \zeta^{a+b}$), so a natural starting place is to consider how we might perform multiplication to get $\zeta^{ab}$.
+Last semester, we mainly worked with floating-point values and began
+exploring roots of unity as an encoding for integers.
+
+:::: {.columns}
+
+::: {.column width="54%"}
+
+**Modular addition in one multiplication**
+$$
+\zeta^a\zeta^b=\zeta^{a+b}.
+$$
+
+**Reuse powers by conjugating**
+$$
+\overline{z^3}=z^{-3}=z^5
+\qquad (z^8=1).
+$$
+
+Once we have $z^3$, we get $z^5$ without another ciphertext multiplication.
+
 :::
+
+::: {.column width="46%"}
+
+```{r}
+#| label: intro-conjugation-powers
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 4.1
+#| fig-height: 3
+#| out-height: "3.1cm"
+#| dev: pdf
+
+library(ggplot2)
+
+angle <- 2 * pi * (0:7) / 8
+roots <- data.frame(k = 0:7, x = cos(angle), y = sin(angle))
+
+highlight <- roots[roots$k %in% c(3, 5), ]
+highlight$label <- c("z^3", "z^5")
+highlight$role <- c("known", "conjugate")
+
+theta <- seq(0, 2 * pi, length.out = 361)
+circle <- data.frame(x = cos(theta), y = sin(theta))
+h <- 1 / sqrt(2)
+
+ggplot() +
+  geom_path(data = circle, aes(x, y),
+            color = "grey50", linewidth = 0.45) +
+  annotate("segment", x = -1, xend = 1, y = 0, yend = 0,
+           color = "grey82", linewidth = 0.35) +
+  annotate("segment", x = 0, xend = 0, y = -1.05, yend = 1.05,
+           color = "grey70", linewidth = 0.4) +
+  annotate("text", x = 0.08, y = 0.88, label = "Im",
+           hjust = 0, color = "grey45", size = 4) +
+  geom_point(data = roots, aes(x, y), color = "grey50", size = 2.7) +
+  annotate("segment", x = -h, xend = -h, y = h - 0.12, yend = -h + 0.12,
+           color = "#56B4E9", linewidth = 0.8, linetype = "dashed",
+           arrow = grid::arrow(length = grid::unit(0.13, "inches"),
+                               type = "closed")) +
+  annotate("text", x = -h + 0.12, y = 0.16, label = "conjugate",
+           hjust = 0, color = "grey35", size = 4.4) +
+  geom_point(data = highlight, aes(x, y, color = role), size = 4.2) +
+  geom_text(data = highlight, aes(x = x - 0.15, y = y, label = label),
+            parse = TRUE, hjust = 1, size = 5.5) +
+  annotate("text", x = 0, y = -1.22, label = "z == e^{2*pi*i/8}",
+           parse = TRUE, color = "grey35", size = 4.6) +
+  scale_color_manual(values = c(known = "#E69F00", conjugate = "#56B4E9"),
+                     guide = "none") +
+  coord_fixed(xlim = c(-1.45, 1.45), ylim = c(-1.36, 1.10),
+              expand = FALSE) +
+  theme_void() +
+  theme(
+    plot.background = element_rect(fill = "transparent", color = NA),
+    panel.background = element_rect(fill = "transparent", color = NA),
+    plot.margin = margin(1, 1, 1, 1)
+  )
+```
+
+:::
+
+::::
+
+```{=latex}
+\begin{block}{Our first guiding question}
+How do we get $\zeta^{ab}$ from $\zeta^a$ and $\zeta^b$?
+\end{block}
+```
+
+## Lagrange interpolation
+
+**Choose the output you want at each input.**
+
+| Input $x$    | $0$ | $1$ | $2$ |
+|:-------------|:---:|:---:|:---:|
+| Desired $P(x)$ | $1$ | $0$ | $1$ |
+
+**Interpolation reverse engineers a polynomial that passes through desired points**
+
+```{r}
+#| label: intro-lagrange-interpolation
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 5.4
+#| fig-height: 2.7
+#| out-height: "4.0cm"
+#| dev: pdf
+
+library(ggplot2)
+
+targets <- data.frame(
+  x = c(0, 1, 2),
+  y = c(1, 0, 1),
+  label_x = c(0.20, 1, 1.80),
+  label = c("(0, 1)", "(1, 0)", "(2, 1)")
+)
+
+# The interpolating polynomial for these three points is (x - 1)^2.
+x <- seq(-0.13, 2.13, length.out = 251)
+curve <- data.frame(x = x, y = (x - 1)^2)
+
+ggplot() +
+  geom_hline(yintercept = c(0, 1), color = "grey82", linewidth = 0.35) +
+  geom_vline(xintercept = 0, color = "grey70", linewidth = 0.4) +
+  geom_line(data = curve, aes(x, y), color = "#56B4E9", linewidth = 0.95) +
+  geom_point(data = targets, aes(x, y), color = "#E69F00", size = 3.5) +
+  geom_text(data = targets, aes(x = label_x, y = y + 0.15, label = label),
+            color = "grey35", size = 4.4) +
+  scale_x_continuous(breaks = 0:2) +
+  scale_y_continuous(breaks = 0:1) +
+  coord_cartesian(xlim = c(-0.24, 2.24), ylim = c(-0.1, 1.34),
+                  expand = FALSE) +
+  labs(x = "Input", y = "Output") +
+  theme_minimal(base_size = 13) +
+  theme(
+    panel.grid = element_blank(),
+    axis.text = element_text(color = "grey35"),
+    plot.background = element_rect(fill = "transparent", color = NA),
+    panel.background = element_rect(fill = "transparent", color = NA),
+    plot.margin = margin(1, 3, 1, 3)
+  )
+```
+
 
 ## A lookup table for modular multiplication
 
