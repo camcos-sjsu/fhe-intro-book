@@ -25,6 +25,17 @@ format:
         \newcommand{\focus}[1]{\textcolor{red}{#1}}
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
 ---
+```{r}
+#| label: setup
+#| include: false
+
+if (!requireNamespace("patchwork", quietly = TRUE)) {
+  install.packages("patchwork", repos = "https://cloud.r-project.org")
+}
+
+library(ggplot2)
+library(patchwork)
+```
 
 <!--"waiting room" slide with QR code for linktr.ee to textbook, repo -->
 
@@ -550,11 +561,6 @@ exploring roots of unity as an encoding for integers.
 
 ::: {.column width="54%"}
 
-**Modular addition in one multiplication**
-$$
-\zeta^a\zeta^b=\zeta^{a+b}.
-$$
-
 **Reuse powers by conjugating**
 $$
 \overline{z^3}=z^{-3}=z^5
@@ -623,6 +629,13 @@ ggplot() +
     plot.margin = margin(1, 1, 1, 1)
   )
 ```
+
+**Modular addition in one multiplication**
+$$
+\zeta^a\zeta^b=\zeta^{a+b}.
+$$
+
+
 
 :::
 
@@ -704,21 +717,187 @@ Evaluating this polynomial on the encrypted inputs performs the lookup.
 
 ## Combine Inputs
 
-The idea is to combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish unordered pairs.
+Combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish ***unordered pairs***.
 
-We set $$
-t=u+v+cuv,
-$$
+```{r}
+#| label: multiplication-symmetry
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 3.5
+#| out-height: "4cm"
+#| dev: pdf
 
-For $n=4$, there are $10$ unordered pairs. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
+library(ggplot2)
+library(patchwork)
+
+mult <- expand.grid(a = 0:3, b = 0:3)
+mult$value <- (mult$a * mult$b) %% 4
+
+make_table <- function(reduced = FALSE, title = "") {
+  
+  df <- mult
+  df$keep <- !reduced | df$a <= df$b
+  
+  ggplot(df, aes(x = b, y = 3-a)) +
+    geom_tile(
+      aes(fill = keep),
+      color = "white",
+      linewidth = 1
+    ) +
+    geom_text(
+      aes(label = value, color = keep),
+      size = 5.5
+    ) +
+    annotate(
+      "text", x = 0:3, y = 3.85,
+      label = 0:3, fontface = "bold", size = 5
+    ) +
+    annotate(
+      "text", x = -0.85, y = 3:0,
+      label = 0:3, fontface = "bold", size = 5
+    ) +
+    annotate(
+      "text", x = -0.85, y = 3.85,
+      label = "×", size = 6
+    ) +
+    scale_fill_manual(
+      values = c("TRUE" = "#B9D8F0", "FALSE" = "#F0F0F0"),
+      guide = "none"
+    ) +
+    scale_color_manual(
+      values = c("TRUE" = "#163B60", "FALSE" = "#BDBDBD"),
+      guide = "none"
+    ) +
+    coord_fixed(
+      xlim = c(-1.25, 3.55),
+      ylim = c(-0.55, 4.25),
+      expand = FALSE
+    ) +
+    labs(title = title) +
+    theme_void() +
+    theme(
+      plot.title = element_text(
+        hjust = 0.5, size = 13, face = "bold",
+        color = "#163B60"
+      )
+    )
+}
+
+p1 <- make_table(FALSE, "16 ordered pairs")
+p2 <- make_table(TRUE, "10 unordered pairs")
+
+arrow_plot <- ggplot() +
+  annotate(
+    "segment",
+    x = 0, xend = 1, y = 0, yend = 0,
+    arrow = grid::arrow(length = grid::unit(0.25, "cm")),
+    linewidth = 0.9,
+    color = "#163B60"
+  ) +
+  xlim(-0.1, 1.1) +
+  ylim(-1, 1) +
+  theme_void()
+
+(p1 | arrow_plot | p2) +
+  plot_layout(widths = c(1, 0.2, 1))
+```
+
+We set $t=u+v+cuv$. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
 
 ## Multivariate interpolation
 
-Chung, Kim, Kim, and Lee use multivariable interpolation. For $n=4$, we have $16$ ordered pairs, and we construct a polynomial $P(u,v)$ of degree at most $3$ in each variable.
+Chung, Kim, Kim, and Lee use multivariable interpolation. 
 
-- Hold $u$ constant at each value and interpolate $v$
-- Multiply those polynomials by a polynomial that sends everything to 0 if $u$ is not that value
+- Interpolate each row of the multiplication table
+  with a polynomial $R_a(v)$.
+- Use a Lagrange basis polynomial $L_a(u)$
+  to select the corresponding row.
 
+```{r}
+#| label: multiplication-row-selection
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-align: center
+#| fig-width: 5
+#| fig-height: 2
+#| out-width: "60%"
+#| dev: pdf
+
+library(ggplot2)
+library(patchwork)
+
+mult <- expand.grid(a = 0:3, b = 0:3)
+mult$value <- (mult$a * mult$b) %% 4
+
+row_table <- function(k) {
+  
+  df <- mult
+  df$selected <- df$a == k
+  
+  ggplot(df, aes(x = b, y = 3-a)) +
+    geom_tile(
+      aes(fill = selected),
+      color = "white",
+      linewidth = 0.9
+    ) +
+    geom_text(
+      aes(label = value, color = selected),
+      size = 4.8
+    ) +
+    annotate(
+      "text", x = 0:3, y = 3.85,
+      label = 0:3, fontface = "bold", size = 4.5
+    ) +
+    annotate(
+      "text", x = -0.85, y = 3:0,
+      label = 0:3,
+      fontface = "bold",
+      size = 4.5,
+      color = ifelse(0:3 == k, "#1769AA", "grey35")
+    ) +
+    annotate(
+      "text", x = -0.85, y = 3.85,
+      label = "×", size = 5
+    ) +
+    scale_fill_manual(
+      values = c("TRUE" = "#397DB5", "FALSE" = "#F0F0F0"),
+      guide = "none"
+    ) +
+    scale_color_manual(
+      values = c("TRUE" = "white", "FALSE" = "#BBBBBB"),
+      guide = "none"
+    ) +
+    coord_fixed(
+      xlim = c(-1.25, 3.55),
+      ylim = c(-0.55, 4.25),
+      expand = FALSE
+    ) +
+    labs(
+      title = bquote(L[.(k)](u) %.% R[.(k)](v))
+    ) +
+    theme_void() +
+    theme(
+      plot.title = element_text(
+        hjust = 0.5,
+        size = 14,
+        color = "#163B60",
+        margin = margin(b = 5)
+      )
+    )
+}
+
+wrap_plots(
+  lapply(0:3, row_table),
+  nrow = 1
+)
+```
+$$
+P(u,v)=\sum_{a=0}^{3}L_a(u)R_a(v).
+$$
 **n=4:** 13 multiplications at depth 3
 
 ## Row grouping + conjugation
