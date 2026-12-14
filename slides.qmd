@@ -541,7 +541,7 @@ ggplot() +
 
 # Discrete Methods
 
-#Different encodings offer different trade-offs
+## Different encodings offer different trade-offs
 
 Last semester, we mainly worked with floating-point values and began
 exploring roots of unity as an encoding for integers.
@@ -693,8 +693,6 @@ ggplot() +
 
 ## A lookup table for modular multiplication
 
-How can we get $\zeta^{ab}$?
-
 Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
 We would like to interpolate a polynomial such that $$
@@ -773,7 +771,13 @@ $n\ge16$: row grouping also uses multiplications.
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-For example, take $b=3$. Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$.
+For example, take $b=3$. 
+
+| Input $a$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:----------|:----:|:----:|:----:|:---:|:---:|:---:|:---:|
+| $\operatorname{sgn}(a)$ | $-1$ | $-1$ | $-1$ | $0$ | $1$ | $1$ | $1$ |
+
+Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$.
 
 ```{r}
 #| label: discrete-sign-seven-roots
@@ -913,7 +917,10 @@ First, notice that the sign depends entirely on the imaginary part of the root. 
 sign_circle(8, show_heights = TRUE)
 ```
 
-Seven inputs give us only five distinct heights to interpolate on.
+\begin{block}{One lookup value per height}
+Roots at the same height have the same sign.
+For $b=3$, seven inputs give only five distinct heights.
+\end{block}
 
 ## Odd symmetry reduces points of interpolation again
 
@@ -997,6 +1004,24 @@ $$
 
 For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\sqrt{2})=-1$.
 
+## Polynomial comparison for $b=3$
+
+**Original lookup on seven roots**  
+Encode $a$ as $z=e^{2\pi i a/7}$.
+
+$$
+P(z)\approx -i\bigl[
+  0.6259(z-z^6)-0.0688(z^2-z^5)+0.1791(z^3-z^4)
+\bigr].
+$$
+
+**Reduced polynomial on the heights**  
+Encode $a$ as $z=e^{2\pi i a/8}$ and take $h=(z-\bar z)/(2i)$.
+
+$$
+Q(h)=(2\sqrt{2}-1)h-2(\sqrt{2}-1)h^3.
+$$
+
 ## The Vandermonde system for general $b$
 
 Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write $$
@@ -1028,6 +1053,19 @@ Discrete sign on $[-7,7]$.
 
 For large $b$, the height method uses roughly half as many multiplications at the same depth.
 
+## Discrete methods summary
+
+**Modular multiplication**
+
+- For $n=4$, grouping terms and using conjugation cut the number of ciphertext multiplications from $13$ to $6$.
+- For larger powers of two, symmetry grouping gave no savings over grouping by rows.
+
+**Discrete sign**
+
+- Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
+- For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
+  
+  
 # Applications
 
 ## Application: Scheduling a Meeting Privately
