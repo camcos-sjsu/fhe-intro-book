@@ -33,6 +33,7 @@ format:
         \newcommand{\focus}[1]{\textcolor{red}{#1}}
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
 ---
+
 ```{r}
 #| label: setup
 #| include: false
@@ -57,7 +58,6 @@ Field Extension Institute
 
 ![FEI Bird](slides_files/feibird.png){width=50%}
 
-
 ## Special Thanks To
 
 Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins.
@@ -65,11 +65,11 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 ## FHE and CKKS
 
 <!--retrofit last sem slides?-->
-::: {.incremental}
-- Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
-- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis.
-:::
 
+::: incremental
+-   Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
+-   CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis.
+:::
 
 # Building the Book
 
@@ -79,34 +79,33 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 
 ## Tech Stack: Quarto
 
-- We used Quarto to write the book.
+-   We used Quarto to write the book.
 
-- Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
+-   Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
 
-- It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
+-   It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
 
-- Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, FEI.
+-   Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, FEI.
 
-- Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
+-   Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
 
 ## Tech Stack: git
 
-- We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
-- We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
-- We published the book to GitHub Pages, which is a free hosting service for static websites.
+-   We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
+-   We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
+-   We published the book to GitHub Pages, which is a free hosting service for static websites.
 
 <!-- fortunately, we are able to -->
 
 ## A Quick Review of FHE
 
-Our simplified CKKS setup is as follows:
-::: {.incremental}
+Our simplified CKKS setup is as follows: ::: {.incremental}
 
--  Let $N$ be a power of $2$ (concrete default: $N = 2^{16}$).
+-   Let $N$ be a power of $2$ (concrete default: $N = 2^{16}$).
 
--  The users provide ciphertext $\mathsf{ct}$ with each such ciphertext encrypting $N/2$ complex numbers. In other words, $$\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2}).$$
+-   The users provide ciphertext $\mathsf{ct}$ with each such ciphertext encrypting $N/2$ complex numbers. In other words, $$\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2}).$$
 
--  As a default bound on the numbers involved, suppose the complex numbers have form\
+-   As a default bound on the numbers involved, suppose the complex numbers have form\
     $z_j = a_j + b_j i$ where $a_j, b_j \in \mathbb{R}$. We can assume the $a_j$ and $b_j$ are bounded above by $10^6$ and have precision $10^{-10}$.
 
 :::
@@ -114,64 +113,55 @@ Our simplified CKKS setup is as follows:
 ## A Quick Review of FHE (2)
 
 <!-- utilize visuals from book if possible -->
-::: {.incremental}
 
-- **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
-- (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
-- **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
-- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$
-
+::: incremental
+-   **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
+-   (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
+-   **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
+-   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$
 :::
+
 ## Levels and Precision
-::: {.incremental}
 
-  - Numbers get worse in three ways as we compute on them: noise, level, and time.
-    - **precision** refers to a way an encryption of a number "decays with time"
-    
-         For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
-         As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
+::: incremental
+-   Numbers get worse in three ways as we compute on them: noise, level, and time.
+    -   **precision** refers to a way an encryption of a number "decays with time"
 
-    - **(encryption) level** refers to the decryptability.
+        For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them. As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
-         For example, assume a fresh ciphertext starts off at "level 35."
-         Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
+    -   **(encryption) level** refers to the decryptability.
 
-    - **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+        For example, assume a fresh ciphertext starts off at "level 35." Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
+    -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
 :::
-
 
 # Sorting
-
-<!-- Nazeem and Kei -->
-
-## Initialization
 
 \Large
 
 Previously, we covered:
 
-- Bubble sort
+-   Bubble sort
 
-- Odd-Even sort
+-   Odd-Even sort
 
-- Bitonic sort
+-   Bitonic sort
 
 ## Article by Mazzone et al.
 
 \Large
 
-::: {.incremental}
-- Application of statistical ranks to sorting
-- Why?
-  - A "good swap" is computational heavy
-  - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
+::: incremental
+-   Application of statistical ranks to sorting
+-   Why?
+    -   A "good swap" is computational heavy
+    -   Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
 :::
 
 ## Methods
-First we need to introduce some methods. \newline
-The \textbf{Indicator} function will convert all non zero values to 0, and all 0 values to 1.
-$$
+
+First we need to introduce some methods. \newline Given a matrix (M) the \textbf{Indicator} function will convert all non zero values to 0, and all 0 values to 1. $$
 \overset{\displaystyle M}{\begin{bmatrix}
 -2 & 3 & 0 \\
 1 & 0 & -4 \\
@@ -183,9 +173,7 @@ $$
 0 & 1 & 0 \\
 1 & 0 & 0
 \end{bmatrix}}
-$$
-The \textbf{Equality} function will convert every element in two matrices that are equal to 1, and everything else to 0.
-$$
+$$ Given two matrices (A and B) the \textbf{Equality} function will output a matrix (C) with 1s where the corresponding entries (of A and B) are equal, and 0 otherwise. $$
 \overset{\displaystyle A}{\begin{bmatrix}
 1 & 2 & 3 \\
 2 & 1 & 0 \\
@@ -203,9 +191,24 @@ $$
 1 & 0 & 1 \\
 0 & 1 & 0
 \end{bmatrix}}
+$$ 
+
+
+## Methods Cont'd
+
+Given a matrix (M) the \textbf{Sign} function will output a matrix with 1 where an element is negative and 0 otherwise. $$
+\overset{\displaystyle M}{\begin{bmatrix}
+-2 & 3 & 0 \\
+1 & -1 & 4 \\
+0 & -3 & 2
+\end{bmatrix}}
+\xrightarrow{}
+\overset{\displaystyle \mathrm{sign}(M)}{\begin{bmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 1 & 0
+\end{bmatrix}}
 $$
-
-
 
 ## Statistical Rank
 
@@ -225,7 +228,7 @@ $$
 
 ## Statistical Rank
 
-::: {.incremental}
+::: incremental
 Let's Say $A$ is our replicated input matrix. $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{30} & 10 & 40 & 20 \\
@@ -461,14 +464,14 @@ $$
 
 \Large
 
-::: {.incremental}
+::: incremental
 The differences from the original strategy
 
-- Usage of 0.5 vs 0 and 1
+-   Usage of 0.5 vs 0 and 1
 
-- Discrete vs Continuous
+-   Discrete vs Continuous
 
-- Application for Roots of Unity
+-   Application for Roots of Unity
 :::
 
 ## Roots of Unity in Sort
@@ -568,25 +571,19 @@ ggplot() +
 
 ## Different encodings offer different trade-offs
 
-Last semester, we mainly worked with floating-point values and began
-exploring roots of unity as an encoding for integers.
+Last semester, we mainly worked with floating-point values and began exploring roots of unity as an encoding for integers.
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="54%"}
-
-**Reuse powers by conjugating**
-$$
+**Reuse powers by conjugating** $$
 \overline{z^3}=z^{-3}=z^5
 \qquad (z^8=1).
 $$
 
 Once we have $z^3$, we get $z^5$ without another ciphertext multiplication.
-
 :::
 
 ::: {.column width="46%"}
-
 ```{r}
 #| label: intro-conjugation-powers
 #| echo: false
@@ -644,16 +641,11 @@ ggplot() +
   )
 ```
 
-**Modular addition in one multiplication**
-$$
+**Modular addition in one multiplication** $$
 \zeta^a\zeta^b=\zeta^{a+b}.
 $$
-
-
-
 :::
-
-::::
+:::::
 
 ```{=latex}
 \begin{block}{Our first guiding question}
@@ -665,8 +657,8 @@ How do we get $\zeta^{ab}$ from $\zeta^a$ and $\zeta^b$?
 
 **Choose the output you want at each input.**
 
-| Input $x$    | $0$ | $1$ | $2$ |
-|:-------------|:---:|:---:|:---:|
+| Input $x$      | $0$ | $1$ | $2$ |
+|:---------------|:---:|:---:|:---:|
 | Desired $P(x)$ | $1$ | $0$ | $1$ |
 
 **Interpolation reverse engineers a polynomial that passes through desired points**
@@ -716,7 +708,6 @@ ggplot() +
     plot.margin = margin(1, 3, 1, 3)
   )
 ```
-
 
 ## A lookup table for modular multiplication
 
@@ -823,12 +814,10 @@ We set $t=u+v+cuv$. We can therefore interpolate a polynomial $Q(t)$ of degree a
 
 ## Multivariate interpolation
 
-Chung, Kim, Kim, and Lee use multivariable interpolation. 
+Chung, Kim, Kim, and Lee use multivariable interpolation.
 
-- Interpolate each row of the multiplication table
-  with a polynomial $R_a(v)$.
-- Use a Lagrange basis polynomial $L_a(u)$
-  to select the corresponding row.
+-   Interpolate each row of the multiplication table with a polynomial $R_a(v)$.
+-   Use a Lagrange basis polynomial $L_a(u)$ to select the corresponding row.
 
 ```{r}
 #| label: multiplication-row-selection
@@ -909,20 +898,20 @@ wrap_plots(
   nrow = 1
 )
 ```
+
 $$
 P(u,v)=\sum_{a=0}^{3}L_a(u)R_a(v).
-$$
-**n=4:** 13 multiplications at depth 3
+$$ **n=4:** 13 multiplications at depth 3
 
 ## Row grouping + conjugation
 
-- Group rows $$
-  P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
-  $$
+-   Group rows $$
+    P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
+    $$
 
-- Conjugate to get higher powers of $u$ and $v$ $$
-  z^{n-k}=\overline{z^k}
-  $$
+-   Conjugate to get higher powers of $u$ and $v$ $$
+    z^{n-k}=\overline{z^k}
+    $$
 
 $n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
@@ -930,9 +919,9 @@ $n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
 Since the function is symmetric, the polynomial is also symmetric.
 
-- For example, $u^2v$ and $uv^2$ have the same coefficient. $$
-  u^2v+uv^2=uv(u+v).
-  $$
+-   For example, $u^2v$ and $uv^2$ have the same coefficient. $$
+    u^2v+uv^2=uv(u+v).
+    $$
 
 More generally, for $i<j$ we can group $$
 u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
@@ -964,10 +953,10 @@ $n\ge16$: row grouping also uses multiplications.
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-For example, take $b=3$. 
+For example, take $b=3$.
 
-| Input $a$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
-|:----------|:----:|:----:|:----:|:---:|:---:|:---:|:---:|
+| Input $a$               | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:------------------------|:----:|:----:|:----:|:---:|:---:|:---:|:---:|
 | $\operatorname{sgn}(a)$ | $-1$ | $-1$ | $-1$ | $0$ | $1$ | $1$ | $1$ |
 
 Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$.
@@ -1199,7 +1188,7 @@ For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\
 
 ## Polynomial comparison for $b=3$
 
-**Original lookup on seven roots**  
+**Original lookup on seven roots**\
 Encode $a$ as $z=e^{2\pi i a/7}$.
 
 $$
@@ -1208,7 +1197,7 @@ P(z)\approx -i\bigl[
 \bigr].
 $$
 
-**Reduced polynomial on the heights**  
+**Reduced polynomial on the heights**\
 Encode $a$ as $z=e^{2\pi i a/8}$ and take $h=(z-\bar z)/(2i)$.
 
 $$
@@ -1250,26 +1239,25 @@ For large $b$, the height method uses roughly half as many multiplications at th
 
 **Modular multiplication**
 
-- For $n=4$, grouping terms and using conjugation cut the number of ciphertext multiplications from $13$ to $6$.
-- For larger powers of two, symmetry grouping gave no savings over grouping by rows.
+-   For $n=4$, grouping terms and using conjugation cut the number of ciphertext multiplications from $13$ to $6$.
+-   For larger powers of two, symmetry grouping gave no savings over grouping by rows.
 
 **Discrete sign**
 
-- Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
-- For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
-  
-  
+-   Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
+-   For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
+
 # Applications
 
 ## Application: Scheduling a Meeting Privately
 
 ::::: columns
 ::: {.column width="50%"}
-- A group needs a meeting time, but nobody wants to share their calendar.
-- Each person **encrypts** their week: $1$ = busy, $0$ = free.
-- A server combines the encrypted calendars **without seeing any of them**.
-- Only the result is decrypted: "everyone is free at 10 AM."
-- Same idea: hospital shift planning, booking shared rooms, class times across programs.
+-   A group needs a meeting time, but nobody wants to share their calendar.
+-   Each person **encrypts** their week: $1$ = busy, $0$ = free.
+-   A server combines the encrypted calendars **without seeing any of them**.
+-   Only the result is decrypted: "everyone is free at 10 AM."
+-   Same idea: hospital shift planning, booking shared rooms, class times across programs.
 :::
 
 ::: {.column width="46%"}
@@ -1293,15 +1281,15 @@ The server only ever holds ciphertexts of these rows.
 \underbrace{\mathtt{enc}(0,1,1,0)}_{\text{Bob free}} \cdot \underbrace{\mathtt{enc}(1,1,0,0)}_{\text{Dave free}} \cdot \underbrace{\mathtt{enc}(1,1,1,0)}_{\text{Mark free}} = \mathtt{enc}(0,\focus{1},0,0)
 $$
 
-- A slot stays $1$ only if **everyone** is free (multiplying is an AND): \focus{10 AM}.
-- **Catch:** if no time works for everyone, the answer is all zeros. It cannot find the *best* time.
+-   A slot stays $1$ only if **everyone** is free (multiplying is an AND): \focus{10 AM}.
+-   **Catch:** if no time works for everyone, the answer is all zeros. It cannot find the *best* time.
 
 **2. Just add the calendars** $$
 \mathtt{enc}(1,0,0,1) + \mathtt{enc}(0,0,1,1) + \mathtt{enc}(0,0,0,1) = \mathtt{enc}(1,\focus{0},1,3)
 $$
 
-- Each slot holds how many people are busy; the key holder decrypts and picks the smallest: \focus{10 AM}.
-- **Catch:** this does find the best time, but the key holder sees the busy count for *every* slot.
+-   Each slot holds how many people are busy; the key holder decrypts and picks the smallest: \focus{10 AM}.
+-   **Catch:** this does find the best time, but the key holder sees the busy count for *every* slot.
 
 ## Finding the Best Time: Discrete Sign
 
@@ -1344,11 +1332,11 @@ $$
 
 ::::: columns
 ::: {.column width="52%"}
-- Students rate a course from 1 to 5 stars, but nobody wants their own rating traced back to them.
-- Each student **encrypts** their rating; the server never sees any of them.
-- **Mean:** add everyone's ratings, then multiply by the public constant $1/n$ (the Book's mean).
-- **Mode:** the Book's mode (difference matrix) needs an equality test. With only 5 possible ratings, adding one-hot votes is enough.
-- Only **6 numbers** are decrypted: the mean and the five counts, not who gave which rating.
+-   Students rate a course from 1 to 5 stars, but nobody wants their own rating traced back to them.
+-   Each student **encrypts** their rating; the server never sees any of them.
+-   **Mean:** add everyone's ratings, then multiply by the public constant $1/n$ (the Book's mean).
+-   **Mode:** the Book's mode (difference matrix) needs an equality test. With only 5 possible ratings, adding one-hot votes is enough.
+-   Only **6 numbers** are decrypted: the mean and the five counts, not who gave which rating.
 :::
 
 ::: {.column width="44%"}
@@ -1380,11 +1368,11 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
 ::: {.column width="50%"}
 \small
 
-- Each student makes a **one-hot** vector on their own device (a 1 under their rating, 0 elsewhere) and encrypts it.
-- **Why one-hot?** Each student knows their own rating, so they encode it themselves and counting is just addition. (From plain numbers, our discrete methods could still count exactly, at the cost of a few multiplications.)
-- The server **adds** all the vectors: the sum is the count for each rating.
-- **Mean:** weight the counts by the public star values $1,\dots,5$, add, multiply by $1/n$, giving $22/6 \approx 3.67$.
-- Decrypt the counts; the **mode** is the largest, read off in plaintext.
+-   Each student makes a **one-hot** vector on their own device (a 1 under their rating, 0 elsewhere) and encrypts it.
+-   **Why one-hot?** Each student knows their own rating, so they encode it themselves and counting is just addition. (From plain numbers, our discrete methods could still count exactly, at the cost of a few multiplications.)
+-   The server **adds** all the vectors: the sum is the count for each rating.
+-   **Mean:** weight the counts by the public star values $1,\dots,5$, add, multiply by $1/n$, giving $22/6 \approx 3.67$.
+-   Decrypt the counts; the **mode** is the largest, read off in plaintext.
 :::
 
 ::: {.column width="46%"}
@@ -1408,36 +1396,36 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
 
 ## Concrete Further Research
 
-- **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
-- **Sign function:** Develop better approximations to enable additional operations.
-- **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
-- **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
-- **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
-- **Further optimization:** Multiple linear regression, matrix representations and operations.
+-   **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
+-   **Sign function:** Develop better approximations to enable additional operations.
+-   **Fourier transforms:** Explore sign-function approximations as starting points for Newton's method ($1/x$).
+-   **Multiple representations:** Compute using both discrete and approximate representations; select the more efficient approach.
+-   **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
+-   **Further optimization:** Multiple linear regression, matrix representations and operations.
 
 ## Theoretical Future Applications
 
-- **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
-- **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
-- **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
-- **Personal Applications:** Private job matching, social media, online dating.
+-   **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
+-   **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
+-   **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
+-   **Personal Applications:** Private job matching, social media, online dating.
 
 ## Theoretical Future Applications
 
-- **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
-- **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
-- **Potential synergy:**
-  - AI to develop, validate, and strengthen FHE systems.
-  - FHE to enable AI agents to compute on encrypted sensitive data.
+-   **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
+-   **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
+-   **Potential synergy:**
+    -   AI to develop, validate, and strengthen FHE systems.
+    -   FHE to enable AI agents to compute on encrypted sensitive data.
 
 # Acknowledgements
 
 **Field Extension Institute** for sponsorship of and collaboration with our research
 
-- **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
-- Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
-- **SJSU Department of Mathematics and Statistics**
-- Our **audience** today!
+-   **Dr. Jane M. Day** CAMCOS Endowment, with support from **Dr. Barbara Bekins**
+-   Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
+-   **SJSU Department of Mathematics and Statistics**
+-   Our **audience** today!
 
 ## Questions?
 
