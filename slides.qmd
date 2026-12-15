@@ -1430,22 +1430,6 @@ Mean $= 22/6 \approx 3.67$; mode: \focus{4 and 5} (a tie)
   - AI to develop, validate, and strengthen FHE systems.
   - FHE to enable AI agents to compute on encrypted sensitive data.
 
-## Questions?
-
-# Bonus Discussion
-
-<!-- Dwyer -->
-
-## State of Mathematics
-
-<!-- 3b1b chart -->
-
-## Textbooks Tie-in
-
-In parallel to rise of AI, lots of discussion with faculty and students regarding textbooks.
-
-<!-- -->
-
 # Acknowledgements
 
 **Field Extension Institute** for sponsorship of and collaboration with our research
@@ -1454,3 +1438,7 @@ In parallel to rise of AI, lots of discussion with faculty and students regardin
 - Our supervisors, **Dr. Dashiell Fryer** and **Dr. Yan X Zhang**
 - **SJSU Department of Mathematics and Statistics**
 - Our **audience** today!
+
+## Questions?
+
+# Bonus Discussion
