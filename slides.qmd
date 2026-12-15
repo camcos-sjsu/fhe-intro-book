@@ -45,9 +45,10 @@ Writing an Introductory Textbook on Fully Homomorphic Encryption
 
 ## In Collaboration With
 
-<!--\includegraphics{slides_files/feibird.png} -->
-
 Field Extension Institute
+
+![FEI Bird](slides_files/feibird.png){width=50%}
+
 
 ## Special Thanks To
 
@@ -56,11 +57,15 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 ## FHE and CKKS
 
 <!--retrofit last sem slides?-->
-
+::: {.incremental}
 - Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
-- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis. \# Sorting
+- CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis.
+:::
+
 
 # Building the Book
+
+![QR](slides_files/fhe_intro_book_qr.png){width=50%}
 
 <!-- Yav -->
 
@@ -87,45 +92,45 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 ## A Quick Review of FHE
 
 Our simplified CKKS setup is as follows:
+::: {.incremental}
 
-1.  Let $N$ be a power of $2$ (concrete default: $N = 2^{16}$).
+-  Let $N$ be a power of $2$ (concrete default: $N = 2^{16}$).
 
-2.  The users provide ciphertext $\mathsf{ct}$ with each such ciphertext encrypting $N/2$ complex numbers. In other words, $$\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2}).$$
+-  The users provide ciphertext $\mathsf{ct}$ with each such ciphertext encrypting $N/2$ complex numbers. In other words, $$\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2}).$$
 
-3.  As a default bound on the numbers involved, suppose the complex numbers have form\
+-  As a default bound on the numbers involved, suppose the complex numbers have form\
     $z_j = a_j + b_j i$ where $a_j, b_j \in \mathbb{R}$. We can assume the $a_j$ and $b_j$ are bounded above by $10^6$ and have precision $10^{-10}$.
+
+:::
 
 ## A Quick Review of FHE (2)
 
 <!-- utilize visuals from book if possible -->
+::: {.incremental}
 
 - **addition**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, (where each $r_j, s_j \in \mathbb{C}$) we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).$$
 - (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
 - **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
-- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$ <!--
+- **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$
 
-    ## Levels and Precision
-    - Numbers get worse in three ways as we compute on them: noise, level, and time.
-    -   **precision** refers to a way an encryption of a number "decays with time"
+:::
+## Levels and Precision
+::: {.incremental}
 
-        -   For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
-        -   As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
+  - Numbers get worse in three ways as we compute on them: noise, level, and time.
+    - **precision** refers to a way an encryption of a number "decays with time"
+        For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
+         As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
-    -   **(encryption) level** refers to the decryptability.
+    - **(encryption) level** refers to the decryptability.
 
-        -   For example, assume a fresh ciphertext starts off at "level 35."
-        -   Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
+         For example, assume a fresh ciphertext starts off at "level 35."
+         Multiplying two "level 30" numbers give "level 29" numbers, and level 0 numbers should be considered decryptable by a reasonable adversary and should be avoided.
 
-    -   **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
+    - **time** is self-explanatory, but remember we are doing very parallelizable computation for the sake of applications.
 
-    ## Intra-vector Sum
-  Suppose we wanted the sums of the *entries* of a vector; we call this the **intra-vector sum** to differentiate from the "inter-vector sum" of summing vectors, which is already supplied as a basic move. A naive approach would be to repeatedly use cycle to obtain encryptions of $$(z_1, \ldots, z_{N/2}), (z_2, \ldots, z_{N/2}, z_1), \ldots, (z_{N/2}, z_1, \ldots, z_{N/2-1})$$ and then add them as in the inter-vector case. This puts the sum in every coordinate.
+:::
 
-    ## How do we get different Functions?
-   Beyond our base moves, many functions which are of interest to us can be approximated with **Taylor approximation**: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.
-
-  We show the Taylor approximation of the **exponential function** as an illustrative example: $$e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}$$
-    Robert -->
 
 # Sorting
 
@@ -147,7 +152,7 @@ Previously, we covered:
 
 \Large
 
-::: incremental
+::: {.incremental}
 - Application of statistical ranks to sorting
 - Why?
   - A "good swap" is computational heavy
@@ -211,7 +216,7 @@ $$
 
 ## Statistical Rank
 
-::: incremental
+::: {.incremental}
 Let's Say $A$ is our replicated input matrix. $$
 \overset{\displaystyle A}{\begin{bmatrix}
 \focus{30} & 10 & 40 & 20 \\
@@ -447,7 +452,7 @@ $$
 
 \Large
 
-::: incremental
+::: {.incremental}
 The differences from the original strategy
 
 - Usage of 0.5 vs 0 and 1

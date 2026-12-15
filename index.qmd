@@ -4,3 +4,10 @@ This is the website for â€œIntroduction to Fully Homomorphic Encryption in CKKSâ
 ::: {.callout-tip icon="false" title="**Remarks**"}
 This book was originally created using quarto markdown, and published using Github Pages. The book is hosted on Github, future semesters are welcome to build on this book with their own discoveries.
 :::
+
+::: {.callout-tip icon="false" title="**Additional Links**"}
+If you would like interactive practice for a stronger intuition, we recommending checking out
+the Circuit Game developed by our sponsor, FEI.
+
+*https://fhe-circuit-game.vercel.app/*
+:::
