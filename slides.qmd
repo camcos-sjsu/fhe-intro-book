@@ -12,16 +12,24 @@ institute: "San José State University"
 editor: visual
 format:
   beamer:
-    theme: Madrid
     aspectratio: 169
     fontsize: 11pt
     slide-level: 2
     section-titles: false
     include-in-header:
       text: |
+        \usepackage{iftex}
+        \ifPDFTeX
+          \usepackage[T1]{fontenc}
+          \usepackage[utf8]{inputenc}
+          \usepackage{lmodern}
+        \else
+          \usepackage{fontspec}
+          \setsansfont{TeX Gyre Heros}
+        \fi
+        \usepackage{sjsu-beamer-template/sjsu-beamer}
+        \sjsusetup{logo=sjsu-beamer-template/assets/sjsu-primary-mark.png,unit=CAMCOS,footer=San José State University}
         \setbeamertemplate{navigation symbols}{}
-        \setbeamertemplate{footline}[frame number]
-        \usepackage{xcolor}
         \newcommand{\focus}[1]{\textcolor{red}{#1}}
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
 ---
@@ -119,7 +127,8 @@ Our simplified CKKS setup is as follows:
 
   - Numbers get worse in three ways as we compute on them: noise, level, and time.
     - **precision** refers to a way an encryption of a number "decays with time"
-        For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
+    
+         For example, adding $\mathtt{enc}(r_*)$ and $\mathtt{enc}(s_*)$ to get $\mathtt{enc}(t_*)$, $t_i=r_i+s_i+e_i$ for some error $e_i$. We should always assume our numbers are possibly off by some "noise" which accumulates as more operations are done on them.
          As a default, we assume starting noise (lack of precision) is around $10^{-10}$.
 
     - **(encryption) level** refers to the decryptability.
