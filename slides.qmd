@@ -457,7 +457,7 @@ By multiplying with an upper diagonal matrix, we can offset the tie. $$
 0 & \tied{1} & \tied{1} & 0 \\
 0 & 0 & 0 & 1
 \end{bmatrix}}
-\odot
+*
 \overset{\displaystyle U}{\begin{bmatrix}
 1 & 1 & 1 & 1 \\
 0 & \tied{1} & \tied{1} & 1 \\
