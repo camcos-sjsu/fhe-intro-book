@@ -149,7 +149,7 @@ Our simplified CKKS setup is as follows:
 \item Find a meeting time \textbf{without sharing calendars}
 \item Each person \textbf{encrypts} their week (\mbox{$1$ = busy})
 \item A server computes on the ciphertexts \textbf{without seeing them}
-\item The key holder decrypts \textbf{only the result}
+\item \textbf{Only the result} is decrypted.
 \end{itemize}
 ::::
 
@@ -182,7 +182,7 @@ $$
 $$
 
 - Fewest people busy: \focus{10 AM}
-- **Catch:** the key holder sees **every** coun
+- **Catch:** the result shows **every** count
 
 ## Application: Anonymous Course Evaluation
 
@@ -190,7 +190,7 @@ $$
 :::: {.column width="46%"}
 \begin{itemize}
 \setlength{\itemsep}{1.2em}
-\item Each student encrypts a \textbf{one-hot} vote: $1$ under their rating
+\item Encrypts a \textbf{one-hot} vote: $1$ under the rating
 \item The server only \textbf{adds} $\Rightarrow$ counts
 \item Only the \textbf{counts} are decrypted, not the votes
 \item From the counts:
