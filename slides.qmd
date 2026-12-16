@@ -350,7 +350,7 @@ By applying our sign function, we can sum the rows + 1 to get our rank vector. $
 1
 \end{bmatrix}}
 \xrightarrow{+1}
-\overset{\displaystyle R + 1}{\begin{bmatrix}
+\overset{\displaystyle R}{\begin{bmatrix}
 \focus{3} \\
 1 \\
 4 \\
@@ -362,7 +362,7 @@ $$
 ## Rank-Based Sorting
 
 After calculating our rank vector, we can start our sort. \newline We will start with a replicated rank vector matrix and a dummy matrix B. $$
-\overset{\displaystyle A}{\begin{bmatrix}
+\overset{\displaystyle R}{\begin{bmatrix}
 \focus{3} & 1 & 4 & 2 \\
 \focus{3} & 1 & 4 & 2 \\
 \focus{3} & 1 & 4 & 2 \\
@@ -376,7 +376,7 @@ After calculating our rank vector, we can start our sort. \newline We will start
 4 & 4 & 4 & 4
 \end{bmatrix}}
 \xrightarrow{\text{}}
-\overset{\displaystyle A-B}{\begin{bmatrix}
+\overset{\displaystyle R-B}{\begin{bmatrix}
 2 & 0 & 3 & 1 \\
 1 & -1 & 2 & 0 \\
 0 & -2 & 1 & -1 \\
@@ -401,7 +401,7 @@ By multiplying with our replicated input, we can end with our sorted vector. $$
 \focus{0} & 0 & 1 & 0
 \end{bmatrix}}
 *
-\overset{\displaystyle X}{\begin{bmatrix}
+\overset{\displaystyle A}{\begin{bmatrix}
 \focus{30} & 10 & 40 & 20 \\
 \focus{30} & 10 & 40 & 20 \\
 \focus{30} & 10 & 40 & 20 \\
@@ -535,7 +535,7 @@ $$ \pause By subtracting s1 with s2, we end with an offset vector to add to the 
 0
 \end{bmatrix}}
 =
-\overset{\displaystyle t}{\begin{bmatrix}
+\overset{\displaystyle r}{\begin{bmatrix}
 4 \\
 \tied{1} \\
 \tied{2} \\
