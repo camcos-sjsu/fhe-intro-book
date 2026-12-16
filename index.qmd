@@ -9,5 +9,5 @@ This book was originally created using quarto markdown, and published using Gith
 If you would like interactive practice for a stronger intuition, we recommending checking out
 the Circuit Game developed by our sponsor, FEI.
 
-*https://fhe-circuit-game.vercel.app/*
+<https://fhe-circuit-game.vercel.app/>
 :::
