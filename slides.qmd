@@ -56,11 +56,7 @@ Writing an Introductory Textbook on Fully Homomorphic Encryption
 
 Field Extension Institute
 
-![FEI Bird](slides_files/feibird.png){width="50%"}
-
-## Special Thanks To
-
-Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins.
+![FEI Bird](slides_files/feibird.png){fig-align="center" width="30%"}
 
 ## FHE and CKKS
 
@@ -74,28 +70,6 @@ Dr. Jane M. Day for her endowment to CAMCOS with support from Dr. Barbara Bekins
 # Building the Book
 
 ![QR](slides_files/fhe_intro_book_qr.png){width="50%"}
-
-<!-- Yav -->
-
-## Tech Stack: Quarto
-
-- We used Quarto to write the book.
-
-- Quarto is an open source publishing system, which can combine code and plain-text to create reproducible production quality reports and books.
-
-- It can handle Python, R, and Pandoc Markdown (which includes LaTeX and HTML/CSS) concurrently. (amid a long list of additional coding and database software)
-
-- Figures were produced using R and ggplot2. Any testing we did was done in python, using Ren, an implementation of CKKS developed by our sponsor, FEI.
-
-- Quarto can produce a variety of output formats, including HTML, PDF, and MS Word.
-
-## Tech Stack: git
-
-- We collaborated using *git* a control systems that allow multiple people to work on the same project simultaneously.
-- We hosted on *GitHub,* where we have also created a CAMCOS *organization* page that can serve to host a collection of repositories worked on for CAMCOS projects now and in the future.
-- We published the book to GitHub Pages, which is a free hosting service for static websites.
-
-<!-- fortunately, we are able to -->
 
 ## A Quick Review of FHE
 
