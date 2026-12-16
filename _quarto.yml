@@ -11,9 +11,9 @@ book:
   reader-mode: true
   downloads: [pdf, epub]
   
-  cover-image: cover.png
+  cover-image: cover/light.png
   cover-image-alt:
-    "An isometric grid background with a black box at center created by by san-dsgns."
+    "An isometric grid background with a CMY 'black' box at center created by by san-dsgns."
   favicon: cover.png
   site-url: https://camcos-sjsu.github.io/fhe-intro-book/
   repo-url: https://github.com/camcos-sjsu/fhe-intro-book
@@ -101,7 +101,7 @@ format:
     include-in-header:
       text: |
         \usepackage{eso-pic}
-        \extratitle{\AddToShipoutPictureBG*{\AtPageLowerLeft{\hspace*{-3pt}\raisebox{-3pt}{\includegraphics[width=\dimexpr\paperwidth+6pt\relax]{cover.png}}}}\thispagestyle{empty}\mbox{}}
+        \extratitle{\AddToShipoutPictureBG*{\AtPageLowerLeft{\hspace*{-3pt}\raisebox{-3pt}{\includegraphics[width=\dimexpr\paperwidth+6pt\relax]{cover/temp.png}}}}\thispagestyle{empty}\mbox{}}
 #    pdf-standard: ua-2
 
 # store any code computations 
