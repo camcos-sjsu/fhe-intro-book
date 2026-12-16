@@ -513,39 +513,61 @@ $$ \pause By subtracting s1 with s2, we end with an offset vector to add to the 
 \end{bmatrix}}
 $$
 
-## Comparison
+## Exact Comparison on Bits
 
 \Large
 
-::: incremental
-The differences from the original strategy
+Mazzone et al. **approximate** the sign function. On bits, we don't have to.
 
-- Usage of 0.5 vs 0 and 1
+\pause
 
-- Discrete vs Continuous
+Compare as you would by hand: the **first bit that differs** decides.
 
-- Application for Roots of Unity
+$$
+\begin{array}{rccc}
+5 = & \focus{1} & 0 & 1 \\
+3 = & \focus{0} & 1 & 1
+\end{array}
+\quad\Longrightarrow\quad 5 > 3
+$$
+
+\pause
+
+For bits $x, y \in \{0, 1\}$, "$x$ has the 1" is a product, so it is **exact**:
+
+$$
+(x > y) = x(1 - y)
+$$
+
+::: notes
+Mazzone approximates sign with a high-degree polynomial. If inputs are integers and the user encrypts their bits, we don't need to approximate. Compare the way you would by hand: the first bit where two numbers differ decides. On bits that's a product, so it's exact. We do this for all pairs at once, with the same tie correction Kei showed.
+
+If asked: the bits are combined in a log-depth tree; details are in the book.
 :::
 
-## Roots of Unity in Sort
+## Roots of Unity: Rank to Position
+
+:::: {.columns}
+
+::: {.column width="40%"}
 
 ```{r}
-#| label: fig-roots-of-unity
+#| label: roots-of-unity-sort
 #| echo: false
 #| warning: false
 #| message: false
 #| fig-align: center
-#| fig-width: 9
+#| fig-width: 4.6
 #| fig-height: 4.6
+#| out-width: "100%"
 #| dev.args: !expr list(bg = "transparent")
-#| fig-cap: "Modular addition on the unit circle for $N = 7$. Rotating by $4$ steps (orange) and then $5$ steps (blue) lands on $\\zeta^2$ (green), since $4 + 5 \\equiv 2 \\pmod 7$."
-#| fig-alt: "A unit circle with seven evenly spaced points labeled zeta to the 0 through zeta to the 6, counterclockwise from the right. An orange arc rotates four steps from zeta to the 0 to zeta to the 4. A blue arc continues five more steps, passing zeta to the 0 again, and ends at the angle of zeta to the 2, which is marked in green."
+#| fig-alt: "A unit circle with four evenly spaced points labeled zeta to the 0 through zeta to the 3, counterclockwise from the right. An orange arc labeled times zeta rotates one step from zeta to the 0 to zeta to the 1. A blue arc labeled times zeta continues one more step and ends at zeta to the 2, which is marked in green."
 
 library(ggplot2)
 
-N <- 7
-k <- 4
-l <- 5
+N <- 4
+k <- 1
+l <- 1
 result <- (k + l) %% N
 stopifnot(Mod(exp(2i * pi * k / N) * exp(2i * pi * l / N) - exp(2i * pi * result / N)) < 1e-12)
 
@@ -560,7 +582,6 @@ colors <- c(neutral = neutral, k = "#E69F00", l = "#56B4E9", result = "#009E73")
 
 points <- data.frame(step = 0:(N - 1), role = "neutral")
 points$role[points$step == k] <- "k"
-points$role[points$step == l] <- "l"
 points$role[points$step == result] <- "result"
 points$x <- cos(angle(points$step))
 points$y <- sin(angle(points$step))
@@ -601,13 +622,13 @@ ggplot() +
   ) +
   annotate(
     "text",
-    x = 0, y = 0.12, label = "4 steps",
-    color = colors[["k"]], size = 5, fontface = "bold"
+    x = 0, y = 0.12, label = "phantom(0) %*% zeta", parse = TRUE,
+    color = colors[["k"]], size = 6
   ) +
   annotate(
     "text",
-    x = 0, y = -0.12, label = "5 steps",
-    color = colors[["l"]], size = 5, fontface = "bold"
+    x = 0, y = -0.12, label = "phantom(0) %*% zeta", parse = TRUE,
+    color = colors[["l"]], size = 6
   ) +
   scale_color_manual(values = colors, guide = "none") +
   coord_fixed(xlim = c(-1.3, 1.3), ylim = c(-1.25, 1.25), clip = "off") +
@@ -618,7 +639,136 @@ ggplot() +
   )
 ```
 
+:::
+
+::: {.column width="60%"}
+
+Compare $30$ with every value:
+
+$$
+\focus{30} > \begin{bmatrix} 30 & 10 & 40 & 20 \end{bmatrix}
+\;=\;
+\begin{bmatrix} 0 & 1 & 0 & 1 \end{bmatrix}
+$$
+
+Each $1$ becomes a step on the circle:
+
+$$
+\begin{bmatrix} 1 & \zeta & 1 & \zeta \end{bmatrix}
+\xrightarrow{\text{product}}
+\focus{\zeta^2}
+$$
+
+\pause
+
+Turn back by $j$ steps in slot $j$, and test for $1$:
+
+$$
+\begin{bmatrix} \zeta^{2} & \zeta^{1} & \focus{\zeta^{0}} & \zeta^{-1} \end{bmatrix}
+\xrightarrow{=\,1?}
+\begin{bmatrix} 0 & 0 & \focus{1} & 0 \end{bmatrix}
+$$
+
+\pause
+
+Multiply by the value, then sum over all values:
+
+$$
+\begin{bmatrix} 0 & 0 & \focus{30} & 0 \end{bmatrix}
+\xrightarrow{\text{sum}}
+\begin{bmatrix} 10 & 20 & \focus{30} & 40 \end{bmatrix}
+$$
+
+:::
+
+::::
+
+::: notes
+SCRIPT (about 45 s)
+
+[Slide appears] Kei's rank step gave each value a row of zeros and ones and summed it. We do the same thing on a circle. Roots of unity are evenly spaced points on a circle, and multiplying by zeta moves one step around; Sam will cover them properly later. Take thirty and compare it with every value: it is greater than ten and twenty, so its row is zero, one, zero, one. Each one becomes a zeta, and multiplying them gives zeta squared: its rank, stored as a point.
+
+[Click] To place it, we turn that point back by j steps in slot j. Only slot two lands exactly on 1, and testing "is this 1" is exact on roots of unity. So we get a one in slot two and zeros elsewhere.
+
+[Click] Multiply by the value and thirty sits in slot two. Do this for every value, add the rows, and the list is sorted.
+
+If asked: the "is this 1" test is the average of the powers, (1 + z + z^2 + z^3)/4, which is 1 at z = 1 and 0 at the other roots. With 4 numbers zeta = i; in general zeta = e^(2 pi i / N), and the test costs log2 N levels.
+:::
+
+## Cost in Theory
+
+\large
+
+Sorting $n = 8$ inputs. In FHE, **sequential layers** cost more than total comparisons.
+
+| Method     | Comparisons | Sequential layers | Layers (general)     |
+|:-----------|:-----------:|:-----------------:|:--------------------:|
+| Bubble     | 28          | 28                | $O(n^2)$             |
+| Odd-even   | 28          | 8                 | $O(n)$               |
+| Bitonic    | 24          | 6                 | $O(\log^2 n)$        |
+| Rank-based | 28 to 64    | \focus{1}         | \focus{$O(1)$}       |
+
+\pause
+
+Rank-based sort **batches** all $n^2$ comparisons into one ciphertext, so they run at once. It trades **space for depth**: every pair needs its own slot.
+
 ## Performance Results
+
+\normalsize
+
+Encrypted sort on one GPU (Ren CKKS, 128-bit security). Min of 3 runs; every input has a tie; all runs correct.
+
+| $N$ | bits | Discrete rank sort | Bitonic | Mazzone et al. (our port) |
+|:--:|:--:|:------------------------:|:------------------------:|:--------------------------:|
+| 8   | 2    | \focus{\textbf{0.9 s}}, depth 15 | 2.6 s, depth 24       | 5.8 s, depth 33 |
+| 16  | 2    | \focus{\textbf{1.2 s}}, depth 17 | 16.3 s, depth 40, 4 BS | 6.0 s, depth 33 |
+| 16  | 4    | \focus{\textbf{1.3 s}}, depth 18 | 35.2 s, depth 50, 4 BS | 6.1 s, depth 33 |
+| 32  | 2    | \focus{\textbf{1.6 s}}, depth 19 | 25.3 s, depth 60, 7 BS | 7.3 s, depth 36 |
+
+\pause
+
+-   **Same bit inputs as bitonic:** 3–27× faster, and it never bootstraps (BS)
+-   **Not like-for-like with Mazzone et al.:** they sort real values and reach $N = 128$; we need the bits, and slots cap us at $N = 32$ for 7-bit inputs
+-   **Next:** the discrete placement on encrypted reals, for a fair comparison
+
+::: notes
+The Mazzone column is our own port of their f, g sort to Ren, run on the same GPU and the same integers scaled into [0, 1). It is context, not a race: they take real values, we take bits.
+Discrete rank sort and bitonic run on ring 2^16; the Mazzone port needs ring 2^17 for its depth. Depth of the discrete sort is ceil(log2 bits) + 2 log2 N + 8.
+On 7-bit data the discrete sort takes 0.83, 1.16, 1.56 s at N = 8, 16, 32, against 5.04, 5.54, 6.94 s for the port; the port continues to 7.23 s at N = 64 and 9.08 s at N = 128 (their paper, on CPU: 78.64 s).
+:::
+
+## Applications
+
+\normalsize
+
+**Sorting private data** gives medians, quartiles and percentiles without decrypting any single value.
+
+\pause
+
+Which comparison to use depends on **where the numbers come from**:
+
+|             | Discrete (bits)                           | Approximate sign                                        |
+|:------------|:------------------------------------------|:--------------------------------------------------------|
+| **Input**   | The client has the data and encrypts its bits | Already encrypted, such as the output of another FHE computation |
+| **Example** | Salaries, survey answers                  | Regression outputs computed under encryption            |
+| **Result**  | Exact and shallow                         | Works on any real value, but deeper                     |
+
+\pause
+
+Turning an encrypted number into bits is itself a comparison problem, so it is not cheap under encryption.
+
+::: notes
+Sorting gives order statistics: median, quartiles, percentiles, ranks, on data nobody decrypts.
+The two methods are for different situations. If the client holds the raw numbers, ask them to encrypt the bits: the sort is exact and fast. If the number only exists encrypted, for example it came out of a regression or another FHE step, there are no bits to work with. Getting bits out of an encrypted number means deciding whether it is above or below a threshold, which is the comparison we were trying to avoid. So there the sign approximation is needed.
+:::
+
+---
+
+\vfill
+\begin{center}
+\Huge\textcolor{SJSUBlue}{\textbf{Further Discrete Methods}}
+\end{center}
+\vfill
 
 # Discrete Methods
 
