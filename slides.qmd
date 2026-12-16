@@ -3,7 +3,7 @@ title: "FA 2026 Presentation"
 author:
   - Kevin Chang
   - John Dwyer
-  - Sam Ford
+  - Samantha Ford
   - Nazeem Kamel
   - Kei Matsumoto
   - Ulla Wilcox
@@ -624,19 +624,30 @@ ggplot() +
 
 ## Different encodings offer different trade-offs
 
-Last semester, we mainly worked with floating-point values and began exploring roots of unity as an encoding for integers.
+Last semester, we mainly worked with floating-point values and began
+exploring roots of unity as an encoding for integers.
 
-::::: columns
+:::: {.columns}
+
 ::: {.column width="54%"}
-**Reuse powers by conjugating** $$
+
+**Reuse powers by conjugating**
+$$
 \overline{z^3}=z^{-3}=z^5
 \qquad (z^8=1).
 $$
 
 Once we have $z^3$, we get $z^5$ without another ciphertext multiplication.
+
+
+**Modular addition in one multiplication**
+$$
+\zeta^a\zeta^b=\zeta^{a+b}.
+$$
 :::
 
 ::: {.column width="46%"}
+
 ```{r}
 #| label: intro-conjugation-powers
 #| echo: false
@@ -694,11 +705,9 @@ ggplot() +
   )
 ```
 
-**Modular addition in one multiplication** $$
-\zeta^a\zeta^b=\zeta^{a+b}.
-$$
 :::
-:::::
+
+::::
 
 ```{=latex}
 \begin{block}{Our first guiding question}
@@ -710,11 +719,12 @@ How do we get $\zeta^{ab}$ from $\zeta^a$ and $\zeta^b$?
 
 **Choose the output you want at each input.**
 
-| Input $x$      | $0$ | $1$ | $2$ |
-|:---------------|:---:|:---:|:---:|
+| Input $x$    | $0$ | $1$ | $2$ |
+|:-------------|:---:|:---:|:---:|
 | Desired $P(x)$ | $1$ | $0$ | $1$ |
 
-**Interpolation reverse engineers a polynomial that passes through desired points**
+**Interpolation reverse engineers a polynomial that passes through desired points**  
+$P(x) = (x-1)^2$
 
 ```{r}
 #| label: intro-lagrange-interpolation
@@ -761,6 +771,7 @@ ggplot() +
     plot.margin = margin(1, 3, 1, 3)
   )
 ```
+
 
 ## A lookup table for modular multiplication
 
@@ -867,10 +878,12 @@ We set $t=u+v+cuv$. We can therefore interpolate a polynomial $Q(t)$ of degree a
 
 ## Multivariate interpolation
 
-Chung, Kim, Kim, and Lee use multivariable interpolation.
+Chung, Kim, Kim, and Lee use multivariable interpolation (2024). 
 
-- Interpolate each row of the multiplication table with a polynomial $R_a(v)$.
-- Use a Lagrange basis polynomial $L_a(u)$ to select the corresponding row.
+- Interpolate each row of the multiplication table
+  with a polynomial $R_a(v)$.
+- Use a Lagrange basis polynomial $L_a(u)$
+  to select the corresponding row.
 
 ```{r}
 #| label: multiplication-row-selection
@@ -951,10 +964,10 @@ wrap_plots(
   nrow = 1
 )
 ```
-
 $$
 P(u,v)=\sum_{a=0}^{3}L_a(u)R_a(v).
-$$ **n=4:** 13 multiplications at depth 3
+$$
+**n=4:** 13 multiplications at depth 3
 
 ## Row grouping + conjugation
 
@@ -1006,10 +1019,10 @@ $n\ge16$: row grouping also uses multiplications.
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
-For example, take $b=3$.
+For example, take $b=3$. 
 
-| Input $a$               | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
-|:------------------------|:----:|:----:|:----:|:---:|:---:|:---:|:---:|
+| Input $a$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|:----------|:----:|:----:|:----:|:---:|:---:|:---:|:---:|
 | $\operatorname{sgn}(a)$ | $-1$ | $-1$ | $-1$ | $0$ | $1$ | $1$ | $1$ |
 
 Let $\zeta=e^{2\pi i/7}$ and encode each integer $a$ as $\zeta^a$.
@@ -1241,7 +1254,7 @@ For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\
 
 ## Polynomial comparison for $b=3$
 
-**Original lookup on seven roots**\
+**Original lookup on seven roots**  
 Encode $a$ as $z=e^{2\pi i a/7}$.
 
 $$
@@ -1250,7 +1263,7 @@ P(z)\approx -i\bigl[
 \bigr].
 $$
 
-**Reduced polynomial on the heights**\
+**Reduced polynomial on the heights**  
 Encode $a$ as $z=e^{2\pi i a/8}$ and take $h=(z-\bar z)/(2i)$.
 
 $$
@@ -1299,6 +1312,7 @@ For large $b$, the height method uses roughly half as many multiplications at th
 
 - Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
 - For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
+  
 
 # Concluding Remarks and Future Directions
 
