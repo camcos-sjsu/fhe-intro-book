@@ -33,6 +33,43 @@ format:
         \setbeamertemplate{navigation symbols}{}
         \newcommand{\focus}[1]{\textcolor{red}{#1}}
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
+        % Title slide: angled facets with a gold band (names kept whole, logo on white)
+        \usepackage{etoolbox}
+        \makeatletter
+        \def\sjsu@strip#1#2#3#4#5#6{}% drop the \def\inst..\def\and.. that \insertauthor prepends
+        \newcounter{sjsuname}
+        % \sjsunames: comma-separated names that only wrap between names
+        \newcommand{\sjsunames}{{%
+          \def\and{,}%
+          \xdef\sjsu@lst{\expandafter\sjsu@strip\insertauthor}%
+          \def\sjsu@sep{}\setcounter{sjsuname}{0}%
+          \renewcommand*{\do}[1]{\stepcounter{sjsuname}\sjsu@sep\mbox{##1\unskip}%
+            \def\sjsu@sep{,\ifnum\value{sjsuname}=5 \newline\else\space\fi}}% new row after the fourth name
+          \baselineskip=1.35\baselineskip \parindent=0pt \raggedright
+          \expandafter\docsvlist\expandafter{\sjsu@lst}\par}}
+        % no footer on the title slide (it would sit on the blue field)
+        \expandafter\let\expandafter\sjsuorigfootline\csname beamer@@tmpl@footline\endcsname
+        \setbeamertemplate{footline}{\ifnum\c@page=1\else\sjsuorigfootline\fi}
+        \makeatother
+        \setbeamertemplate{title page}{%
+          \begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+            \coordinate (o) at (current page.south west);
+            \fill[SJSUBlue] (o) rectangle ([xshift=16cm,yshift=9cm]o);
+            % facet edges and the gold band all fan out from one point below the page
+            \fill[SJSUBlue!85!white] ([xshift=12.74cm,yshift=0cm]o) -- ([xshift=13.05cm,yshift=0cm]o) -- ([xshift=10.1cm,yshift=9cm]o) -- ([xshift=9.0cm,yshift=9cm]o) -- cycle;
+            \fill[SJSUBlue!68!white] ([xshift=13.05cm,yshift=0cm]o) -- ([xshift=13.33cm,yshift=0cm]o) -- ([xshift=11.1cm,yshift=9cm]o) -- ([xshift=10.1cm,yshift=9cm]o) -- cycle;
+            \fill[SJSUGold] ([xshift=13.33cm,yshift=0cm]o) -- ([xshift=13.61cm,yshift=0cm]o) -- ([xshift=12.1cm,yshift=9cm]o) -- ([xshift=11.1cm,yshift=9cm]o) -- cycle;
+            \fill[white] ([xshift=13.61cm,yshift=0cm]o) -- ([xshift=16cm,yshift=0cm]o) -- ([xshift=16cm,yshift=9cm]o) -- ([xshift=12.1cm,yshift=9cm]o) -- cycle;
+            \node[anchor=center,inner sep=0] at ([xshift=14.15cm,yshift=8.0cm]o) {\includegraphics[width=3.0cm]{\sjsulogo}};
+            \node[anchor=north west,inner sep=0,text width=10.3cm,align=left,text=white] at ([xshift=0.8cm,yshift=7.6cm]o) {%
+              \hyphenpenalty=10000 \exhyphenpenalty=10000 \raggedright
+              {\fontsize{27}{32}\selectfont\bfseries\inserttitle\par}\vspace{0.4cm}
+              \begin{minipage}{7.6cm}\raggedright\fontsize{14}{18}\selectfont\insertsubtitle\end{minipage}\par};
+            \node[anchor=south west,inner sep=0,text width=10.3cm,align=left,text=white] at ([xshift=0.8cm,yshift=0.8cm]o) {%
+              \raggedright
+              {\small\sjsunames}\vspace{0.3cm}
+              {\small\insertinstitute\par}};
+          \end{tikzpicture}}
 ---
 # Introduction
 ```{r}
