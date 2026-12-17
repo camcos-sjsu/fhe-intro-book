@@ -8,13 +8,12 @@ book:
   date: last-modified
   date-format: iso
   search: true
-  reader-mode: true
   downloads: [pdf, epub]
   
   cover-image: cover/light.png
   cover-image-alt:
     "An isometric grid background with a CMY 'black' box at center created by by san-dsgns."
-  favicon: cover.png
+  favicon: cover/light.png
   site-url: https://camcos-sjsu.github.io/fhe-intro-book/
   repo-url: https://github.com/camcos-sjsu/fhe-intro-book
   
