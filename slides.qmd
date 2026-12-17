@@ -128,7 +128,7 @@ Our simplified CKKS setup is as follows:
   $z_j = a_j + b_j i$ where $a_j, b_j \in \mathbb{R}$. We can assume the $a_j$ and $b_j$ are bounded above by $10^6$ and have precision $10^{-10}$.
 :::
 
-## A Quick Review of FHE (2)
+## A Quick Review of FHE (2) \bookch{1}
 
 <!-- utilize visuals from book if possible -->
 
@@ -236,7 +236,7 @@ binary_figure <- function(op) {
 binary_figure("+")
 ```
 
-## A Quick Review of FHE (3)
+## A Quick Review of FHE (3) \bookch{1}
 - (element-wise) **multiplication**: given ciphertext $\mathsf{ct}_1 = \mathtt{enc}(r_*)$, $\mathsf{ct}_2 = \mathtt{enc}(s_*)$, we can generate a ciphertext $$\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).$$
 
 ```{r}
@@ -252,7 +252,7 @@ binary_figure("+")
 binary_figure("*")
 ```
 
-## A Quick Review of FHE (4)
+## A Quick Review of FHE (4) \bookch{1}
 - **complex conjugation**: given ciphertext $\mathsf{ct} = \mathtt{enc}(z_*)$, we can generate a ciphertext $$\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).$$ Recall that $\overline{a+bi} = a-bi$ for real numbers $a$ and $b$.
 ```{r}
 #| echo: false
@@ -293,7 +293,7 @@ ggplot() +
   slot_theme()
 ```
 
-## A Quick Review of FHE (5)
+## A Quick Review of FHE (5) \bookch{1}
 - **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$
 ```{r}
 #| echo: false
@@ -469,7 +469,7 @@ Previously, we covered:
   - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
 :::
 
-## Methods
+## Methods \bookch{24}
 
 First we need to introduce some methods. \newline Given a matrix (M) the \textbf{Indicator} function will convert all non zero values to 0, and all 0 values to 1. $$
 \overset{\displaystyle M}{\begin{bmatrix}
@@ -503,7 +503,7 @@ $$ Given two matrices (A and B) the \textbf{Equality} function will output a mat
 \end{bmatrix}}
 $$
 
-## Methods Cont'd
+## Methods Cont'd \bookch{24}
 
 Given a matrix (M) the \textbf{Sign} function will output a matrix with 1 where an element is negative and 0 otherwise. $$
 \overset{\displaystyle M}{\begin{bmatrix}
@@ -519,7 +519,7 @@ Given a matrix (M) the \textbf{Sign} function will output a matrix with 1 where 
 \end{bmatrix}}
 $$
 
-## Statistical Rank
+## Statistical Rank \bookch{24}
 
 \Large
 
@@ -535,7 +535,7 @@ $$ \pause $$
 \end{bmatrix}}
 $$
 
-## Statistical Rank
+## Statistical Rank \bookch{24}
 
 ::: incremental
 Let's Say $A$ is our replicated input matrix. $$
@@ -585,7 +585,7 @@ By applying our sign function, we can sum the rows + 1 to get our rank vector. $
 $$
 :::
 
-## Rank-Based Sorting
+## Rank-Based Sorting \bookch{24}
 
 After calculating our rank vector, we can start our sort. \newline We will start with a replicated rank vector matrix and a dummy matrix B. $$
 \overset{\displaystyle R}{\begin{bmatrix}
@@ -649,7 +649,7 @@ By multiplying with our replicated input, we can end with our sorted vector. $$
 \end{bmatrix}}
 $$
 
-## Tie Correction
+## Tie Correction \bookch{24}
 
 When a tie is present we will need a tie correction. \newline Start with our replicated input matrix and its transpose. \newline $$
 \overset{\displaystyle A}{\begin{bmatrix}
@@ -699,7 +699,7 @@ By multiplying with an upper diagonal matrix, we can offset the tie. $$
 \end{bmatrix}}
 $$
 
-## Tie Correction
+## Tie Correction \bookch{24}
 
 Let s1 be the sum of M1, and s2 be the sum of M2.
 
@@ -807,7 +807,7 @@ SCRIPT (about 30 s)
 If asked: the bits are combined in a log-depth tree; ties use the same correction Kei showed, with an exact equality test.
 :::
 
-## Why Binary Encoding?
+## Why Binary Encoding? \bookch{28}
 
 \large
 
@@ -998,7 +998,7 @@ SCRIPT (about 45 s)
 If asked: the "is this 1" test is the average of the powers, (1 + z + z^2 + z^3)/4, which is 1 at z = 1 and 0 at the other roots. With 4 numbers zeta = i; in general zeta = e^(2 pi i / N), and the test costs log2 N levels.
 :::
 
-## Cost in Theory
+## Cost in Theory \bookch{21--24}
 
 \large
 
@@ -1226,7 +1226,7 @@ ggplot() +
 ```
 
 
-## A lookup table for modular multiplication
+## A lookup table for modular multiplication \bookch{27}
 
 Since there are finitely many possible inputs, we could calculate every possible value of $\zeta^{ab}$ beforehand, without encryption.
 
@@ -1237,7 +1237,7 @@ $$
 
 Evaluating this polynomial on the encrypted inputs performs the lookup.
 
-## Combine Inputs
+## Combine Inputs \bookch{27}
 
 Combine $(\zeta^a, \zeta^b) = (u,v)$ into one value to interpolate on. Multiplication is symmetric, so we would like only to distinguish ***unordered pairs***.
 
@@ -1329,7 +1329,7 @@ arrow_plot <- ggplot() +
 
 We set $t=u+v+cuv$. We can therefore interpolate a polynomial $Q(t)$ of degree at most $9$.
 
-## Multivariate interpolation
+## Multivariate interpolation \bookch{27}
 
 Chung, Kim, Kim, and Lee use multivariable interpolation (2024). 
 
@@ -1422,7 +1422,7 @@ P(u,v)=\sum_{a=0}^{3}L_a(u)R_a(v).
 $$
 **n=4:** 13 multiplications at depth 3
 
-## Row grouping + conjugation
+## Row grouping + conjugation \bookch{27}
 
 - Group rows $$
   P(u,v)=\sum_{i=0}^{n-1}u^iB_i(v)
@@ -1434,7 +1434,7 @@ $$
 
 $n=4$: 5 multiplications at depth 2, significantly better than single-variate
 
-## Using symmetry in the bivariate polynomial
+## Using symmetry in the bivariate polynomial \bookch{27}
 
 Since the function is symmetric, the polynomial is also symmetric.
 
@@ -1446,7 +1446,7 @@ More generally, for $i<j$ we can group $$
 u^iv^j+u^jv^i=(uv)^i\bigl(u^{j-i}+v^{j-i}\bigr).
 $$
 
-## Row grouping had the lowest cost at $n=4$
+## Row grouping had the lowest cost at $n=4$ \bookch{27}
 
 | Evaluation | Ciphertext–ciphertext multiplications | Depth |
 |:---|:--:|:--:|
@@ -1456,7 +1456,7 @@ $$
 | Bivariate, symmetry grouping + conjugation | 6 | 3 |
 | **Bivariate, row grouping + conjugation** | **5** | **2** |
 
-## Row grouping is still better as $n$ grows
+## Row grouping is still better as $n$ grows \bookch{27}
 
 $n=2^\ell\geq 8$, with conjugation in both methods.
 
@@ -1586,7 +1586,7 @@ sign_circle(7)
 
 We can interpolate on these seven roots. In general, interpolating on all $2b+1$ roots gives a polynomial of degree at most $2b$.
 
-## Choosing the roots so that sign is visible
+## Choosing the roots so that sign is visible \bookch{31}
 
 Take $n = 2b+2$ for symmetry with $\zeta = e^{2\pi i/n}$ as usual. Encode each integer $a$ in $[-b,b]$ as $\zeta^a$, leaving the root $\zeta^{b+1} = -1$ unused.
 
@@ -1604,7 +1604,7 @@ sign_circle(8)
 
 First, notice that the sign depends entirely on the imaginary part of the root. Additionally, notice that roots reflected across the imaginary axis have the same imaginary part.
 
-## Different inputs can have the same height
+## Different inputs can have the same height \bookch{31}
 
 ```{r}
 #| label: discrete-sign-shared-heights
@@ -1623,7 +1623,7 @@ Roots at the same height have the same sign.
 For $b=3$, seven inputs give only five distinct heights.
 \end{block}
 
-## Odd symmetry reduces points of interpolation again
+## Odd symmetry reduces points of interpolation again \bookch{31}
 
 The sign function has the property of being odd. That is, $-P(h) = P(-h)$
 
@@ -1682,7 +1682,7 @@ ggplot() +
   )
 ```
 
-## Finding the polynomial when $b=3$
+## Finding the polynomial when $b=3$ \bookch{31}
 
 Odd polynomials hold the property of only containing odd powers, so write $$
 P(y)=c_1y+c_2y^3.
@@ -1705,7 +1705,7 @@ $$
 
 For example, the input $a=-3$ has height $-1/\sqrt{2}$, so its output is $-P(1/\sqrt{2})=-1$.
 
-## Polynomial comparison for $b=3$
+## Polynomial comparison for $b=3$ \bookch{31}
 
 **Original lookup on seven roots**  
 Encode $a$ as $z=e^{2\pi i a/7}$.
@@ -1723,7 +1723,7 @@ $$
 Q(h)=(2\sqrt{2}-1)h-2(\sqrt{2}-1)h^3.
 $$
 
-## The Vandermonde system for general $b$
+## The Vandermonde system for general $b$ \bookch{31}
 
 Let $h_1,\ldots,h_m$ be the distinct positive imaginary parts, where $m = \lceil b/2 \rceil$. We have $m$ conditions to satisfy, so we take the first $m$ odd powers and write $$
 P(y)=c_1y+c_2y^3+\cdots+c_my^{2m-1}.
@@ -1743,7 +1743,7 @@ $$
 
 This is a **Vandermonde matrix**, so is invertible and we can solve for the coefficients uniquely.
 
-## Fewer multiplications at the same depth
+## Fewer multiplications at the same depth \bookch{31}
 
 Discrete sign on $[-7,7]$.
 
@@ -1775,14 +1775,14 @@ For large $b$, the height method uses roughly half as many multiplications at th
 - **Boolean algebra:** Explore connections to machine arithmetic and modular reduction.
 - **Further optimization:** Multiple linear regression, matrix representations and operations.
 
-## Theoretical Future Applications
+## Theoretical Future Applications \bookch{37}
 
 - **Government:** Privacy-preserving digital IDs, age verification, voter eligibility, public services.
 - **Medicine & Research:** Encrypted diagnoses, clinical trial matching, genetic research, cross-institutional collaboration.
 - **Academia:** Transcript verification, eligibility assessments, institution-wide statistics for funding/resource allocation.
 - **Personal Applications:** Private job matching, social media, online dating.
 
-## Theoretical Future Applications
+## Theoretical Future Applications \bookch{37}
 
 - **Growing AI adoption:** Increasing demand for privacy and security when processing sensitive data.
 - **Generative → Agentic AI:** Greater motivation for privacy-preserving computation.
