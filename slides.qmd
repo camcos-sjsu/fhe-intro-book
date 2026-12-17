@@ -33,6 +33,8 @@ format:
         \setbeamertemplate{navigation symbols}{}
         \newcommand{\focus}[1]{\textcolor{red}{#1}}
         \newcommand{\tied}[1]{\textcolor{blue}{#1}}
+        % \bookch{n}: small "Book · Ch. n" tag at the right of the frame title bar
+        \newcommand{\bookch}[1]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=east,draw=SJSUGold,line width=0.5pt,rounded corners=2pt,inner xsep=4pt,inner ysep=2.5pt,text=white,font=\scriptsize\mdseries] at ([xshift=-0.45cm,yshift=-0.83cm]current page.north east) {Book \textbullet\ Ch.~#1};\end{tikzpicture}}
         % Title slide: angled facets with a gold band (names kept whole, logo on white)
         \usepackage{etoolbox}
         \makeatletter
@@ -113,7 +115,7 @@ What is Encryption?
 - CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis.
 :::
 
-## A Quick Review of FHE
+## A Quick Review of FHE \bookch{1}
 
 Our simplified CKKS setup is as follows:
 
@@ -346,7 +348,7 @@ ggplot() +
 
 
 
-## Levels and Precision
+## Levels and Precision \bookch{2}
 
 ::: incremental
 - Numbers get worse in three ways as we compute on them: noise, level, and time.
@@ -445,7 +447,7 @@ Mode: \focus{4 and 5} (a tie); mean $= 22/6 \approx 3.67$
 
 # Sorting
 
-\Large
+\bookch{21--23}\Large
 
 Previously, we covered:
 
@@ -455,7 +457,7 @@ Previously, we covered:
 
 - Bitonic sort
 
-## Article by Mazzone et al.
+## Article by Mazzone et al. \bookch{24}
 
 \Large
 
@@ -767,7 +769,7 @@ $$ \pause By subtracting s1 with s2, we end with an offset vector to add to the 
 \end{bmatrix}}
 $$
 
-## Exact Comparison on Bits
+## Exact Comparison on Bits \bookch{28}
 
 \Large
 
@@ -846,7 +848,7 @@ Careful: say "no approximation error", not "no noise". CKKS always adds a tiny a
 If asked about the numbers: 2 levels is for 2-bit inputs (1 + log2 of the bit count); 15 is five degree-7 polynomials at 3 levels each in our port.
 :::
 
-## Roots of Unity: Rank to Position
+## Roots of Unity: Rank to Position \bookch{26, 30}
 
 :::: {.columns}
 
@@ -1073,7 +1075,7 @@ The two methods are for different situations. If the client holds the raw number
 
 # Discrete Methods
 
-## Different encodings offer different trade-offs
+## Different encodings offer different trade-offs \bookch{26}
 
 Last semester, we mainly worked with floating-point values and began
 exploring roots of unity as an encoding for integers.
@@ -1166,7 +1168,7 @@ How do we get $\zeta^{ab}$ from $\zeta^a$ and $\zeta^b$?
 \end{block}
 ```
 
-## Lagrange interpolation
+## Lagrange interpolation \bookch{27}
 
 **Choose the output you want at each input.**
 
@@ -1466,7 +1468,7 @@ $n=2^\ell\geq 8$, with conjugation in both methods.
 $n=8$:, both use 13 multiplications.\
 $n\ge16$: row grouping also uses multiplications.
 
-## A lookup table for discrete sign
+## A lookup table for discrete sign \bookch{31}
 
 Suppose we know that our data consists of integers in the range $[-b,b]$, and we want to create a sign function.
 
@@ -1752,7 +1754,7 @@ Discrete sign on $[-7,7]$.
 
 For large $b$, the height method uses roughly half as many multiplications at the same depth.
 
-## Discrete methods summary
+## Discrete methods summary \bookch{32}
 
 **Modular multiplication**
 
@@ -1764,7 +1766,7 @@ For large $b$, the height method uses roughly half as many multiplications at th
 - Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
 - For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
 
-## Concrete Further Research
+## Concrete Further Research \bookch{37}
 
 - **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
 - **Sign function:** Develop better approximations to enable additional operations.
