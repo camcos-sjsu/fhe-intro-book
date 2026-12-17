@@ -207,7 +207,8 @@ Previously, we covered:
 \Large
 
 ::: incremental
-- Application of statistical ranks to sorting
+- Efficient Ranking, Order Statistics, and Sorting under CKKS (Mazzone et al., 2024)
+- Application of statistical ranks to sorting 
 - Why?
   - A "good swap" is computational heavy
   - Rank-based sorting applies simple techniques integrated in FHE (addition, multiplication, rotation)
