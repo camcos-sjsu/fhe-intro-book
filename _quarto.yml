@@ -9,7 +9,6 @@ book:
   date-format: iso
   search: true
   downloads: [pdf, epub]
-  
   cover-image: cover/light.png
   cover-image-alt:
     "An isometric grid background with a CMY 'black' box at center created by by san-dsgns."
