@@ -1766,6 +1766,14 @@ For large $b$, the height method uses roughly half as many multiplications at th
 - Grouping roots by height gave us fewer interpolation points. Odd symmetry let us keep only odd powers.
 - For general $n$, our method uses about half as many ciphertext multiplications as the original lookup, at the same depth.
 
+---
+
+\vfill
+\begin{center}
+\Huge\textcolor{SJSUBlue}{\textbf{Concluding Remarks}}
+\end{center}
+\vfill
+
 ## Concrete Further Research \bookch{37}
 
 - **Division:** Improve Newton/Goldschmidt methods (convergence, efficiency); explore faster algorithms.
