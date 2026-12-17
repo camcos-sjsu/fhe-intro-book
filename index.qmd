@@ -6,8 +6,14 @@ This book was originally created using quarto markdown, and published using Gith
 :::
 
 ::: {.callout-tip icon="false" title="**Additional Links**"}
-If you would like interactive practice for a stronger intuition, we recommending checking out
+If you would like interactive practice for a stronger intuition on the four basic moves, we recommending checking out
 the Circuit Game developed by our sponsor, FEI.
 
 <https://fhe-circuit-game.vercel.app/>
+
+For further explorations of FHE by FEI, check out their arcade:
+<https://fhearcade.com/>
+
+And page on 3Blue1Brown:
+<https://www.3blue1brown.com/talent/fei/>
 :::
