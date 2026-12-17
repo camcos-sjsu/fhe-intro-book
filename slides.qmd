@@ -518,11 +518,11 @@ $$
 
 \Large
 
-Mazzone et al. **approximate** the sign function. On bits, we don't have to.
+Mazzone et al. **approximate** the sign function. With a **binary encoding** of the inputs, we don't have to.
 
 \pause
 
-Compare as you would by hand: the **first bit that differs** decides.
+Compare as you would by hand: the **leftmost bit that differs** decides.
 
 $$
 \begin{array}{rccc}
@@ -541,9 +541,56 @@ $$
 $$
 
 ::: notes
-Mazzone approximates sign with a high-degree polynomial. If inputs are integers and the user encrypts their bits, we don't need to approximate. Compare the way you would by hand: the first bit where two numbers differ decides. On bits that's a product, so it's exact. We do this for all pairs at once, with the same tie correction Kei showed.
+SCRIPT (about 30 s)
 
-If asked: the bits are combined in a log-depth tree; details are in the book.
+[Slide appears] Kei showed that rank sort needs a comparison of every pair. Mazzone and his co-authors get that by approximating the sign function. If we can ask the user to encode their inputs in binary and encrypt the bits, we no longer need that approximation.
+
+[Click] We compare the way you would by hand: the leftmost bit that differs decides. Five and three differ in the first bit, and five has the one, so five is larger.
+
+[Click] Every bit is either zero or one, so for two bits, x is greater only when x is one and y is zero. That is the product x times one minus y.
+
+If asked: the bits are combined in a log-depth tree; ties use the same correction Kei showed, with an exact equality test.
+:::
+
+## Why Binary Encoding?
+
+\large
+
+Asking the user for a **binary encoding** removes the sign approximation. That helps in three ways:
+
+\pause
+
+1.  **Cheaper:** the comparison takes about $2$ levels, where the approximate sign takes $15$
+
+\pause
+
+2.  **Faster:** a shallower circuit runs on smaller parameters
+
+\pause
+
+3.  **Exact:** no approximation error, so every comparison is exactly $0$ or $1$
+
+\pause
+
+\vspace{0.6em}
+
+Exact $0$s and $1$s are what make the next step possible.
+
+::: notes
+SCRIPT (about 30 s)
+
+[Slide appears] Binary encoding helps us in three ways.
+
+[Click] First, it is far cheaper. Approximating the sign function is an expensive, high-degree polynomial. In our port of Mazzone's method that comparison takes fifteen multiplication levels. On bits it takes about two.
+
+[Click] Second, that makes the whole sort faster: a shallower circuit runs on smaller, quicker parameters.
+
+[Click] Third, it removes the approximation entirely, so every comparison comes out as exactly zero or one.
+
+[Click] And that exactness is what allows the next optimization, which would not work on approximate values.
+
+Careful: say "no approximation error", not "no noise". CKKS always adds a tiny amount of noise; it is far below one half, so it rounds away.
+If asked about the numbers: 2 levels is for 2-bit inputs (1 + log2 of the bit count); 15 is five degree-7 polynomials at 3 levels each in our port.
 :::
 
 ## Roots of Unity: Rank to Position
@@ -687,7 +734,7 @@ $$
 ::: notes
 SCRIPT (about 45 s)
 
-[Slide appears] Kei's rank step gave each value a row of zeros and ones and summed it. We do the same thing on a circle. Roots of unity are evenly spaced points on a circle, and multiplying by zeta moves one step around; Sam will cover them properly later. Take thirty and compare it with every value: it is greater than ten and twenty, so its row is zero, one, zero, one. Each one becomes a zeta, and multiplying them gives zeta squared: its rank, stored as a point.
+[Slide appears] That optimization is how we place each value, and it uses roots of unity. A root of unity is a number that comes back to one when you multiply it by itself enough times. Picture four evenly spaced points on a circle: one, zeta, zeta squared, zeta cubed. Multiplying by zeta moves you one point around, and after four steps you are back at one. So we can count by multiplying. Take thirty and compare it with every value. It is greater than ten and twenty, so its row is zero, one, zero, one. Each one becomes a zeta, so thirty takes two steps and lands on zeta squared. That point is its rank.
 
 [Click] To place it, we turn that point back by j steps in slot j. Only slot two lands exactly on 1, and testing "is this 1" is exact on roots of unity. So we get a one in slot two and zeros elsewhere.
 
