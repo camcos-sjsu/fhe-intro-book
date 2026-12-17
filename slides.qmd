@@ -340,7 +340,7 @@ ggplot() +
     arrow = arrow(length = unit(0.1, "inches"), type = "closed")
   ) +
   row_label(0, "ct") +
-  row_label(3, "cycle(ct, 3)") +
+  row_label(3, "cycle(ct, 2)") +
   scale_y_reverse() +
   slot_coord(n_slots, 3) +
   slot_theme()
@@ -1799,6 +1799,11 @@ For large $b$, the height method uses roughly half as many multiplications at th
 - **SJSU Department of Mathematics and Statistics**
 - Our **audience** today!
 
-## Questions?
+---
+\vfill
+\begin{center}
+\Huge\textcolor{SJSUBlue}{\textbf{Any Questions?}}
+\end{center}
+\vfill
 
 # Bonus Discussion
