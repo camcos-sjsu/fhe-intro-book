@@ -225,7 +225,6 @@ binary_figure <- function(op) {
 #| fig-width: 5.1
 #| fig-height: 3.2
 #| dev.args: !expr list(bg = "transparent")
-#| fig-cap: "Slot-wise addition of two ciphertexts."
 #| fig-alt: "Three rows of five boxes. The first row, labeled ct1, holds r1, r2, r3, an ellipsis, and r N over 2. The second row, labeled ct2, holds s1, s2, s3, an ellipsis, and s N over 2. A plus sign sits between the first two rows in each column, and an equals sign between the second and third. The third row, labeled ct prime, holds r1 plus s1, r2 plus s2, r3 plus s3, an ellipsis, and r N over 2 plus s N over 2."
 
 binary_figure("+")
@@ -242,7 +241,6 @@ binary_figure("+")
 #| fig-width: 5.1
 #| fig-height: 3.2
 #| dev.args: !expr list(bg = "transparent")
-#| fig-cap: "Slot-wise multiplication of two ciphertexts."
 #| fig-alt: "Three rows of five boxes laid out like the addition figure. The first row, labeled ct1, holds r1, r2, r3, an ellipsis, and r N over 2. The second row, labeled ct2, holds s1, s2, s3, an ellipsis, and s N over 2. A multiplication sign sits between the first two rows in each column, and an equals sign between the second and third. The third row, labeled ct prime, holds the products r1 s1, r2 s2, r3 s3, an ellipsis, and r N over 2 times s N over 2."
 
 binary_figure("*")
@@ -258,7 +256,6 @@ binary_figure("*")
 #| fig-width: 4.6
 #| fig-height: 2.1
 #| dev.args: !expr list(bg = "transparent")
-#| fig-cap: "Complex conjugation of a ciphertext, slot by slot."
 #| fig-alt: "Two rows of four boxes. The first row, labeled ct, holds a1 plus b1 i, a2 plus b2 i, a3 plus b3 i, and an ellipsis. The second row, labeled ct prime, holds the same entries with the sign of the imaginary part flipped to minus, and that minus and imaginary part are orange in every slot."
 
 cols <- 1:3
@@ -300,7 +297,6 @@ ggplot() +
 #| fig-width: 9
 #| fig-height: 3
 #| dev.args: !expr list(bg = "transparent")
-#| fig-cap: "Cycle with $k = 3$ on eight slots."
 #| fig-alt: "Two rows of eight boxes. The top row, labeled ct, holds z1 through z8. The bottom row, labeled cycle of ct with k equal to 3, holds z3 through z8, then z1 and z2. The boxes for z1 and z2 have orange borders and text in both rows. A thin grey arrow just above the bottom row points left from its z8 box to its z3 box, showing that block pushed forward. Two curved orange arrows, one per wrapped entry, run from z1 and z2 in the top row to the last two slots of the bottom row."
 
 n_slots <- 8
