@@ -55,6 +55,16 @@
 \define@key{sjsu}{contact}{\renewcommand{\sjsucontact}{#1}}
 \makeatother
 
+\newcommand{\sjsuoutlinedtext}[2][0.72\paperwidth]{%
+  \begin{tikzpicture}[baseline=(sjsutext.base)]
+    \node[anchor=base west,text width=#1,align=left,inner sep=0pt,outer sep=0pt] (sjsutext) {\phantom{#2}};
+    \foreach \dx/\dy in {-0.35pt/0pt,-0.25pt/0.25pt,0pt/0.35pt,0.25pt/0.25pt,0.35pt/0pt,0.25pt/-0.25pt,0pt/-0.35pt,-0.25pt/-0.25pt} {
+      \node[anchor=base west,text width=#1,align=left,inner sep=0pt,outer sep=0pt,text=black,xshift=\dx,yshift=\dy] at (sjsutext.base west) {#2};
+    }
+    \node[anchor=base west,text width=#1,align=left,inner sep=0pt,outer sep=0pt,text=white] at (sjsutext.base west) {#2};
+  \end{tikzpicture}%
+}
+
 \setbeamertemplate{headline}{%
   \begin{tikzpicture}[remember picture,overlay]
     \fill[SJSUGold] (current page.north west) rectangle ([xshift=\paperwidth,yshift=-2.2pt]current page.north west);
@@ -71,10 +81,10 @@
 \setbeamertemplate{footline}{%
   \leavevmode%
   \hbox{%
-    \begin{beamercolorbox}[wd=.72\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=.45cm]{author in head/foot}%
+    \begin{beamercolorbox}[wd=.72\paperwidth,ht=3.0ex,dp=1.5ex,leftskip=.45cm]{author in head/foot}%
       \scriptsize\color{SJSUDarkGray}\sjsufootertext\quad|\quad\sjsuunit
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.28\paperwidth,ht=2.6ex,dp=1.1ex,rightskip=.45cm plus 1fil]{date in head/foot}%
+    \begin{beamercolorbox}[wd=.28\paperwidth,ht=3.0ex,dp=1.5ex,rightskip=.45cm plus 1fil]{date in head/foot}%
       \scriptsize\color{SJSUBlue}\insertframenumber\,/\,\inserttotalframenumber
     \end{beamercolorbox}%
   }%
@@ -84,8 +94,7 @@
 \setbeamertemplate{title page}{%
   \begin{tikzpicture}[remember picture,overlay]
     \fill[SJSUBlue] (current page.south west) rectangle (current page.north east);
-    \fill[SJSUGold] (current page.south west) rectangle ([xshift=\paperwidth,yshift=0.24cm]current page.south west);
-    \fill[SJSUDarkGray!36] ([xshift=.72\paperwidth]current page.south west) -- (current page.north east) -- (current page.north west) -- cycle;
+    \fill[SJSUGold] (current page.south west) rectangle ([xshift=\paperwidth,yshift=0.42cm]current page.south west);
   \end{tikzpicture}%
   \vspace*{0.35cm}
   \begin{flushleft}
@@ -93,9 +102,9 @@
     \vspace{1.05cm}
 
     \hspace*{0.55cm}\begin{minipage}{0.82\paperwidth}
-      \usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par
-      \ifx\insertsubtitle\@empty\else\vspace{0.25cm}{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}\fi
-      \vspace{0.65cm}{\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+      \usebeamerfont{title}\usebeamercolor[fg]{title}\sjsuoutlinedtext{\inserttitle}\par
+      \ifx\insertsubtitle\@empty\else\vspace{0.25cm}{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\sjsuoutlinedtext{\insertsubtitle}\par}\fi
+      \vspace{0.65cm}{\usebeamerfont{author}\usebeamercolor[fg]{author}\sjsuoutlinedtext{\insertauthor}\par}
       \vspace{0.12cm}{\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
       \vspace{0.12cm}{\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
     \end{minipage}
