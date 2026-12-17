@@ -93,21 +93,26 @@ Field Extension Institute
 
 ![](slides_files/feibird.png){fig-align="center" width="30%"}
 
+## Encryption
+What is Encryption?
+
+- Encryption is the process of transforming readable "plaintext" into encrypted "ciphertext" to prevent unauthorized access.
+![](slides_files/encryption.png){fig-align="center" width="70%"}
+
 ## FHE and CKKS
 
 <!--retrofit last sem slides?-->
 
 ::: incremental
-What is Encryption? FHE? CKKS?
-
-- Encryption is the process of transforming readable "plaintext" into encrypted "ciphertext" to prevent unauthorized access.
 - Fully Homomorphic Encryption (FHE) allows computations on encrypted data without needing to decrypt it first.
 - CKKS is a specific FHE scheme that supports approximate arithmetic on complex numbers, making it suitable for applications like machine learning and data analysis.
 :::
 
+
 # Building the Book
 
-![](slides_files/fhe_intro_book_qr.png){width="50%"}
+QR Code Link to Textbook: 
+![](slides_files/fhe_intro_book_qr.png){fig-align="center" width="50%"}
 
 ## A Quick Review of FHE
 
