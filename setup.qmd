@@ -187,9 +187,9 @@ ggplot() +
   slot_theme()
 ```
 
--   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_k, \ldots, z_{N/2}, z_1, \ldots, z_{k-1}).$$
+-   **cycle**: given a ciphertext $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$, we can, for any $k \in \{1, 2, \dots, N/2\}$, create a ciphertext $$\mathsf{ct}' = \mathtt{enc}(z_{N/2-k+1}, \ldots, z_{N/2}, z_1, \ldots, z_{N/2-k}).$$ Every entry moves $k$ slots to the right, and the last $k$ entries wrap around to the front.
 
-@fig-cycle-example shows cycle with $k = 3$ on eight slots: the vector now starts at $z_3$, and the first two entries, $z_1$ and $z_2$ (orange), wrap around to the end.
+@fig-cycle-example shows cycle with $k = 3$ on eight slots: every entry moves three slots to the right, and the last three entries, $z_6$, $z_7$ and $z_8$ (orange), wrap around to the front.
 
 ```{r}
 #| label: fig-cycle-example
@@ -201,15 +201,15 @@ ggplot() +
 #| fig-height: 3
 #| dev.args: !expr list(bg = "transparent")
 #| fig-cap: "Cycle with $k = 3$ on eight slots."
-#| fig-alt: "Two rows of eight boxes. The top row, labeled ct, holds z1 through z8. The bottom row, labeled cycle of ct with k equal to 3, holds z3 through z8, then z1 and z2. The boxes for z1 and z2 have orange borders and text in both rows. A thin grey arrow just above the bottom row points left from its z8 box to its z3 box, showing that block pushed forward. Two curved orange arrows, one per wrapped entry, run from z1 and z2 in the top row to the last two slots of the bottom row."
+#| fig-alt: "Two rows of eight boxes. The top row, labeled ct, holds z1 through z8. The bottom row, labeled cycle of ct with k equal to 3, holds z6, z7 and z8, then z1 through z5. The boxes for z6, z7 and z8 have orange borders and text in both rows. A thin grey arrow just above the bottom row points right from its z1 box to its z5 box, showing that block pushed three slots along. Three curved orange arrows, one per wrapped entry, run from z6, z7 and z8 in the top row to the first three slots of the bottom row."
 
 n_slots <- 8
 k <- 3
 top <- 1:n_slots
-bottom <- (top - 1 + (k - 1)) %% n_slots + 1  # cycle k starts at z_k
-dst <- (top - 1 - (k - 1)) %% n_slots + 1     # z_j moves to this slot
-stopifnot(bottom[1] == k, all(bottom[dst] == top))
-wrapped <- which(top < k)
+bottom <- (top - 1 - k) %% n_slots + 1  # slot i now holds z_(i - k)
+dst <- (top - 1 + k) %% n_slots + 1     # z_j moves k slots right, to this slot
+stopifnot(bottom[k + 1] == 1, all(bottom[dst] == top))
+wrapped <- which(top > n_slots - k)     # the last k entries wrap to the front
 
 
 # Cubic curve leaving the top slot straight down and entering the bottom slot straight down.
@@ -225,10 +225,10 @@ wrap_paths <- do.call(rbind, lapply(wrapped, function(j) {
 }))
 
 ggplot() +
-  slot_row(0, paste0("z[", top, "]"), hot = top < k) +
-  slot_row(3, paste0("z[", bottom, "]"), hot = bottom < k) +
+  slot_row(0, paste0("z[", top, "]"), hot = top > n_slots - k) +
+  slot_row(3, paste0("z[", bottom, "]"), hot = bottom > n_slots - k) +
   annotate(
-    "segment", x = sp * 6, xend = sp * 1, y = 2.48, yend = 2.48,
+    "segment", x = sp * (k + 1), xend = sp * n_slots, y = 2.48, yend = 2.48,
     color = neutral, linewidth = 0.4,
     arrow = arrow(length = unit(0.1, "inches"), type = "closed")
   ) +
@@ -238,7 +238,7 @@ ggplot() +
     arrow = arrow(length = unit(0.1, "inches"), type = "closed")
   ) +
   row_label(0, "ct") +
-  row_label(3, "cycle(ct, 3)") +
+  row_label(3, paste0("cycle(ct, ", k, ")")) +
   scale_y_reverse() +
   slot_coord(n_slots, 3) +
   slot_theme()
