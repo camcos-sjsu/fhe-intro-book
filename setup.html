@@ -709,16 +709,15 @@ window.Quarto = {
 <p>Our simplified CKKS setup is as follows:</p>
 <ol type="1">
 <li><p>Let <span class="math inline">\(N\)</span> be a power of <span class="math inline">\(2\)</span> (concrete default: <span class="math inline">\(N = 2^{16}\)</span>).</p></li>
-<li><p>The users provide ciphertext <span class="math inline">\(\mathsf{ct}\)</span> with each such ciphertext encrypting <span class="math inline">\(N/2\)</span> complex numbers. In other words, <span class="math display">\[\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2}).\]</span></p></li>
-<li><p>As a default bound on the numbers involved, suppose the complex numbers have form<br>
-<span class="math inline">\(z_j = a_j + b_j i\)</span> where <span class="math inline">\(a_j, b_j \in \mathbb{R}\)</span>. We can assume the <span class="math inline">\(a_j\)</span> and <span class="math inline">\(b_j\)</span> are bounded above by <span class="math inline">\(10^6\)</span> and have precision <span class="math inline">\(10^{-10}\)</span>.</p></li>
+<li><p>The users provide ciphertext <span class="math inline">\(\mathsf{ct}\)</span> encrypting <span class="math inline">\(N/2\)</span> complex numbers: <span class="math inline">\(\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})\)</span> with <span class="math inline">\(z_j = a_j + b_j, a_j,b_j \in \mathbb{R}\)</span></p></li>
+<li><p>For practicality, we assume the <span class="math inline">\(a_j\)</span> and <span class="math inline">\(b_j\)</span> are bounded above by <span class="math inline">\(10^6\)</span> and have precision <span class="math inline">\(10^{-10}\)</span>.</p></li>
 </ol>
-<p>As <span class="math inline">\(\mathsf{ct}\)</span> is just encrypting some data, we are allowed to make copies of <span class="math inline">\(\mathsf{ct}\)</span>, save them, etc. <strong>NOTE:</strong> We are allowed to self-encrypt data which will be useful in further</p>
-<p>Any further operations on <span class="math inline">\(\mathsf{ct}\)</span> are considered difficult by default, and we must instead “build” them from a limited set of basic “moves” given by the encryption scheme. These moves are as follows:</p>
+<p>We are able to make and save copies of <span class="math inline">\(\mathsf{ct}\)</span>. <strong>NOTE:</strong> We are allowed to self-encrypt data which will be useful in further</p>
+<p>Any further operations on <span class="math inline">\(\mathsf{ct}\)</span> are considered difficult by default, and we must instead “build” them from a limited set of basic “moves” given by the encryption scheme. These moves are as follows, with <span class="math inline">\(\mathsf{ct}_1 = \mathtt{enc}(r_*), \mathsf{ct}_2 = \mathtt{enc}(s_*), \mathsf{ct} = \mathtt{enc}(z_*), r_j, s_j ,z_j \in \mathbb{C}\)</span>:</p>
 <ul>
-<li><strong>addition</strong>: given ciphertext <span class="math inline">\(\mathsf{ct}_1 = \mathtt{enc}(r_*)\)</span>, <span class="math inline">\(\mathsf{ct}_2 = \mathtt{enc}(s_*)\)</span>, (where each <span class="math inline">\(r_j, s_j \in \mathbb{C}\)</span>) we can generate a ciphertext <span class="math display">\[\mathsf{ct'} = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).\]</span></li>
+<li><strong>addition</strong>: <span class="math inline">\(\mathsf{ct}_1 + \mathsf{ct}_2 = \mathtt{enc}(r_1 + s_1, r_2 + s_2, \cdots, r_{N/2} + s_{N/2}).\)</span></li>
 </ul>
-<p>Slot by slot, <a href="#fig-addition-example" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> demonstrates a simple example.</p>
+<p><a href="#fig-addition-example" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> demonstrates a simple example of entrywise addition.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-addition-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three rows of five boxes. The first row, labeled ct1, holds r1, r2, r3, an ellipsis, and r N over 2. The second row, labeled ct2, holds s1, s2, s3, an ellipsis, and s N over 2. A plus sign sits between the first two rows in each column, and an equals sign between the second and third. The third row, labeled ct prime, holds r1 plus s1, r2 plus s2, r3 plus s3, an ellipsis, and r N over 2 plus s N over 2." data-fig-align="center">
@@ -734,9 +733,9 @@ Figure&nbsp;1.1: Slot-wise addition of two ciphertexts.
 </div>
 </div>
 <ul>
-<li>(element-wise) <strong>multiplication</strong>: given ciphertext <span class="math inline">\(\mathsf{ct}_1 = \mathtt{enc}(r_*)\)</span>, <span class="math inline">\(\mathsf{ct}_2 = \mathtt{enc}(s_*)\)</span>, we can generate a ciphertext <span class="math display">\[\mathsf{ct'} = \mathtt{enc}(r_1 s_1, r_2 s_2, \cdots, r_{N/2} s_{N/2}).\]</span></li>
+<li><strong>multiplication</strong>: <span class="math inline">\(\mathsf{ct}_1(\mathsf{ct}_2) = \mathtt{enc}(r_1( s_1), r_2 (s_2), \cdots, r_{N/2} (s_{N/2})).\)</span></li>
 </ul>
-<p><a href="#fig-multiplication-example" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows the same layout with products.</p>
+<p><a href="#fig-multiplication-example" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows elementwise multiplication.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-multiplication-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three rows of five boxes laid out like the addition figure. The first row, labeled ct1, holds r1, r2, r3, an ellipsis, and r N over 2. The second row, labeled ct2, holds s1, s2, s3, an ellipsis, and s N over 2. A multiplication sign sits between the first two rows in each column, and an equals sign between the second and third. The third row, labeled ct prime, holds the products r1 s1, r2 s2, r3 s3, an ellipsis, and r N over 2 times s N over 2." data-fig-align="center">
@@ -752,9 +751,9 @@ Figure&nbsp;1.2: Slot-wise multiplication of two ciphertexts.
 </div>
 </div>
 <ul>
-<li><strong>complex conjugation</strong>: given ciphertext <span class="math inline">\(\mathsf{ct} = \mathtt{enc}(z_*)\)</span>, we can generate a ciphertext <span class="math display">\[\mathsf{ct}' = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}}).\]</span> Recall that <span class="math inline">\(\overline{a+bi} = a-bi\)</span> for real numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>.</li>
+<li><strong>complex conjugation</strong>: Recall that <span class="math inline">\(\overline{a+bi} = a-bi\)</span> for real numbers <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. Thus, <span class="math inline">\(\overline{\mathsf{ct}} = \mathtt{enc}(\overline{z_1}, \ldots, \overline{z_{N/2}})\)</span></li>
 </ul>
-<p>In <a href="#fig-conjugation-example" class="quarto-xref">Figure&nbsp;<span>1.3</span></a>, each slot <span class="math inline">\(z_j = a_j + b_j i\)</span> keeps its real part and flips the sign of its imaginary part (orange).</p>
+<p>In <a href="#fig-conjugation-example" class="quarto-xref">Figure&nbsp;<span>1.3</span></a>, each element <span class="math inline">\(z_j = a_j + b_j i\)</span> keeps its real part and negates the sign of its imaginary part (orange).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-conjugation-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two rows of four boxes. The first row, labeled ct, holds a1 plus b1 i, a2 plus b2 i, a3 plus b3 i, and an ellipsis. The second row, labeled ct prime, holds the same entries with the sign of the imaginary part flipped to minus, and that minus and imaginary part are orange in every slot." data-fig-align="center">
@@ -770,9 +769,9 @@ Figure&nbsp;1.3: Complex conjugation of a ciphertext, slot by slot.
 </div>
 </div>
 <ul>
-<li><strong>cycle</strong>: given a ciphertext <span class="math inline">\(\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})\)</span>, we can, for any <span class="math inline">\(k \in \{1, 2, \dots, N/2\}\)</span>, create a ciphertext <span class="math display">\[\mathsf{ct}' = \mathtt{enc}(z_{N/2-k+1}, \ldots, z_{N/2}, z_1, \ldots, z_{N/2-k}).\]</span> Every entry moves <span class="math inline">\(k\)</span> slots to the right, and the last <span class="math inline">\(k\)</span> entries wrap around to the front.</li>
+<li><strong>rotation</strong>: For any <span class="math inline">\(k \in \{1, 2, \dots, N/2\}\)</span>, , the rotation of <span class="math inline">\(\mathsf{ct}\)</span> by <span class="math inline">\(k\)</span> is <span class="math inline">\(\mathtt{enc}(z_{N/2-k+1}, \ldots, z_{N/2}, z_1, \ldots, z_{N/2-k}).\)</span> Every entry moves <span class="math inline">\(k\)</span> indices to the right, and the last <span class="math inline">\(k\)</span> entries wrap around to the front.</li>
 </ul>
-<p><a href="#fig-cycle-example" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows cycle with <span class="math inline">\(k = 3\)</span> on eight slots: every entry moves three slots to the right, and the last three entries, <span class="math inline">\(z_6\)</span>, <span class="math inline">\(z_7\)</span> and <span class="math inline">\(z_8\)</span> (orange), wrap around to the front.</p>
+<p><a href="#fig-cycle-example" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows cycle with <span class="math inline">\(k = 3\)</span> on a ciphertext with eight entries: every entry moves three indices to the right, and the last three entries, <span class="math inline">\(z_6\)</span>, <span class="math inline">\(z_7\)</span> and <span class="math inline">\(z_8\)</span> (orange), wrap around to the front.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-cycle-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two rows of eight boxes. The top row, labeled ct, holds z1 through z8. The bottom row, labeled cycle of ct with k equal to 3, holds z6, z7 and z8, then z1 through z5. The boxes for z6, z7 and z8 have orange borders and text in both rows. A thin grey arrow just above the bottom row points right from its z1 box to its z5 box, showing that block pushed three slots along. Three curved orange arrows, one per wrapped entry, run from z6, z7 and z8 in the top row to the first three slots of the bottom row." data-fig-align="center">
@@ -804,7 +803,7 @@ Figure&nbsp;1.4: Cycle with <span class="math inline">\(k = 3\)</span> on eight 
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><p>For brevity, we will often write as shorthand <span class="math inline">\(\mathtt{enc}(z_*)\)</span> or suppress the <span class="math inline">\(\mathtt{enc}\)</span> and discuss the vectors directly.</p></li>
-<li><p>For many use cases (especially order-dependent notions like median, sign, etc.), we can assume that we are only dealing with real numbers (formally, the imaginary coordinate is 0). Since this is often clear from context, we omit disclaimers for clarity.</p></li>
+<li><p>For some use cases (especially order-dependent notions like median, sign, etc.), we assume that ciphertext entries are real numbers. Since this is clear from context, we omit disclaimers.</p></li>
 <li><p>We are allowed to self-encrypt data, which is an important step in operating on our ciphertext directly.</p></li>
 </ol>
 </div>

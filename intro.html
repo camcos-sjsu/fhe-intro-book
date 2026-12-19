@@ -714,10 +714,10 @@ div.csl-indent {
 <li><p>In <a href="./sign/discrete-math.html">Discrete Math</a> we study “discrete math” concepts that can be built from the sign function (which we do not have a good implementation for, but is an important primitive to have).</p></li>
 <li><p>In <a href="./statistics/intro.html">Statistics</a> we explore applications of the branching logic built in discrete math, which can support statistical functions like mode and median, and we look at statistical applications to linear regression.</p></li>
 <li><p>In <a href="./sorting/intro.html">Sorting</a> we explore sorting starting from a similar entry point as in conventional computing before quickly diverging down a different path based on constraints of the CKKS scheme.</p></li>
-<li><p>In <a href="./discrete-model/intro.html">Discrete Computational</a> we explore some approaches with a different (discrete) computational model, such as modular arithmetic and a more robust (but still potentially costly) Inequality function.</p></li>
+<li><p>In <a href="./discrete-model/intro.html">Discrete Computational Models</a> we explore encoding integers as roots of unity for easier computation of functions such as discrete sign and modular operations.</p></li>
 <li><p>We end with some more speculative approaches to various topics in <a href="./other/intro.html">Other Explorations</a>, including an iterative approach to log and some linear algebra.</p></li>
 </ol>
-<p>CKKS has the advantage of natively supporting real- and complex-valued input, as opposed to other FHE schemes which are primarily designed to compute on exact integers. CKKS also makes use of “batching” techniques à la SIMD <span class="citation" data-cites="Flynn_1972"><a href="references.html#ref-Flynn_1972" role="doc-biblioref">[2]</a></span> (Single Instruction, Multiple Data) which increase efficiency through parallelized computations: many values are “packed” into a single ciphertext and computed upon simultaneously.</p>
+<p>CKKS has the advantage of natively supporting complex-valued input, as opposed to other FHE schemes which are primarily designed to compute on exact integers. CKKS also makes use of “batching” techniques à la SIMD <span class="citation" data-cites="Flynn_1972"><a href="references.html#ref-Flynn_1972" role="doc-biblioref">[2]</a></span> (Single Instruction, Multiple Data) which increase efficiency through parallelized computations.</p>
 <hr>
 
 
