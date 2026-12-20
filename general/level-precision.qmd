@@ -25,10 +25,10 @@ In this table,
 | precision | noises add | noises stay constant | constant $10^{-10}$ worse |
 | level | $a,b \rightarrow min(a,b)$ | $a,b \rightarrow \min(a,b) -1$ | id |
 
-Therefore, as we build additional functions, we must keep in mind the cost of each individual function. This is because each auxiliary function builds into further complex functions.
+As we build complex functions, we must keep the cost of the auxiliary functions used in mind.
 
 ::: {.callout-tip icon="false" title="**Remark**"}
-1.  In the rest of the book, for the sake of simplicity, we will be optimizing for the amount of "operations", which is proportional to the costs we have in the table.
+1.  For brevity, in the rest of the book we optimize for the amount of "operations".
 
-2.  In [Division](/division/intro.qmd) and [Discrete Math](/sign/intro.qmd), you are thrown into the proverbial deep end as you will see costs skyrocket.
+2.  In [Division](/division/intro.qmd) and [Discrete Math](/sign/intro.qmd), the reader is thrown into the proverbial deep end as costs skyrocket.
 :::

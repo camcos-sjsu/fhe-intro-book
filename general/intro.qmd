@@ -1,6 +1,6 @@
 # General Functions
 
-In this section, we design some general-use functions which may find place in subroutines used in the building of more complex functions:
+In this section, we show some general-use functions:
 
 -   **sums**
 
@@ -10,15 +10,12 @@ In this section, we design some general-use functions which may find place in su
 
 -   **log**
 
-We will also be using these functions as examples to show **techniques** that would be useful in other scenarios.
+We use these functions as examples of applying useful FHE **techniques** such as **Taylor approximation** and returning data to the user for computation. 
 
-1.  Exponentiation shows the power of **Taylor series**.
-
-2.  The square root conveys the utility of **giving computation back to the user post-FHE**.
 
 ## Some Basics
 
-We are allowed to generate encoded vectors of any constant, c. $$ct_c=enc(c_1, c_2, \dots,c_{N/2})$$ Note that $c_i$ can be distinct from $c_j$ This allows us to do computations with pre-computed constant vectors $$c*enc(z_*)=enc(c,c,\dots,c)*enc(z_*)=enc(cz_1,cz_2,\dots,cz_{N/2})$$ Since we have multiplication, it is easy to divide by *known constants*, since we can multiply by their inverse. Specifically, we can take $$\mathtt{enc}(z_*) * \mathtt{enc}(\frac{1}{c_*}) \rightarrow \mathtt{enc}(\frac{z_1}{c_1}, \ldots, \frac{z_{N/2}}{c_{N/2}})$$ by precomputing constants $1/c_*$ from $c_*$.
+We may generate encoded vectors of any constant, c. $$ct_c=enc(c_1, c_2, \dots,c_{N/2})$$ Note that $c_i$ can be distinct from $c_j$. This allows us to do operations with pre-computed constant vectors.  For example,  $$c*enc(z_*)=enc(c,c,\dots,c)*enc(z_*)=enc(cz_1,cz_2,\dots,cz_{N/2})$$ Since we have multiplication, it is easy to divide by *known constants*, since we can multiply by their inverse. Specifically, we can take $$\mathtt{enc}(z_*) * \mathtt{enc}(\frac{1}{c_*}) \rightarrow \mathtt{enc}(\frac{z_1}{c_1}, \ldots, \frac{z_{N/2}}{c_{N/2}})$$ by precomputing constants $1/c_*$ from $c_*$.
 
 ### Selection Vector (One-Hot, Masking, Binary Vector)
 
@@ -28,7 +25,7 @@ Suppose we want certain elements in our ciphertext. We can encrypt a vector of o
 
 Suppose we wanted to obtain $ct_{x^k}=enc(x_1^k, \ldots, x_{N/2}^k)$.
 
-While we can naively obtain $(x_1^k, \ldots, x_{N/2}^k)$ in $O(k)$ time by repeated multiplication, it is faster to compute via the "fast squaring trick":
+While we can naively obtain $(x_1^k, \ldots, x_{N/2}^k)$ in $O(k)$ time by repeated multiplication, it is faster to compute via reusing powers:
 
 Let X be a ciphertext vector of length N/2.
 
@@ -42,4 +39,4 @@ $X^5=X^2*X^3$ (three operations)
 
 $X^6=X^3*X^3$ (three operations) ... and so on.
 
-Therefore, we can obtain X to the $k^{th}$ exponent in $O(\log(k))$ operations.
+Therefore, we obtain X to the $k^{th}$ exponent in $O(\log(k))$ operations.
