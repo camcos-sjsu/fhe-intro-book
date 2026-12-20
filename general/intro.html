@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -716,21 +716,17 @@ window.Quarto = {
 </header>
 
 
-<p>In this section, we design some general-use functions which may find place in subroutines used in the building of more complex functions:</p>
+<p>In this section, we show some general-use functions:</p>
 <ul>
 <li><p><strong>sums</strong></p></li>
 <li><p><strong>exponentiation</strong></p></li>
 <li><p><strong>square root</strong></p></li>
 <li><p><strong>log</strong></p></li>
 </ul>
-<p>We will also be using these functions as examples to show <strong>techniques</strong> that would be useful in other scenarios.</p>
-<ol type="1">
-<li><p>Exponentiation shows the power of <strong>Taylor series</strong>.</p></li>
-<li><p>The square root conveys the utility of <strong>giving computation back to the user post-FHE</strong>.</p></li>
-</ol>
+<p>We use these functions as examples of applying useful FHE <strong>techniques</strong> such as <strong>Taylor approximation</strong> and returning data to the user for computation.</p>
 <section id="some-basics" class="level2">
 <h2 class="anchored" data-anchor-id="some-basics">Some Basics</h2>
-<p>We are allowed to generate encoded vectors of any constant, c.&nbsp;<span class="math display">\[ct_c=enc(c_1, c_2, \dots,c_{N/2})\]</span> Note that <span class="math inline">\(c_i\)</span> can be distinct from <span class="math inline">\(c_j\)</span> This allows us to do computations with pre-computed constant vectors <span class="math display">\[c*enc(z_*)=enc(c,c,\dots,c)*enc(z_*)=enc(cz_1,cz_2,\dots,cz_{N/2})\]</span> Since we have multiplication, it is easy to divide by <em>known constants</em>, since we can multiply by their inverse. Specifically, we can take <span class="math display">\[\mathtt{enc}(z_*) * \mathtt{enc}(\frac{1}{c_*}) \rightarrow \mathtt{enc}(\frac{z_1}{c_1}, \ldots, \frac{z_{N/2}}{c_{N/2}})\]</span> by precomputing constants <span class="math inline">\(1/c_*\)</span> from <span class="math inline">\(c_*\)</span>.</p>
+<p>We may generate encoded vectors of any constant, c.&nbsp;<span class="math display">\[ct_c=enc(c_1, c_2, \dots,c_{N/2})\]</span> Note that <span class="math inline">\(c_i\)</span> can be distinct from <span class="math inline">\(c_j\)</span>. This allows us to do operations with pre-computed constant vectors. For example, <span class="math display">\[c*enc(z_*)=enc(c,c,\dots,c)*enc(z_*)=enc(cz_1,cz_2,\dots,cz_{N/2})\]</span> Since we have multiplication, it is easy to divide by <em>known constants</em>, since we can multiply by their inverse. Specifically, we can take <span class="math display">\[\mathtt{enc}(z_*) * \mathtt{enc}(\frac{1}{c_*}) \rightarrow \mathtt{enc}(\frac{z_1}{c_1}, \ldots, \frac{z_{N/2}}{c_{N/2}})\]</span> by precomputing constants <span class="math inline">\(1/c_*\)</span> from <span class="math inline">\(c_*\)</span>.</p>
 <section id="selection-vector-one-hot-masking-binary-vector" class="level3">
 <h3 class="anchored" data-anchor-id="selection-vector-one-hot-masking-binary-vector">Selection Vector (One-Hot, Masking, Binary Vector)</h3>
 <p>Suppose we want certain elements in our ciphertext. We can encrypt a vector of ones (selected) and zeros (not selected) to decide on which elements are needed. For example, consider a scenario where we want to take only the first element of our vector <span class="math inline">\(ct=enc(z_1,z_2,\dots z_{N/2})\)</span>. All we need is one multiplication with our pre-encrypted <span class="math inline">\(ct_0=enc(1,0,0,\dots0)\)</span> to obtain <span class="math display">\[ct_*=ct_0*ct=enc(1,0,0,\dots,0)*enc(z_1,z_2,\dots, z_{N/2})=enc(z_1,0,0,\dots,0)\]</span></p>
@@ -738,14 +734,14 @@ window.Quarto = {
 <section id="efficient-exponentiation-repeated-squaring" class="level3">
 <h3 class="anchored" data-anchor-id="efficient-exponentiation-repeated-squaring">Efficient Exponentiation (Repeated Squaring)</h3>
 <p>Suppose we wanted to obtain <span class="math inline">\(ct_{x^k}=enc(x_1^k, \ldots, x_{N/2}^k)\)</span>.</p>
-<p>While we can naively obtain <span class="math inline">\((x_1^k, \ldots, x_{N/2}^k)\)</span> in <span class="math inline">\(O(k)\)</span> time by repeated multiplication, it is faster to compute via the “fast squaring trick”:</p>
+<p>While we can naively obtain <span class="math inline">\((x_1^k, \ldots, x_{N/2}^k)\)</span> in <span class="math inline">\(O(k)\)</span> time by repeated multiplication, it is faster to compute via reusing powers:</p>
 <p>Let X be a ciphertext vector of length N/2.</p>
 <p><span class="math inline">\(X^2=X*X\)</span> (one operation)</p>
 <p><span class="math inline">\(X^3=X^2*X\)</span> (two operations)</p>
 <p><span class="math inline">\(X^4=X^2*X^2\)</span> (two operations)</p>
 <p><span class="math inline">\(X^5=X^2*X^3\)</span> (three operations)</p>
 <p><span class="math inline">\(X^6=X^3*X^3\)</span> (three operations) … and so on.</p>
-<p>Therefore, we can obtain X to the <span class="math inline">\(k^{th}\)</span> exponent in <span class="math inline">\(O(\log(k))\)</span> operations.</p>
+<p>Therefore, we obtain X to the <span class="math inline">\(k^{th}\)</span> exponent in <span class="math inline">\(O(\log(k))\)</span> operations.</p>
 
 
 </section>
