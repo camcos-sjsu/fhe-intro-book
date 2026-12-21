@@ -706,14 +706,13 @@ div.csl-indent {
 - [Tech Tree MD](https://hackmd.io/@BdK1iuvsSg2AB5K8X38qfg/SJS64QCqWe)
 -->
 <p><strong>CKKS</strong> <span class="citation" data-cites="CKKS"><a href="references.html#ref-CKKS" role="doc-biblioref">[1]</a></span> (Jung Hee <strong>C</strong>heon, Andrey <strong>K</strong>im, Miran <strong>K</strong>im, and Yongsoo <strong>S</strong>ong) is a <strong>fully homomorphic encryption (FHE)</strong> scheme. FHE allows computations to be performed directly on encrypted data without first decrypting it, whereas traditional encryption requires decryption before computation. For example, a server can now extract insights from sensitive user data without having any knowledge of the data or the insights themselves.</p>
-<p>(List was briefly edited to match with current state of book. To be rewritten with more flair.)</p>
 <p>In this book, we explore functions that can be built under the CKKS homomorphic encryption scheme:</p>
 <ol type="1">
 <li><p>We introduce a simplified problem setup in <a href="./setup.html">Setup</a>, then examine some initial functions which can be built from these base moves in <a href="./general/intro.html">General Functions</a>.</p></li>
-<li><p>In <a href="./division/intro.html">Division</a> we explore division, which is surprisingly tricky but important.</p></li>
-<li><p>In <a href="./sign/discrete-math.html">Discrete Math</a> we study “discrete math” concepts that can be built from the sign function (which we do not have a good implementation for, but is an important primitive to have).</p></li>
+<li><p>Next, we explore <a href="./division/intro.html">Division</a>, which is surprisingly tricky but important.</p></li>
+<li><p>In <a href="./sign/discrete-math.html">Discrete Math</a> we study “discrete math” concepts that can be built from the sign function—which we do not have a good implementation for, but is an important primitive to have.</p></li>
 <li><p>In <a href="./statistics/intro.html">Statistics</a> we explore applications of the branching logic built in discrete math, which can support statistical functions like mode and median, and we look at statistical applications to linear regression.</p></li>
-<li><p>In <a href="./sorting/intro.html">Sorting</a> we explore sorting starting from a similar entry point as in conventional computing before quickly diverging down a different path based on constraints of the CKKS scheme.</p></li>
+<li><p>Then we explore <a href="./sorting/intro.html">Sorting</a> starting from a similar entry point as in conventional computing before quickly diverging down a different path based on constraints of the CKKS scheme.<!-- run on sentence?--></p></li>
 <li><p>In <a href="./discrete-model/intro.html">Discrete Computational Models</a> we explore encoding integers as roots of unity for easier computation of functions such as discrete sign and modular operations.</p></li>
 <li><p>We end with some more speculative approaches to various topics in <a href="./other/intro.html">Other Explorations</a>, including an iterative approach to log and some linear algebra.</p></li>
 </ol>
