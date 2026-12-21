@@ -252,7 +252,7 @@ This is not an exhaustive list of moves and part of open research is determining
 ::: {.callout-tip icon="false" title="**Remarks**"}
 1.  For brevity, we will often write as shorthand $\mathtt{enc}(z_*)$ or suppress the $\mathtt{enc}$ and discuss the vectors directly.
 
-2.  For some use cases (especially order-dependent notions like median, sign, etc.), we assume that ciphertext entries are real numbers. Since this is clear from context, we omit disclaimers.
+2.  For some use cases (especially order-dependent notions like median, sign, etc.), we assume that ciphertext entries are real numbers. When this text assumes a real input, we use $x$ instead of $z$.
 
 3.  We are allowed to self-encrypt data, which is an important step in operating on our ciphertext directly.
 :::
