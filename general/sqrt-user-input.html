@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -380,7 +380,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../general/intravector-sums.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -706,12 +706,12 @@ window.Quarto = {
 </header>
 
 
-<p>The quare root can be calculated by expanding a Taylor series. It has no Taylor series at <span class="math inline">\(x=0\)</span>, but can be expanded elsewhere, such as at <span class="math inline">\(x=1\)</span>: <span class="math display">\[\sqrt{1-x} = 1 - \frac{x}{2} - \frac{x^2}{8} - \frac{x^3}{16} - \frac{5 x^4}{128} - \frac{7 x^5}{256} + O(x^6) + \cdots \]</span> which converges when <span class="math inline">\(|x| \leq 1\)</span>.</p>
-<p>However, if we give the user <span class="math inline">\(x\)</span>, it might be easier for the user to compute <span class="math inline">\(\sqrt{x}\)</span> on the client side! Thus, frequently we might just consider <em>not</em> doing some computation over FHE, given business logic allows us to do so.</p>
+<p>The square root can be calculated by Taylor approximation. It has no Taylor series at <span class="math inline">\(x=0\)</span>, but can be expanded elsewhere, such as at <span class="math inline">\(x=1\)</span>: <span class="math display">\[\sqrt{1-x} = 1 - \frac{x}{2} - \frac{x^2}{8} - \frac{x^3}{16} - \frac{5 x^4}{128} - \frac{7 x^5}{256} + O(x^6) + \cdots \]</span> which converges when <span class="math inline">\(|x| \leq 1\)</span>.</p>
+<p>However, if we give the user <span class="math inline">\(x\)</span>, it might be easier for the user to compute <span class="math inline">\(\sqrt{x}\)</span> on the client side! Thus, we might just consider <em>not</em> doing some computation over FHE, given business logic allows us to do so.</p>
 <p>To summarize,</p>
 <ol type="1">
-<li><p>We can (and at times must) take Taylor series around points other than <span class="math inline">\(x=0\)</span>,</p></li>
-<li><p>However we frequently may be able to skirt the problem using user output (and input). This is an important idea going forward to reduce computational cost, but will be tabled for now. Note that this is only feasible when giving the input back to the user does not compromise security.</p></li>
+<li><p>We can (and at times must) take the Taylor series around points other than <span class="math inline">\(x=0\)</span>,</p></li>
+<li><p>However we frequently may be able to skirt the problem using user output (and input). This is an important idea going forward to reduce computational cost. Note that this is only feasible when giving the input back to the user does not compromise security.</p></li>
 </ol>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -723,7 +723,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>We also explored e.g.&nbsp;the Babylonian approximation method[^bab] for taking the square root, but that would involve dividing by <span class="math inline">\(x\)</span>, which is expensive. See <a href="../division/intro.html">Division</a> for more information.</p>
+<p>We also explored the Babylonian approximation method[^bab] for taking the square root, but that would involve dividing by <span class="math inline">\(x\)</span>, which is expensive. See <a href="../division/intro.html">Division</a> for more information.</p>
 </div>
 </div>
 

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Intravector Sums – Introduction to FHE in CKKS</title>
+<title>3&nbsp; Intra-Vector Sums – Introduction to FHE in CKKS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -293,7 +293,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../general/intro.html">General Functions</a></li><li class="breadcrumb-item"><a href="../general/intravector-sums.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../general/intro.html">General Functions</a></li><li class="breadcrumb-item"><a href="../general/intravector-sums.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -380,7 +380,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../general/intravector-sums.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -687,9 +687,9 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../general/intro.html">General Functions</a></li><li class="breadcrumb-item"><a href="../general/intravector-sums.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../general/intro.html">General Functions</a></li><li class="breadcrumb-item"><a href="../general/intravector-sums.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></h1>
 </div>
 
 
@@ -711,7 +711,7 @@ window.Quarto = {
 <p><a href="#fig-intravector-sums" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows the reduction tree for 8 slots: each row adds a copy of the row above cycled by 1, 2 and then 4, and because the cycles wrap around, every slot ends with the full sum, not just the first.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-intravector-sums" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Four rows of eight boxes. The top row holds z1 through z8. After cycling by 1 and adding, each box holds a sum of two neighbors, such as z1 + z2; after cycling by 2, a sum of four, such as z1 + ... + z4; after cycling by 4, every box holds the sum of all 8, with indices wrapping from 8 back to 1. Orange boxes mark the entries that reach slot 1, and arrows run from the two inputs of each orange box into it, forming a binary tree.">
+<div id="fig-intravector-sums" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four rows of eight boxes. The top row holds z1 through z8. After cycling by 1 and adding, each box holds a sum of two neighbors, such as z1 + z2; after cycling by 2, a sum of four, such as z1 + ... + z4; after cycling by 4, every box holds the sum of all 8, with indices wrapping from 8 back to 1. Orange boxes mark the entries that reach slot 1, and arrows run from the two inputs of each orange box into it, forming a binary tree." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-intravector-sums-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="intravector-sums_files/figure-html/fig-intravector-sums-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Four rows of eight boxes. The top row holds z1 through z8. After cycling by 1 and adding, each box holds a sum of two neighbors, such as z1 + z2; after cycling by 2, a sum of four, such as z1 + ... + z4; after cycling by 4, every box holds the sum of all 8, with indices wrapping from 8 back to 1. Orange boxes mark the entries that reach slot 1, and arrows run from the two inputs of each orange box into it, forming a binary tree." width="960">
@@ -726,7 +726,7 @@ Figure&nbsp;3.1: Summing eight slots with three cycle-and-adds, shifting by 1, 2
 <p>The savings grow quickly with the number of slots (<a href="#fig-cycle-cost" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>). For <span class="math inline">\(N = 2^{16}\)</span> the full vector has <span class="math inline">\(N/2 = 2^{15}\)</span> slots, and the sum takes 15 cycles instead of 32,767.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-cycle-cost" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Log-log plot of cycles needed against the number of slots, from 2 to 2^15. Summing one at a time, a solid grey line, grows to 32,767 cycles; cycle-and-add, a dashed orange line, grows only to 15.">
+<div id="fig-cycle-cost" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Log-log plot of cycles needed against the number of slots, from 2 to 2^15. Summing one at a time, a solid grey line, grows to 32,767 cycles; cycle-and-add, a dashed orange line, grows only to 15." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cycle-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="intravector-sums_files/figure-html/fig-cycle-cost-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Log-log plot of cycles needed against the number of slots, from 2 to 2^15. Summing one at a time, a solid grey line, grows to 32,767 cycles; cycle-and-add, a dashed orange line, grows only to 15." width="672">

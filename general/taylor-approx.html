@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -380,7 +380,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../general/intravector-sums.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -706,12 +706,12 @@ window.Quarto = {
 </header>
 
 
-<p>Beyond our base moves, many functions which are of interest to us can be approximated with <strong>Taylor approximation</strong>: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, powers (multiplications), and scalar divisions.</p>
+<p>Beyond our base moves, many interesting functions can be approximated with <strong>Taylor approximation</strong>: approximate a function by the first few terms of its power series. This is fairly straightforward in CKKS, involving only a combination of basic moves: additions, raising to powers (multiplications), and scalar divisions.</p>
 <p>We show the Taylor approximation of the <strong>exponential function</strong> as an illustrative example: <span class="math display">\[e^z \approx \sum_{k=0}^{N} \frac{z^k}{k!} = 1 + z + \frac{z^2}{2!} + \frac{z^3}{3!} + \dots + \frac{z^N}{N!}\]</span></p>
 <p><a href="#fig-taylor-exp" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> compares these approximations with <span class="math inline">\(e^z\)</span>. Each one is accurate near <span class="math inline">\(z = 0\)</span> and drifts away from it, and a larger <span class="math inline">\(N\)</span> stays accurate over a wider range.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
-<div id="fig-taylor-exp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line plot with z from negative 4 to 4 on the horizontal axis. The solid grey curve is e to the z. Dashed and dotted curves show the Taylor approximations for N equals 2, 4, and 6. All curves agree near z equals 0. Away from 0 the approximations separate from e to the z, with N equals 2 separating first and N equals 6 last." data-fig-align="center">
+<div id="fig-taylor-exp" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A line plot with z from negative 4 to 4 on the horizontal axis. The solid grey curve is e to the z. Dashed and dotted curves show the Taylor approximations for N equals 2, 4, and 6. All curves agree near z equals 0. Away from 0 the approximations separate from e to the z, with N equals 2 separating first and N equals 6 last.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-taylor-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="taylor-approx_files/figure-html/fig-taylor-exp-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="A line plot with z from negative 4 to 4 on the horizontal axis. The solid grey curve is e to the z. Dashed and dotted curves show the Taylor approximations for N equals 2, 4, and 6. All curves agree near z equals 0. Away from 0 the approximations separate from e to the z, with N equals 2 separating first and N equals 6 last." width="864">
@@ -726,8 +726,8 @@ Figure&nbsp;4.1: Taylor approximations of <span class="math inline">\(e^z\)</spa
 <p>Our main thoughts on Taylor approximation are:</p>
 <ol type="1">
 <li><p>In a purely mathematical setting, a higher <span class="math inline">\(N\)</span> results in higher accuracy, yet in FHE, too large of an <span class="math inline">\(N\)</span> can result in lower accuracy as noise accumulates. We desire a middle-ground <span class="math inline">\(N\)</span> that produces a close approximation while mitigating cost and noise concerns.</p></li>
-<li><p>We need to have a good sense of where our input lies for convergence assumptions. In general, there is a radius of convergence for <span class="math inline">\(z\)</span> (or <span class="math inline">\(x\)</span>), which in the exponential case is infinite. But even within the radius of convergence you may in practice want the assumed domain to be even tighter for faster convergence.</p></li>
-<li><p>In several cases, it seems possible to employ “range reduction” techniques to tighten domains. For example, here we can make <span class="math inline">\(x\)</span> smaller using <span class="math inline">\(e^x = (e^{x/k})^k\)</span> – in other words, we approximate <span class="math inline">\(e^{x/k}\)</span> then compute the <span class="math inline">\(k\)</span>-th power of the result. Even better, when applicable, we may just pass the <span class="math inline">\(k\)</span>-th power computation to the client.</p></li>
+<li><p>We need to have a good sense of where our input lies for convergence assumptions. In general, there is a radius of convergence for <span class="math inline">\(z\)</span>. In the exponential case, is infinite, but in practice you may want a smaller assumed domain for faster convergence.</p></li>
+<li><p>In several cases, it seems possible to employ “range reduction” techniques to tighten domains. For example, here we can make <span class="math inline">\(z\)</span> smaller using <span class="math inline">\(e^z = (e^{z/k})^k\)</span> – in other words, we approximate <span class="math inline">\(e^{z/k}\)</span> then compute the <span class="math inline">\(k\)</span>-th power of the result. Even better, when applicable, we may just pass the <span class="math inline">\(k\)</span>-th power computation to the client.</p></li>
 </ol>
 
 
@@ -1259,8 +1259,8 @@ Figure&nbsp;4.1: Taylor approximations of <span class="math inline">\(e^z\)</spa
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../general/intravector-sums.html" class="pagination-link" aria-label="Intravector Sums">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intravector Sums</span></span>
+      <a href="../general/intravector-sums.html" class="pagination-link" aria-label="Intra-Vector Sums">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
