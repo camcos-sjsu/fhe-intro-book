@@ -2,13 +2,17 @@
 
 Our simplified CKKS setup is as follows:
 
-1.  Let $N$ be a power of $2$ (concrete default: $N = 2^{16}$).
+1.  Let $N$ be a power of $2$. For illustrative purposes, $N = 2^{16}$ can be thought of as a concrete default. 
 
 2.  The users provide ciphertext $\mathsf{ct}$ encrypting $N/2$ complex numbers: $\mathsf{ct} = \mathtt{enc}(z_1, \ldots, z_{N/2})$ with $z_j = a_j + b_j, a_j,b_j \in \mathbb{R}$
 
 3.  For practicality, we assume the $a_j$ and $b_j$ are bounded above by $10^6$ and have precision $10^{-10}$.
 
-We are able to make and save copies of $\mathsf{ct}$. **NOTE:** We are allowed to self-encrypt data which will be useful in further
+4. There are two operations we are assumed to be able to do by default: 
+    
+    a. We are able to make copies of a provided ciphertext.     
+    
+    b. We can generate and encrypt our own ciphertexts with known constant values. 
 
 Any further operations on $\mathsf{ct}$ are considered difficult by default, and we must instead "build" them from a limited set of basic "moves" given by the encryption scheme. These moves are as follows, with $\mathsf{ct}_1 = \mathtt{enc}(r_*), \mathsf{ct}_2 = \mathtt{enc}(s_*), \mathsf{ct} = \mathtt{enc}(z_*), r_j, s_j ,z_j \in \mathbb{C}$:
 
@@ -253,6 +257,4 @@ This is not an exhaustive list of moves and part of open research is determining
 1.  For brevity, we will often write as shorthand $\mathtt{enc}(z_*)$ or suppress the $\mathtt{enc}$ and discuss the vectors directly.
 
 2.  For some use cases (especially order-dependent notions like median, sign, etc.), we assume that ciphertext entries are real numbers. When this text assumes a real input, we use $x$ instead of $z$.
-
-3.  We are allowed to self-encrypt data, which is an important step in operating on our ciphertext directly.
 :::
