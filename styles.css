@@ -2,19 +2,18 @@
 #refs {
 	display: block !important;
 }
-
-/* Hide the default cover image and provide theme-specific replacements.*/
+/* Hide the default cover image and provide theme-specific replacements */
 img.quarto-cover-image {
   visibility: hidden;
   position: relative;
 }
 
 .quarto-light img.quarto-cover-image {
-  content: "cover/light.png";
+  content: url("cover/light.png");
   visibility: visible;
 }
 
 .quarto-dark img.quarto-cover-image {
-  content: "cover/dark.png";
+  content: url("cover/dark.png");
   visibility: visible;
 }
