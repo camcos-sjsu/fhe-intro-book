@@ -115,7 +115,7 @@ $$
 
 To sort a vector of degree n, we need the following:
 
--   A matrix of replicated rows of our input (Matrix X)
+-   A matrix of replicated rows of our input (Matrix R)
 
 -   A matrix of replicated rank row vectors (Matrix A)
 
@@ -131,25 +131,30 @@ The process goes as follows:
 The example below continues $x = [30, 10, 40, 20]$ with the ranks $[3, 1, 4, 2]$ found above, following the value $30$ in orange. Here the matrix of replicated ranks plays the role of $A$ in step 1, $B$ has row $i$ filled with $i$, and the replicated input is the $A$ of step 2, written $X$ to keep them apart.
 
 $$
-\overset{\displaystyle A}{\begin{bmatrix}
-\focus{3} & 1 & 4 & 2 \\
-\focus{3} & 1 & 4 & 2 \\
-\focus{3} & 1 & 4 & 2 \\
-\focus{3} & 1 & 4 & 2
-\end{bmatrix}}
--
+\overset{\displaystyle R}{\begin{bmatrix}
+\focus{3} & 1 & 4 & 2 
+\\\focus{3} & 1 & 4 & 2 
+\\\focus{3} & 1 & 4 & 2 
+\\\focus{3} & 1 & 4 & 2
+\end{bmatrix}}-
 \overset{\displaystyle B}{\begin{bmatrix}
-1 & 1 & 1 & 1 \\
-2 & 2 & 2 & 2 \\
-3 & 3 & 3 & 3 \\
-4 & 4 & 4 & 4
+1 & 1 & 1 & 1 
+\\2 & 2 & 2 & 2 
+\\3 & 3 & 3 & 3 
+\\4 & 4 & 4 & 4
+\end{bmatrix}}\xrightarrow{\text{}}
+\overset{\displaystyle R-B}{\begin{bmatrix}
+2 & 0 & 3 & 1 
+\\1 & -1 & 2 & 0 
+\\0 & -2 & 1 & -1 
+\\-1 & -3 & 0 & -2
 \end{bmatrix}}
-\xrightarrow{\text{IND}}
-\overset{\displaystyle C}{\begin{bmatrix}
-\focus{0} & 1 & 0 & 0 \\
-\focus{0} & 0 & 0 & 1 \\
-\focus{1} & 0 & 0 & 0 \\
-\focus{0} & 0 & 1 & 0
+\xrightarrow
+{\text{IND}}\overset{\displaystyle C}{\begin{bmatrix}
+\focus{0} & 1 & 0 & 0 
+\\\focus{0} & 0 & 0 & 1 
+\\\focus{1} & 0 & 0 & 0 
+\\\focus{0} & 0 & 1 & 0
 \end{bmatrix}}
 $$
 
