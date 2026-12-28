@@ -4,7 +4,7 @@ This digital book is an introduction to Fully Homomorphic Encryption in the [CKK
 ::: {.callout-tip icon="false" title="**Acknowledgement**"}
 This project was made possible thanks to sponsorship by the [Field Extension Institute](https://fieldextension.org/) (FEI) through San José State University's [CAMCOS](https://www.sjsu.edu/math/academic-programs/camcos.php) program.
 
-If you would like interactive practice for a stronger intuition on the four basic moves, we recommending checking out the [Circuit Game](https://fhe-circuit-game.vercel.app/) developed by FEI. For further explorations of FHE by FEI, check out their [arcade](https://fhearcade.com/), and page on [3Blue1Brown](https://www.3blue1brown.com/talent/fei/)
+If you would like interactive practice for a stronger intuition on the four basic moves, we recommending checking out the [Circuit Game](https://fhe-circuit-game.vercel.app/) developed by FEI. For further explorations of FHE by FEI, check out their [arcade](https://fhearcade.com/), and page on [3Blue1Brown](https://www.3blue1brown.com/talent/fei/).
 :::
 
 ::: {.callout-tip icon="false" title="**Publishing Tools**"}
