@@ -812,7 +812,7 @@ window.Quarto = {
 <h3 data-number="24.0.4" class="anchored" data-anchor-id="rank-based-sort"><span class="header-section-number">24.0.4</span> Rank-Based Sort</h3>
 <p>To sort a vector of degree n, we need the following:</p>
 <ul>
-<li><p>A matrix of replicated rows of our input (Matrix X)</p></li>
+<li><p>A matrix of replicated rows of our input (Matrix R)</p></li>
 <li><p>A matrix of replicated rank row vectors (Matrix A)</p></li>
 <li><p>A plain text constant matrix with all elements in each row being one singular number from 1 to n (Matrix B)</p></li>
 </ul>
@@ -825,25 +825,30 @@ window.Quarto = {
 </ol>
 <p>The example below continues <span class="math inline">\(x = [30, 10, 40, 20]\)</span> with the ranks <span class="math inline">\([3, 1, 4, 2]\)</span> found above, following the value <span class="math inline">\(30\)</span> in orange. Here the matrix of replicated ranks plays the role of <span class="math inline">\(A\)</span> in step 1, <span class="math inline">\(B\)</span> has row <span class="math inline">\(i\)</span> filled with <span class="math inline">\(i\)</span>, and the replicated input is the <span class="math inline">\(A\)</span> of step 2, written <span class="math inline">\(X\)</span> to keep them apart.</p>
 <p><span class="math display">\[
-\overset{\displaystyle A}{\begin{bmatrix}
-\focus{3} &amp; 1 &amp; 4 &amp; 2 \\
-\focus{3} &amp; 1 &amp; 4 &amp; 2 \\
-\focus{3} &amp; 1 &amp; 4 &amp; 2 \\
+\overset{\displaystyle R}{\begin{bmatrix}
 \focus{3} &amp; 1 &amp; 4 &amp; 2
-\end{bmatrix}}
--
+\\\focus{3} &amp; 1 &amp; 4 &amp; 2
+\\\focus{3} &amp; 1 &amp; 4 &amp; 2
+\\\focus{3} &amp; 1 &amp; 4 &amp; 2
+\end{bmatrix}}-
 \overset{\displaystyle B}{\begin{bmatrix}
-1 &amp; 1 &amp; 1 &amp; 1 \\
-2 &amp; 2 &amp; 2 &amp; 2 \\
-3 &amp; 3 &amp; 3 &amp; 3 \\
-4 &amp; 4 &amp; 4 &amp; 4
+1 &amp; 1 &amp; 1 &amp; 1
+\\2 &amp; 2 &amp; 2 &amp; 2
+\\3 &amp; 3 &amp; 3 &amp; 3
+\\4 &amp; 4 &amp; 4 &amp; 4
+\end{bmatrix}}\xrightarrow{\text{}}
+\overset{\displaystyle R-B}{\begin{bmatrix}
+2 &amp; 0 &amp; 3 &amp; 1
+\\1 &amp; -1 &amp; 2 &amp; 0
+\\0 &amp; -2 &amp; 1 &amp; -1
+\\-1 &amp; -3 &amp; 0 &amp; -2
 \end{bmatrix}}
-\xrightarrow{\text{IND}}
-\overset{\displaystyle C}{\begin{bmatrix}
-\focus{0} &amp; 1 &amp; 0 &amp; 0 \\
-\focus{0} &amp; 0 &amp; 0 &amp; 1 \\
-\focus{1} &amp; 0 &amp; 0 &amp; 0 \\
-\focus{0} &amp; 0 &amp; 1 &amp; 0
+\xrightarrow
+{\text{IND}}\overset{\displaystyle C}{\begin{bmatrix}
+\focus{0} &amp; 1 &amp; 0 &amp; 0
+\\\focus{0} &amp; 0 &amp; 0 &amp; 1
+\\\focus{1} &amp; 0 &amp; 0 &amp; 0
+\\\focus{0} &amp; 0 &amp; 1 &amp; 0
 \end{bmatrix}}
 \]</span></p>
 <p><strong>Step 1.</strong> Subtracting <span class="math inline">\(B\)</span> from <span class="math inline">\(A\)</span> gives <span class="math inline">\(0\)</span> exactly where the rank in column <span class="math inline">\(j\)</span> equals the row number <span class="math inline">\(i\)</span>, and <span class="math inline">\(\mathrm{ind}\)</span> turns those zeros into <span class="math inline">\(1\)</span>s. Each row of <span class="math inline">\(C\)</span> marks the one input whose rank is that row number, and <span class="math inline">\(30\)</span> (rank <span class="math inline">\(3\)</span>) is marked in row <span class="math inline">\(3\)</span>.</p>
