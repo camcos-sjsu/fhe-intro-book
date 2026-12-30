@@ -21,8 +21,9 @@ First, commenting on the input:
 1\. Shannon entropy only works on a probability distribution, so all the
 input must be non-negative and add up to 1.
 
-2\. For sake of focus, we will assume that *this is already solved.* 3.
-Otherwise, this seems to be a routine case of a "normalization step"
+2\. For sake of focus, we will assume that *this is already solved.* 
+
+3\. Otherwise, this seems to be a routine case of a "normalization step"
 where each user input is divided by their sum, which is a combination of
 a **sum** and a **division** of the form
 $$ P(x_i)=\frac{x_i}{\sum_{j=1}^{n} x_j}. $$
