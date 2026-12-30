@@ -6,7 +6,7 @@ editor:
 
 ## Logarithm (Revisited)
 
-In Section I we showed how to get logarithms via Taylor expansion. In
+In [Logarithm](general/logarithm.qmd) we showed how to get logarithms via Taylor expansion. In
 addition to that standard approach, we explored a distinct iterative
 method that seems interesting, though not immediately practical, using
 some niceness particular to the log function.
