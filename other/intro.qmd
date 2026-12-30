@@ -1,13 +1,12 @@
 # Other Explorations
 
-Here, we collect some miscellaneous functions and extensions of previous sections we found interest in during our explorations.
+Throughout our work, we had some excursions of miscellaneous functons and extensions of previous sections. These directions did not obviously lead somewhere impressive, but in the spirit of discovery we include them as they contain germs of ideas that may be useful for future work:
 
-In [Dot Products and Matrix Multiplication](dot-products-matrix-multiplication.qmd), we looked at how to perform dot products with our ciphertext vectors and by extension, representing and multiplying matricies.
+1. Linear algebra is an obvious direction, though the research paths diverge very quickly based on what representation we pick. We leave an elementary exploration as a placeholder for a potentially gigantic field. In[Dot Products and Matrix Multiplication](dot-products-matrix-multiplication.qmd), we looked at how to perform dot products with our ciphertext vectors and by extension, representing and multiplying matricies.
 
-In [Shannon Entropy](shannon-entropy.qmd), we looked at measuring the uncertainty of a distribution.
+2. [Shannon Entropy](shannon-entropy.qmd) would be very useful both as a starting point for information theory and also applied directions such as neural nets. Its complexity reduces to having a good approach to the logarithm.
 
-In [Adaptive Division](adaptive-division.qmd), we explored a method of division.
+3. We had a particular approach to division that does not really work in practice (due to lacking an idealized sign function), but its idea is interesting for functions that can be computed via similar "switch statements" (or can be seen as an instance of Abel summation). In [Adaptive Division](adaptive-division.qmd), we outline this method.
 
-In [Logarithm (Revisited)](logarithm-revisited.qmd), we explored a different way to obtain logarithms.
-
+4. We have an ["iterative" approach](logarithm-revisited.qmd) to the logarithm that is not immediately practical, but we wonder if the particular niceness of the logarithm can be exploited more efficiently in the future.
 
