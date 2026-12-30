@@ -61,3 +61,7 @@ $\begin{array}{rrll}
 :::
 
 It seems premature to go too deeply into this representation as it seems more complex and might use more memory by default because of the longer vectors.
+
+::: {.callout-tip icon="false" title="**Remark**"}
+Future exploration depends a lot on representation (and there are quite a few choices!) We leave it to the reader to consider different ones and the dangers of premature optimization would be extremely high. We therefore limited ourselves here to a very elementary sketch of dot products and matrix multiplication (with particular representation).
+:::
