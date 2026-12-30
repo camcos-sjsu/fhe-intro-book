@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -661,11 +661,13 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Here, we collect some miscellaneous functions and extensions of previous sections we found interest in during our explorations.</p>
-<p>In <a href="dot-products-matrix-multiplication.qmd">Dot Products and Matrix Multiplication</a>, we looked at how to perform dot products with our ciphertext vectors and by extension, representing and multiplying matricies.</p>
-<p>In <a href="../other/shannon-entropy.html">Shannon Entropy</a>, we looked at measuring the uncertainty of a distribution.</p>
-<p>In <a href="../other/adaptive-division.html">Adaptive Division</a>, we explored a method of division.</p>
-<p>In <a href="../other/logarithm-revisited.html">Logarithm (Revisited)</a>, we explored a different way to obtain logarithms.</p>
+<p>Throughout our work, we had some excursions of miscellaneous functons and extensions of previous sections. These directions did not obviously lead somewhere impressive, but in the spirit of discovery we include them as they contain germs of ideas that may be useful for future work:</p>
+<ol type="1">
+<li><p>Linear algebra is an obvious direction, though the research paths diverge very quickly based on what representation we pick. We leave an elementary exploration as a placeholder for a potentially gigantic field. In<a href="dot-products-matrix-multiplication.qmd">Dot Products and Matrix Multiplication</a>, we looked at how to perform dot products with our ciphertext vectors and by extension, representing and multiplying matricies.</p></li>
+<li><p><a href="../other/shannon-entropy.html">Shannon Entropy</a> would be very useful both as a starting point for information theory and also applied directions such as neural nets. Its complexity reduces to having a good approach to the logarithm.</p></li>
+<li><p>We had a particular approach to division that does not really work in practice (due to lacking an idealized sign function), but its idea is interesting for functions that can be computed via similar “switch statements” (or can be seen as an instance of Abel summation). In <a href="../other/adaptive-division.html">Adaptive Division</a>, we outline this method.</p></li>
+<li><p>We have an <a href="../other/logarithm-revisited.html">“iterative” approach</a> to the logarithm that is not immediately practical, but we wonder if the particular niceness of the logarithm can be exploited more efficiently in the future.</p></li>
+</ol>
 
 
 

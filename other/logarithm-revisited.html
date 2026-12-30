@@ -53,8 +53,8 @@ ul.task-list li input[type="checkbox"] {
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17277d363c3d3c905602d2e998e009c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-002902219f193172a00424aacfc5b696.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -690,7 +690,7 @@ window.Quarto = {
 </header>
 
 
-<p>In Section I we showed how to get logarithms via Taylor expansion. In addition to that standard approach, we explored a distinct iterative method that seems interesting, though not immediately practical, using some niceness particular to the log function.</p>
+<p>In <a href="general/logarithm.qmd">Logarithm</a> we showed how to get logarithms via Taylor expansion. In addition to that standard approach, we explored a distinct iterative method that seems interesting, though not immediately practical, using some niceness particular to the log function.</p>
 <p>Suppose we have <span class="math display">\[ n \leq \log_2(x) &lt; n+1, \]</span> using the inverse relationship between the logarithm and exponentiation, this can be rewritten as: <span class="math display">\[ 2^n \leq x &lt; 2^{n+1}.\]</span> If we define <span class="math inline">\(m = \frac{x}{2^n}\)</span> (so <span class="math inline">\(x = m \cdot 2^n\)</span>), we can divide both sides by <span class="math inline">\(2^n\)</span> to obtain <span class="math inline">\(1 \leq m &lt; 2\)</span>. Using <span class="math inline">\(m\)</span>, we can write <span class="math display">\[ \log_2(x) = \log_2(m \cdot 2^n). \]</span> This effectively breaks up the log into two components: a real and a fractional part, which can be treated separately. In other words, this is noticing that if <span class="math inline">\(x = m \cdot 2^n\)</span>, where <span class="math inline">\(m \in [1,2)\)</span>, then <span class="math display">\[\log_2(x) = \log_2(m \cdot 2^n) = n + \log_2(m).\]</span></p>
 <p>As a first iteration of this strategy, we can approximate only in the range <span class="math inline">\([1,2)\)</span> and add back a scaling factor later. As an example, to compute <span class="math inline">\(log_2(20)\)</span>, we can compute <span class="math inline">\(log_2(1.25)+4\)</span> instead. The <span class="math inline">\(n\)</span> part can be given or “solved for” in a method similar to the previous section VII.3 to “detect” the largest <span class="math inline">\(n\)</span> such that <span class="math inline">\(2^n &lt; x\)</span>.</p>
 <p>With the strategy just mentioned, we break the log function into an integer and fractional part. Afterwards, we can deal with the fractional part with a “fixed point iteration” method using binary representations.</p>
