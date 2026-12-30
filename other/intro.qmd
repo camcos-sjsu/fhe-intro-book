@@ -1,3 +1,13 @@
 # Other Explorations
 
 Here, we collect some miscellaneous functions and extensions of previous sections we found interest in during our explorations.
+
+In [Dot Products and Matrix Multiplication](dot-products-matrix-multiplication.qmd), we looked at how to perform dot products with our ciphertext vectors and by extension, representing and multiplying matricies.
+
+In [Shannon Entropy](shannon-entropy.qmd), we looked at measuring the uncertainty of a distribution.
+
+In [Adaptive Division](adaptive-division.qmd), we explored a method of division.
+
+In [Logarithm (Revisited)](logarithm-revisited.qmd), we explored a different way to obtain logarithms.
+
+
