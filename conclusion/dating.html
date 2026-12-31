@@ -693,10 +693,8 @@ window.Quarto = {
    
   <ul>
   <li><a href="#situation-1-secret-dealbreakers" id="toc-situation-1-secret-dealbreakers" class="nav-link active" data-scroll-target="#situation-1-secret-dealbreakers"><span class="header-section-number">39.1</span> Situation 1: Secret Dealbreakers</a></li>
-  <li><a href="#situation-2-feeling-shy" id="toc-situation-2-feeling-shy" class="nav-link" data-scroll-target="#situation-2-feeling-shy"><span class="header-section-number">39.2</span> Situation 2: Feeling Shy</a>
-  <ul class="collapse">
-  <li><a href="#situation-3-offline-connections" id="toc-situation-3-offline-connections" class="nav-link" data-scroll-target="#situation-3-offline-connections"><span class="header-section-number">39.2.1</span> Situation 3: Offline Connections</a></li>
-  </ul></li>
+  <li><a href="#situation-2-feeling-shy" id="toc-situation-2-feeling-shy" class="nav-link" data-scroll-target="#situation-2-feeling-shy"><span class="header-section-number">39.2</span> Situation 2: Feeling Shy</a></li>
+  <li><a href="#situation-3-offline-connections" id="toc-situation-3-offline-connections" class="nav-link" data-scroll-target="#situation-3-offline-connections"><span class="header-section-number">39.3</span> Situation 3: Offline Connections</a></li>
   </ul>
 </nav>
     </div>
@@ -768,8 +766,9 @@ l_A,j=
 \]</span></p>
 <p>Now that we possess such a vector, we could e.g.&nbsp;use it as a flag (say via multiplication) to client software that performs the specifics of information rendering. As a very simple example: 1. Suppose the program wants to display Alice’s ID (only if Alice allowed it) 2. Then the server (under FHE) will load Alice’s (encrypted) ID <span class="math inline">\(a\)</span>, multiply it by the result <span class="math inline">\(l\)</span> (specifically, the <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> in the correct place) of the previous operation, which gives some output <span class="math inline">\(al\)</span>. 3. After Bob decrypts <span class="math inline">\(al\)</span>, it would equal <span class="math inline">\(0\)</span> if <span class="math inline">\(l\)</span> were <span class="math inline">\(0\)</span>. Otherwise <span class="math inline">\(al=a\)</span>, Alice’s ID.</p>
 <p>Many similar situations may come up in other matching mechanisms (for example, matching applicants and jobs, or students and schools). We can also generalize to bidirectional algorithms (for example, doing something only if Alice likes Bob <em>and</em> vice-versa) by multiplying vectors (after suitable transforms).</p>
-<section id="situation-3-offline-connections" class="level3" data-number="39.2.1">
-<h3 data-number="39.2.1" class="anchored" data-anchor-id="situation-3-offline-connections"><span class="header-section-number">39.2.1</span> Situation 3: Offline Connections</h3>
+</section>
+<section id="situation-3-offline-connections" class="level2" data-number="39.3">
+<h2 data-number="39.3" class="anchored" data-anchor-id="situation-3-offline-connections"><span class="header-section-number">39.3</span> Situation 3: Offline Connections</h2>
 <ol type="1">
 <li>Bob had an unfavorable experience dating a coworker, and now he wants to only match with users with <em>no</em> personal connection to his life.</li>
 <li>On the other hand, Alice is feeling wary of online strangers and wants her profile only revealed to users she <em>does</em> have some personal connection with.</li>
@@ -778,7 +777,6 @@ l_A,j=
 <p>This is just a slightly more complex case of the previous example: 1. First, the user (in both cases) obtains some vector <span class="math inline">\(\mathsf{enc}(f_1, f_2, \dots, f_N),\)</span> where each <span class="math inline">\(f_i\)</span> is equal to <span class="math inline">\(1\)</span> if there is a connection or <span class="math inline">\(0\)</span> otherwise; the user would need this data from e.g.&nbsp;Facebook friends or phone contacts. In the Bob case we would subtract the vector from <span class="math inline">\(\mathsf{enc}(1, 1, \dots, 1)\)</span>, and the Alice case would use the vector as-is. 2. Then when the user needs to filter some matching result <span class="math inline">\(\mathsf{enc}{(m_1, m_2, \ldots, m_N)}\)</span> by this flag, they just have to multiply the two vectors to get <span class="math inline">\(\mathsf{enc}{(m_1f_1, m_2f_2, \ldots, m_Nf_N)}\)</span>, which filters out exactly the matches they want.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
