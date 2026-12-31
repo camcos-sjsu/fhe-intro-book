@@ -1,12 +1,12 @@
 # Boolean Algebra
 
-(Placeholder. Connects to both general functions and discrete model, so placement unclear.) 
+<!-- Placeholder. Connects to both general functions and discrete model, so placement unclear. --> 
 
 In conventional computing, calculations are assumed to be done in binary under the hood. As such, it may seem natural to be able to do binary operations. This is not necessarily the case. 
 
-(If with discrete model section: Given the change in paradigm, this is an opportune time to revisit some general functions.)
+<!-- If with discrete model section:--> Given the change in paradigm, this is an opportune time to revisit some general functions.
 
-(We may also discuss consequences of doing these operations on data that is not only binary.)
+We may also discuss consequences of doing these operations on data that is not only binary.
 
 ## Left and Right Shift
 
