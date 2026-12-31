@@ -1,4 +1,4 @@
-## Example: Online Dating
+# Example: Online Dating
 
 We review real-life example as motivation: the "Tea" app's creators had positive intentions -- to protect women from some of the risks their specific demographic faces in the dating landscape. Women could anonymously share information, in particular warnings or "red flags", about men they had dated or interacted with online.
 
@@ -7,7 +7,7 @@ A space meant to protect women turned into the opposite in 2025 when approximate
 Tea faced heavy financial and legal consequences, but that is an incomparable price to the loss of safety users experienced. What if
 instead of blindly trusting dating platforms with their (highly) sensitive data, users could rely on an FHE-based system that guarantees to process that data while it remains encrypted? Below, let's brainstorm the design and capabilities of an "FHE dating app" by examining specific use-cases users may have, and how we may actually implement their FHE solutions.
 
-### Situation 1: Secret Dealbreakers
+## Situation 1: Secret Dealbreakers
 
 Bob only wants to see profiles in his feed that align with his specified "dealbreakers". Users often provide sensitive data for this purpose, including but not limited to: age, location range/distance, ethnicity, religion, children status, relationship type/dating intentions, substance use, political orientation, education level, etc.
 
@@ -44,7 +44,7 @@ $$
 
 This is a *sign function*! So we can approximate it with our polynomial techniques, or other more advanced approaches to the same function.
 
-### Situation 2: Feeling Shy
+## Situation 2: Feeling Shy
 
 Typically, dating app algorithms continuously "decide" which users to place in people's feeds. Let's say that instead of her profile being publicly broadcasted to other users, Alice only wants her profile revealed if she has sent a "like" to them first. 
 
