@@ -1,0 +1,37 @@
+## Further Directions: Broader
+
+Let's first engage with the elephant in the room so as to not be distracted by it later: the evolving technological landscape—coupled with the beginning of a massive societal adoption of artificial intelligence (AI)—presents both opportunity and cautions for many technologies and ideas. FHE is a prime example of such, especially as individuals and institutions increasingly use AI to perform tasks on sensitive data. This appears even more relevant with shifts from generative to agentic AI usage. 
+
+<!-- fix paragraph below -->
+In the longer term, there could be a critical synergy between FHE and agentic AI: AI being leveraged to create, validate and strengthen such FHE systems, then agents being deployed to perform (possibly high-stakes) "FHE computations" with each other to discover preferences, joint computations, and suggested outcomes in a way that no party obtains information from others in an unwanted way. 
+<!-- fix paragraph above -->
+
+Taking a step back from the AI dimension (because it will likely be relevant in every application), we can ask ourselves: "Where are FHE technologies likely to become important?" By nature, a reasonable answer is, "Domains where we want to securely process or compute on sensitive data." Such domains could include government, medicine/science/academia, finance/commerce/banking, and personal online presences such as social media or online dating. We'll brainstorm various specific use cases below, and expand on and flesh out a few.
+
+### Government and Public Services
+
+One of the most basic examples of uses of FHE is enabling age verification or other forms of identity verification. Governments or other entities could adopt privacy-preserving digital ID systems (at national or smaller organizational levels), which is relevant for voter eligibility verification, access to healthcare and educational institutions, authentication for government/social services, etc. Some nations/regions already operate somewhat like this (Estonia, Singapore, India, European Union), but none necessarily use specifically FHE-based systems.
+
+While it is easy to think in dystopian directions of national IDs and surveilance, we note that the benefits of FHE come in the opposite direction, which is **allowing individuals to let their information to be vetted in a less invasive way than they are already doing**. 
+
+As a representative example, when a citizen is carded at the door of a bar, go to a DMV, or some other place that involves age verification, they have to show a physical card (or printed falsifiable paper) to a human who could, in principle, obtain much more information than required through doing their job. Concretely - the bar's bouncer (or someone looking over their shoulder) will know your exact age after checking your age, whereas an FHE computation could demonstrably prove that your age is over some specific number while not giving away the number at all.
+
+### Medicine, Science and Academia
+
+The field of medicine is ripe with sensitive data, providing many hypothetical use-cases for FHE. For instance, FHE could enable AI-assisted *diagnoses, clinical trial matching, genetic research* etc. without requiring unencrypted access to patient medical records. There could be FHE-facilitated *collaborative research* between hospitals and academic/scientific institutions across different states or even countries. Researchers or institutions could jointly compute on encrypted datasets without directly sharing protected patient information, solving certain incentive problems that occur when more trust is required. 
+
+These concepts could of course naturally extend to non-medical research of any kind involving sensitive data. Other use cases could include transcript verification, evaluating applicant eligibility for admissions, scholarships, graduation etc., or perhaps conducting *institution-wide analyses* on student demographics, academic outcomes, or any other sensitive statistics. The sensitive statistics may be used to inform funding and resource allocation decisions, all while keeping relevant data encrypted.
+
+### Personal Applications
+
+FHE could find a place not just institutionally/systemically but also in our personal domains. These can include job hunting/matching with employers, social media, online dating, etc. For existing research, see e.g. Privacy-Preserving User Profile Matching in Social Networks (2020)[^conclusion-1], Hidden Elo: Private Matchmaking through Encrypted Rating Systems (2026)[^conclusion-2], Private Verification in Multi-stakeholder Environment and its Application to Stable Matching (2024)[^conclusion-3]. 
+
+[^conclusion-1]: https://www.researchgate.net/publication/332668112_Privacy-Preserving_User_Profile_Matching_in_Social_Networks
+
+[^conclusion-2]: https://arxiv.org/abs/2603.26407
+
+[^conclusion-3]: https://www.researchgate.net/publication/378851486_Private_Verification_in_Multi-stakeholder_Environment_and_its_Application_to_Stable_Matching
+
+Online dating is ever on the rise -- an avenue once considered unconventional is now incredibly mainstream, with some claiming that online dating is now the leading way for couples to meet. \[^stanforddating\] This modern dating landscape is accompanied by a unique set of advantages and concerns, particularly with regards to the safety and security of users, both online and offline. Perhaps FHE could maximize the positive outcomes of online dating while also optimizing for user safety.
+
+As a fun final exercise, we explore intersections between FHE and online dating in more depth in the following sections. 

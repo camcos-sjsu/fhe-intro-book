@@ -1,0 +1,11 @@
+## Further Directions: Concrete
+
+In the CKKS paradigm, our intuition is that some core operation usually feels difficult (but not unsolvable) given a particular representation; changing representations would make those operations easier at the cost of others. So progress forward at this level would come from understanding the tradeoffs of different representations and being able to flexibly choose them given the particular task.
+
+Much of our starting exploration is with the "standard" *floating point representation* (often throwing away the power of complex numbers to just treat our numbers as real). In this domain, the bottleneck seems to be *multiplicative inverse (division)*, e.g. determining suitable convergence ranges for Newton's and Goldschmidt methods, or investigating potentially faster algorithms. There is also the foundational and highly applicable *sign function* which would enable many further operations in discrete mathematics. We started some explorations, such as with Fourier transforms and the hyperbolic tangent. Further such explorations can benefit work on both operations, possibly at the same time. <!-- What does "both" refer to? Should use proper nouns for clarity. -->
+
+We also spent some parallel time on more "discrete" representations such as using *roots of unity* or using *binary expansions*. These all give treadeoffs. For example, multiplication becomes harder in roots of unity, but inverses and sign functions—at least modular variations—become much easier. The binary expansion makes most classic algorithms possible at the cost of some overhead. In particular, we find that sorting is most easily accomplished when using binary representation. Our work shows some starting explorations using techniques from *Boolean algebra*, *Lagrange interpolation*, and *lookup tables*, but many of these techniques can be explored further.
+
+Some other example areas we did not provide details on include:
+1. the possibility of  *simultaneous computation on multiple representations* of an element: e.g. storing a value with two (or more) different representations and transforms, then doing computations that use more appropriate representations at different sub-computations.
+2. *linear-algebraic methods*, such as *multiple linear regression*. More generally, optimizing *matrix representations and operations* within FHE.

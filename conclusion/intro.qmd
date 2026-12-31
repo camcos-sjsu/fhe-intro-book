@@ -1,0 +1,3 @@
+# Concluding Remarks and Future Directions
+
+Our work is an exploration into the mathematical foundations, computational methods and applications of CKKS-style FHE. Looking forward, we see a wide range of opportunities for future work in this context. We will begin by discussing some concrete mathematical directions, then theorize a bit on general future directions, including real-world applications. We hope this work serves as both an accessible introduction to FHE and a foundation for a reader's further exploration. As the demand for privacy-preserving computation continues to grow, we believe FHE has the potential to play an increasingly important role in the future of computing.

@@ -4,7 +4,7 @@ project:
 book:
   title: "Introduction to FHE in CKKS"
   author: "CAMCOS"
-  
+
   date: last-modified
   date-format: iso
   search: true
@@ -69,7 +69,11 @@ book:
         - other/shannon-entropy.qmd
         - other/adaptive-division.qmd
         - other/logarithm-revisited.qmd
-    - conclusion.qmd
+    - part: conclusion/intro.qmd.qmd
+      chapters:
+        - conclusion/concrete.qmd
+        - conclusion/broader.qmd
+        - conclusion/dating.qmd
 
   appendices:
     - ckks-under-the-hood.qmd
