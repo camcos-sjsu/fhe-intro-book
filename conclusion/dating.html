@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>37&nbsp; Concluding Remarks and Future Directions – Introduction to FHE in CKKS</title>
+<title>39&nbsp; Example: Online Dating – Introduction to FHE in CKKS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,32 +29,32 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
-<link href="./ckks-under-the-hood.html" rel="next">
-<link href="./other/logarithm-revisited.html" rel="prev">
-<link href="./cover/light.png" rel="icon" type="image/png">
-<script src="site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-axe/axe.min.js"></script>
-<script src="site_libs/quarto-axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../ckks-under-the-hood.html" rel="next">
+<link href="../conclusion/broader.html" rel="prev">
+<link href="../cover/light.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-axe/axe.min.js"></script>
+<script src="../site_libs/quarto-axe/axe-check.js" type="module"></script>
 <script id="quarto-axe-checker-options" type="text/plain">dHJ1ZQ==</script>
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bbff18b807aebbd57dfd0525e60f7e3c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e270ec2e057953306644f380c849b10d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -113,7 +113,7 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="nav-sidebar floating quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -293,7 +293,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./conclusion.html"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Concluding Remarks and Future Directions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../conclusion/intro.html">Concluding Remarks and Future Directions</a></li><li class="breadcrumb-item"><a href="../conclusion/dating.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Example: Online Dating</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -308,10 +308,10 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Introduction to FHE in CKKS</a> 
+      <a href="../">Introduction to FHE in CKKS</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/camcos-sjsu/fhe-intro-book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="./Introduction-to-FHE-in-CKKS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+    <a href="../Introduction-to-FHE-in-CKKS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
@@ -325,13 +325,13 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link">
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-1-label">Introduction</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Introduction">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -340,7 +340,7 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./setup.html" class="sidebar-item-text sidebar-link">
+  <a href="../setup.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Setup</span></span></a>
   </div>
 </li>
@@ -348,7 +348,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./general/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../general/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-2-label">General Functions</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: General Functions">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -357,31 +357,31 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./general/level-precision.html" class="sidebar-item-text sidebar-link">
+  <a href="../general/level-precision.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Levels, Precision, and Time</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./general/intravector-sums.html" class="sidebar-item-text sidebar-link">
+  <a href="../general/intravector-sums.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Intra-Vector Sums</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./general/taylor-approx.html" class="sidebar-item-text sidebar-link">
+  <a href="../general/taylor-approx.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Taylor Approximation and Exponentiation</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./general/sqrt-user-input.html" class="sidebar-item-text sidebar-link">
+  <a href="../general/sqrt-user-input.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Square Root and User Input</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./general/logarithm.html" class="sidebar-item-text sidebar-link">
+  <a href="../general/logarithm.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Logarithm</span></span></a>
   </div>
 </li>
@@ -389,7 +389,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./division/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../division/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-3-label">Division</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Division">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -398,25 +398,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./division/geometric-series.html" class="sidebar-item-text sidebar-link">
+  <a href="../division/geometric-series.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geometric Series</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./division/newtons-method.html" class="sidebar-item-text sidebar-link">
+  <a href="../division/newtons-method.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Newton’s Method</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./division/hybrid-approach.html" class="sidebar-item-text sidebar-link">
+  <a href="../division/hybrid-approach.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">A Hybrid Approach</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./division/softmax.html" class="sidebar-item-text sidebar-link">
+  <a href="../division/softmax.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Softmax Function</span></span></a>
   </div>
 </li>
@@ -424,7 +424,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./sign/discrete-math.html" class="sidebar-item-text sidebar-link">
+            <a href="../sign/discrete-math.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-4-label">Discrete Math</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Discrete Math">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -433,25 +433,25 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sign/intro.html" class="sidebar-item-text sidebar-link">
+  <a href="../sign/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Sign Function</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sign/logistic.html" class="sidebar-item-text sidebar-link">
+  <a href="../sign/logistic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Logistic</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sign/tanh.html" class="sidebar-item-text sidebar-link">
+  <a href="../sign/tanh.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Hyperbolic Tangent</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sign/applicability.html" class="sidebar-item-text sidebar-link">
+  <a href="../sign/applicability.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Sign Applicability</span></span></a>
   </div>
 </li>
@@ -459,7 +459,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./statistics/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../statistics/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-5-label">Statistics</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Statistics">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -468,37 +468,37 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/higher-moments.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/higher-moments.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Higher Moments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/difference-matrix.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/difference-matrix.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Difference Matrix Method</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/mode.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/mode.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Mode</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/median.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/median.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Median</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/two-coeff.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/two-coeff.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Two Coefficients</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./statistics/linear-regression.html" class="sidebar-item-text sidebar-link">
+  <a href="../statistics/linear-regression.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Linear Regression</span></span></a>
   </div>
 </li>
@@ -506,7 +506,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./sorting/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../sorting/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-6-label">Sorting</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Sorting">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -515,31 +515,31 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sorting/bubble.html" class="sidebar-item-text sidebar-link">
+  <a href="../sorting/bubble.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Bubble Sort</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sorting/odd_even.html" class="sidebar-item-text sidebar-link">
+  <a href="../sorting/odd_even.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Odd-Even Sort</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sorting/bitonic.html" class="sidebar-item-text sidebar-link">
+  <a href="../sorting/bitonic.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Bitonic Sort</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sorting/rank_based.html" class="sidebar-item-text sidebar-link">
+  <a href="../sorting/rank_based.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Rank Based Sort</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./sorting/max.html" class="sidebar-item-text sidebar-link">
+  <a href="../sorting/max.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Max Function</span></span></a>
   </div>
 </li>
@@ -547,7 +547,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./discrete-model/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../discrete-model/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-7-label">Discrete Computational Models</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Discrete Computational Models">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -556,43 +556,43 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/roots-of-unity.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/roots-of-unity.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Roots of Unity</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/lookup-tables.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/lookup-tables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Lookup Tables</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/binary-approach.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/binary-approach.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">A Binary Approach to Inequality and Sorting</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/extended-binary-expansion.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/extended-binary-expansion.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Comparison and Extended Binary Numbers</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/index-one-hot.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/index-one-hot.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Index To One-Hot</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/discrete-sign-and-notes-on-sorting.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/discrete-sign-and-notes-on-sorting.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Discrete sign and notes on sorting</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./discrete-model/summary.html" class="sidebar-item-text sidebar-link">
+  <a href="../discrete-model/summary.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
@@ -600,7 +600,7 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./other/intro.html" class="sidebar-item-text sidebar-link">
+            <a href="../other/intro.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text" id="quarto-sidebar-section-8-label">Other Explorations</span></a>
             <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true" aria-label="Toggle section: Other Explorations">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
@@ -609,51 +609,74 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./other/matrix-multiplication.html" class="sidebar-item-text sidebar-link">
+  <a href="../other/matrix-multiplication.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Dot Products and Matrix Multiplication</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./other/shannon-entropy.html" class="sidebar-item-text sidebar-link">
+  <a href="../other/shannon-entropy.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Shannon Entropy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./other/adaptive-division.html" class="sidebar-item-text sidebar-link">
+  <a href="../other/adaptive-division.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">“Adaptive” Division</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./other/logarithm-revisited.html" class="sidebar-item-text sidebar-link">
+  <a href="../other/logarithm-revisited.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Logarithm (Revisited)</span></span></a>
   </div>
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./conclusion.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Concluding Remarks and Future Directions</span></span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../conclusion/intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Concluding Remarks and Future Directions</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true" aria-label="Toggle section: Concluding Remarks and Future Directions">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./ckks-under-the-hood.html" class="sidebar-item-text sidebar-link">
+  <a href="../conclusion/concrete.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Further Directions: Concrete</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conclusion/broader.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Further Directions: Broader</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../conclusion/dating.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Example: Online Dating</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ckks-under-the-hood.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">CKKS Under The Hood</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">References</span></span></a>
   </div>
 </li>
@@ -669,15 +692,9 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#further-directions-concrete" id="toc-further-directions-concrete" class="nav-link active" data-scroll-target="#further-directions-concrete"><span class="header-section-number">37.1</span> Further Directions: Concrete</a></li>
-  <li><a href="#further-directions-broader" id="toc-further-directions-broader" class="nav-link" data-scroll-target="#further-directions-broader"><span class="header-section-number">37.2</span> Further Directions: Broader</a>
-  <ul class="collapse">
-  <li><a href="#government-and-public-services" id="toc-government-and-public-services" class="nav-link" data-scroll-target="#government-and-public-services"><span class="header-section-number">37.2.1</span> Government and Public Services</a></li>
-  <li><a href="#medicine-science-and-academia" id="toc-medicine-science-and-academia" class="nav-link" data-scroll-target="#medicine-science-and-academia"><span class="header-section-number">37.2.2</span> Medicine, Science and Academia</a></li>
-  <li><a href="#personal-applications" id="toc-personal-applications" class="nav-link" data-scroll-target="#personal-applications"><span class="header-section-number">37.2.3</span> Personal applications</a></li>
-  <li><a href="#example-online-dating" id="toc-example-online-dating" class="nav-link" data-scroll-target="#example-online-dating"><span class="header-section-number">37.2.4</span> Example: Online Dating</a></li>
-  </ul></li>
-  <li><a href="#wrapping-up" id="toc-wrapping-up" class="nav-link" data-scroll-target="#wrapping-up"><span class="header-section-number">37.3</span> Wrapping Up</a></li>
+  <li><a href="#situation-1-secret-dealbreakers" id="toc-situation-1-secret-dealbreakers" class="nav-link active" data-scroll-target="#situation-1-secret-dealbreakers"><span class="header-section-number">39.0.1</span> Situation 1: Secret Dealbreakers</a></li>
+  <li><a href="#situation-2-feeling-shy" id="toc-situation-2-feeling-shy" class="nav-link" data-scroll-target="#situation-2-feeling-shy"><span class="header-section-number">39.0.2</span> Situation 2: Feeling Shy</a></li>
+  <li><a href="#situation-3-offline-connections" id="toc-situation-3-offline-connections" class="nav-link" data-scroll-target="#situation-3-offline-connections"><span class="header-section-number">39.0.3</span> Situation 3: Offline Connections</a></li>
   </ul>
 </nav>
     </div>
@@ -685,9 +702,9 @@ window.Quarto = {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../conclusion/intro.html">Concluding Remarks and Future Directions</a></li><li class="breadcrumb-item"><a href="../conclusion/dating.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Example: Online Dating</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Concluding Remarks and Future Directions</span></h1>
+<h1 class="title"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Example: Online Dating</span></h1>
 </div>
 
 
@@ -704,52 +721,19 @@ window.Quarto = {
 </header>
 
 
-<p>Our work is an exploration into the mathematical foundations, computational methods and applications of CKKS-style FHE. Looking forward, we see a wide range of opportunities for future work in this context. We will begin by discussing some concrete mathematical directions, then theorize a bit on general future directions, including real-world applications.</p>
-<section id="further-directions-concrete" class="level2" data-number="37.1">
-<h2 data-number="37.1" class="anchored" data-anchor-id="further-directions-concrete"><span class="header-section-number">37.1</span> Further Directions: Concrete</h2>
-<p>In the CKKS paradigm, our intuition is that some core operation usually feels difficult (but not unsolvable) given a particular representation; changing representations would make those operations easier at the cost of others. So progress forward at this level would come from understanding the tradeoffs of different representations and being able to flexibly choose them given the particular task.</p>
-<p>Much of our starting exploration is with the “standard” <em>floating point representation</em> (usually throwing away the power of complex numbers to just treat our numbers as real). In this domain, the bottleneck seems to be <em>multiplicative inverse (division)</em>, e.g. determining suitable convergence ranges for Newton’s and Goldschmidt methods as well as investigating potentially faster algorithms. There is also the foundational and highly applicable <em>sign function</em> which would enable many further operations in discrete mathematics. We started some explorations, such as with Fourier transforms and the hyperbolic tangent. Further such explorations can benefit work on both operations, possibly at the same time.</p>
-<p>We also spent some parallel time on more “discrete” representations such as using <em>roots of unity</em> or using <em>binary expansions</em>. These all give treadeoffs ( for example, multiplication becomes harder in roots of unity, but inverses and sign functions – at least modular variations – become much easier). The binary expansion makes most classic algorithms possible at the cost of some overhead, especially operations such as sorting which seem most easily done in binary in our explorations. Our work shows some starting explorations using techniques from <em>Boolean algebra</em>, <em>Lagrange interpolation</em>, and <em>lookup tables</em>, but many of these techniques can obviously be explored further.</p>
-<p>Some other example areas we did not provide details on include: 1. the possibility of <em>simultaneous computation on multiple representations</em> of an element: e.g.&nbsp;storing a value with two (or more) different representations and transforms, then doing computations that use more appropriate representations at different sub-computations. 2. <em>linear-algebraic methods</em>, such as <em>multiple linear regression</em>. More generally, optimizing <em>matrix representations and operations</em> within FHE.</p>
-</section>
-<section id="further-directions-broader" class="level2" data-number="37.2">
-<h2 data-number="37.2" class="anchored" data-anchor-id="further-directions-broader"><span class="header-section-number">37.2</span> Further Directions: Broader</h2>
-<p>Engaging the elephant in the room first to not be distracted by it later: the evolving technological landscape (coupled with the beginning of a massive societal adoption of artificial intelligence / AI) presents both opportunity and cautions for many technologies and ideas, including FHE, especially as individuals and institutions increasingly use AI to perform tasks on sensitive data. This appears more relevant with shifts from generative to agentic AI usage. In the longer term, there could be a critical synergy between FHE and agentic AI: AI being leveraged to create, validate and strengthen such FHE systems, then agents being deployed to perform (possibly high-stakes) “FHE computations” with each other to discover preferences, joint computations, and suggested outcomes in a way that no party obtains information from others in an unwanted way.</p>
-<p>Taking a step back from the AI dimension for a bit (because it will likely to be relevant in every application!), we can then ask ourselves: “where is FHE technologies likely to become important?” By nature, a reasonable answer is “domains where we want to securely process/compute on sensitive data.” Such domains could include government, medicine/science/academia, finance/commerce/banking, and personal online presences such as social media or online dating. We’ll brainstorm various specific use cases below, and expand on/flesh out a few.</p>
-<section id="government-and-public-services" class="level3" data-number="37.2.1">
-<h3 data-number="37.2.1" class="anchored" data-anchor-id="government-and-public-services"><span class="header-section-number">37.2.1</span> Government and Public Services</h3>
-<p>One of the most basic examples of uses of FHE is enabling age verification or other forms of identity verification. Governments or other entities could adopt privacy-preserving digital ID systems (at national or smaller organizational levels), which is relevant for voter eligibility verification, access to healthcare and educational institutions, authentication for government/social services, etc. Some nations/regions already operate somewhat like this (Estonia, Singapore, India, European Union), but none necessarily use specifically FHE-based systems.</p>
-<p>While it is easy to think in dystopian directions of national IDs and surveilance, we note that the benefits of FHE come in the opposite direction, which is <strong>allowing individuals to let their information to be vetted in a less invasive way than they are already doing</strong>.</p>
-<p>As a representative example, when a citizen is carded at the door of a bar, go to a DMV, or some other place that involves age verification, they have to show a physical card (or printed falsifiable paper) to a human who could, in principle, obtain much more information than required through doing their job. Concretely - the bar’s bouncer (or someone looking over their shoulder) will know your exact age after checking your age, whereas an FHE computation could demonstrably prove that your age is over some specific number while not giving away the number at all.</p>
-</section>
-<section id="medicine-science-and-academia" class="level3" data-number="37.2.2">
-<h3 data-number="37.2.2" class="anchored" data-anchor-id="medicine-science-and-academia"><span class="header-section-number">37.2.2</span> Medicine, Science and Academia</h3>
-<p>The field of medicine is ripe with sensitive data, providing many hypothetical use-cases for FHE. For instance, FHE could enable AI-assisted <em>diagnoses, clinical trial matching, genetic research</em> etc. without requiring unencrypted access to patient medical records. There could be FHE-facilitated <em>collaborative research</em> between hospitals and academic/scientific institutions across different states or even countries. Researchers or institutions could jointly compute on encrypted datasets without directly sharing protected patient information, solving certain incentive problems that occur when more trust is required.</p>
-<p>These concepts could of course naturally extend to non-medical research of any kind involving sensitive data. Other use cases could include transcript verification, evaluating applicant eligibility for admissions, scholarships, graduation etc., or perhaps conducting <em>institution-wide analyses</em> on student demographics, academic outcomes, or any other sensitive statistics. The sensitive statistics may be used to inform funding and resource allocation decisions, all while keeping relevant data encrypted.</p>
-</section>
-<section id="personal-applications" class="level3" data-number="37.2.3">
-<h3 data-number="37.2.3" class="anchored" data-anchor-id="personal-applications"><span class="header-section-number">37.2.3</span> Personal applications</h3>
-<p>FHE could find a place not just institutionally/systemically but also in our personal domains. These can include job hunting/matching with employers, social media, online dating, etc. For existing research, see e.g.&nbsp;Privacy-Preserving User Profile Matching in Social Networks (2020)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, Hidden Elo: Private Matchmaking through Encrypted Rating Systems (2026)<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, Private Verification in Multi-stakeholder Environment and its Application to Stable Matching (2024)<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
-<p>Online dating is ever on the rise – an avenue once considered unconventional is now incredibly mainstream, with some claiming that online dating is now the leading way for couples to meet. [^stanforddating] This modern dating landscape is accompanied by a unique set of advantages and concerns, particularly with regards to the safety and security of users, both online and offline. Perhaps FHE could maximize the positive outcomes of online dating while also optimizing for user safety.</p>
-<p>As a fun final exercise, we explore intersections between FHE and online dating in more depth.</p>
-</section>
-<section id="example-online-dating" class="level3" data-number="37.2.4">
-<h3 data-number="37.2.4" class="anchored" data-anchor-id="example-online-dating"><span class="header-section-number">37.2.4</span> Example: Online Dating</h3>
 <p>We review real-life example as motivation: the “Tea” app’s creators had positive intentions – to protect women from some of the risks their specific demographic faces in the dating landscape. Women could anonymously share information, in particular warnings or “red flags”, about men they had dated or interacted with online.</p>
 <p>A space meant to protect women turned into the opposite in 2025 when approximately 72,000 user images were compromised. Roughly 13,000 images contained personally identifying media such as selfies, driver’s licenses and passports.[^tea] Some photos even possessed metadata such as coordinates allowing for the tracking of users’ locations. Tea had been storing these sensitive images in an unsecured Google Firebase storage bucket while simultaneously explicitly telling users that their media was deleted immediately upon verification. Soon after this initial breach, a second vulnerability was discovered leading to a leak of about 1.1 million private messages.</p>
 <p>Tea faced heavy financial and legal consequences, but that is an incomparable price to the loss of safety users experienced. What if instead of blindly trusting dating platforms with their (highly) sensitive data, users could rely on an FHE-based system that guarantees to process that data while it remains encrypted? Below, let’s brainstorm the design and capabilities of an “FHE dating app” by examining specific use-cases users may have, and how we may actually implement their FHE solutions.</p>
-<section id="situation-1-secret-dealbreakers" class="level4" data-number="37.2.4.1">
-<h4 data-number="37.2.4.1" class="anchored" data-anchor-id="situation-1-secret-dealbreakers"><span class="header-section-number">37.2.4.1</span> Situation 1: Secret Dealbreakers</h4>
+<section id="situation-1-secret-dealbreakers" class="level3" data-number="39.0.1">
+<h3 data-number="39.0.1" class="anchored" data-anchor-id="situation-1-secret-dealbreakers"><span class="header-section-number">39.0.1</span> Situation 1: Secret Dealbreakers</h3>
 <p>Bob only wants to see profiles in his feed that align with his specified “dealbreakers”. Users often provide sensitive data for this purpose, including but not limited to: age, location range/distance, ethnicity, religion, children status, relationship type/dating intentions, substance use, political orientation, education level, etc.</p>
 <p>Let’s focus on just location first. Bob only wants to match with users who are located 25 miles or less away. However, he does not want to reveal his particular location (or theirs).</p>
 <p>For simplicity, we model our setup to request user location as 3D Cartesian coordinates: if the Earth is modelled as approximately a sphere with radius <span class="math inline">\(R\)</span>, a user’s latitude <span class="math inline">\(\phi\)</span> and longitude <span class="math inline">\(\lambda\)</span> can be converted to <span class="math inline">\((x, y, z) = R(\cos\phi\cos\lambda, \cos{\phi}\sin{\lambda}, \sin\phi)\)</span>.</p>
-<p>Let Alice and Bob’s locations be denoted <span class="math inline">\(A = (x_A, y_A, z_A)\)</span> and <span class="math inline">\(B = (x_B, y_B, z_B)\)</span> respectfully. These would be encrypted as <span class="math inline">\(N/2\)</span>-length ciphertexts <span class="math display">\[
+<p>Let Alice and Bob’s locations be denoted <span class="math inline">\(A = (x_A, y_A, z_A)\)</span> and <span class="math inline">\(B = (x_B, y_B, z_B)\)</span>, respectively. These would be encrypted as <span class="math inline">\(N/2\)</span>-length ciphertexts <span class="math display">\[
 \mathsf{ct}_A = \mathsf{enc}(x_A, y_A, z_A, 0, \dots, 0),
 \mathsf{ct}_B = \mathsf{enc}(x_B, y_B, z_B, 0, \dots, 0)
 \]</span></p>
-<p>The distance between Alice and Bob would then be <span class="math display">\[
-D = \sqrt{(x_A-x_B)^2+(y_A-y_B)^2+(z_A-z_B)^2}
-\]</span> We want to determine if <span class="math inline">\(D\le25\)</span>. To avoid the square root, instead we consider <span class="math inline">\(D^2\le25^2=625\)</span>. We see that computing <span class="math inline">\(D^2\)</span> in FHE only involves additions, subtractions, and powers (multiplications) which we have natively. The main work is the comparison. For that, we’d want to approximate an indicator function: <span class="math display">\[
+<p>The distance between Alice and Bob would then be <span class="math display">\[D = \sqrt{(x_A-x_B)^2+(y_A-y_B)^2+(z_A-z_B)^2}\]</span> We want to determine if <span class="math inline">\(D\le25\)</span>. To avoid the square root, instead we consider <span class="math inline">\(D^2\le25^2=625\)</span>. We see that computing <span class="math inline">\(D^2\)</span> in FHE only involves additions, subtractions, and powers (multiplications) which we have natively. The main work is the comparison. For that, we’d want to approximate an indicator function: <span class="math display">\[
 I(D^2) \approx
 \begin{cases}
 1, &amp; D^2 \leq 625,\\
@@ -765,8 +749,8 @@ I(s)=
 \]</span></p>
 <p>This is a <em>sign function</em>! So we can approximate it with our polynomial techniques, or other more advanced approaches to the same function.</p>
 </section>
-<section id="situation-2-feeling-shy" class="level4" data-number="37.2.4.2">
-<h4 data-number="37.2.4.2" class="anchored" data-anchor-id="situation-2-feeling-shy"><span class="header-section-number">37.2.4.2</span> Situation 2: Feeling Shy</h4>
+<section id="situation-2-feeling-shy" class="level3" data-number="39.0.2">
+<h3 data-number="39.0.2" class="anchored" data-anchor-id="situation-2-feeling-shy"><span class="header-section-number">39.0.2</span> Situation 2: Feeling Shy</h3>
 <p>Typically, dating app algorithms continuously “decide” which users to place in people’s feeds. Let’s say that instead of her profile being publicly broadcasted to other users, Alice only wants her profile revealed if she has sent a “like” to them first.</p>
 <p>Consider <span class="math inline">\(N/2\)</span>-length ciphertexts <span class="math display">\[
 \mathsf{ct}_A = \mathsf{enc}(l_{A,1}, l_{A,2}, \dots, l_{A, N/2}),
@@ -783,30 +767,16 @@ l_A,j=
 <p>Now that we possess such a vector, we could e.g.&nbsp;use it as a flag (say via multiplication) to client software that performs the specifics of information rendering. As a very simple example: 1. Suppose the program wants to display Alice’s ID (only if Alice allowed it) 2. Then the server (under FHE) will load Alice’s (encrypted) ID <span class="math inline">\(a\)</span>, multiply it by the result <span class="math inline">\(l\)</span> (specifically, the <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> in the correct place) of the previous operation, which gives some output <span class="math inline">\(al\)</span>. 3. After Bob decrypts <span class="math inline">\(al\)</span>, it would equal <span class="math inline">\(0\)</span> if <span class="math inline">\(l\)</span> were <span class="math inline">\(0\)</span>. Otherwise <span class="math inline">\(al=a\)</span>, Alice’s ID.</p>
 <p>Many similar situations may come up in other matching mechanisms (for example, matching applicants and jobs, or students and schools). We can also generalize to bidirectional algorithms (for example, doing something only if Alice likes Bob <em>and</em> vice-versa) by multiplying vectors (after suitable transforms).</p>
 </section>
-<section id="situation-3-offline-connections" class="level4" data-number="37.2.4.3">
-<h4 data-number="37.2.4.3" class="anchored" data-anchor-id="situation-3-offline-connections"><span class="header-section-number">37.2.4.3</span> Situation 3: Offline Connections</h4>
+<section id="situation-3-offline-connections" class="level3" data-number="39.0.3">
+<h3 data-number="39.0.3" class="anchored" data-anchor-id="situation-3-offline-connections"><span class="header-section-number">39.0.3</span> Situation 3: Offline Connections</h3>
 <ol type="1">
 <li>Bob had an unfavorable experience dating a coworker, and now he wants to only match with users with <em>no</em> personal connection to his life.</li>
 <li>On the other hand, Alice is feeling wary of online strangers and wants her profile only revealed to users she <em>does</em> have some personal connection with.</li>
 </ol>
 <p>This situation differs a bit from the prior two with regards to the input data required. Here, it would be useful to connect some external source to the dating app, such as Facebook friends or phone contacts, in order to determine personal connections. Obviously, Alice and Bob desire any information provided to be encrypted.</p>
 <p>This is just a slightly more complex case of the previous example: 1. First, the user (in both cases) obtains some vector <span class="math inline">\(\mathsf{enc}(f_1, f_2, \dots, f_N),\)</span> where each <span class="math inline">\(f_i\)</span> is equal to <span class="math inline">\(1\)</span> if there is a connection or <span class="math inline">\(0\)</span> otherwise; the user would need this data from e.g.&nbsp;Facebook friends or phone contacts. In the Bob case we would subtract the vector from <span class="math inline">\(\mathsf{enc}(1, 1, \dots, 1)\)</span>, and the Alice case would use the vector as-is. 2. Then when the user needs to filter some matching result <span class="math inline">\(\mathsf{enc}{(m_1, m_2, \ldots, m_N)}\)</span> by this flag, they just have to multiply the two vectors to get <span class="math inline">\(\mathsf{enc}{(m_1f_1, m_2f_2, \ldots, m_Nf_N)}\)</span>, which filters out exactly the matches they want.</p>
-</section>
-</section>
-</section>
-<section id="wrapping-up" class="level2" data-number="37.3">
-<h2 data-number="37.3" class="anchored" data-anchor-id="wrapping-up"><span class="header-section-number">37.3</span> Wrapping Up</h2>
-<p>We hope this works serves as both an accessible introduction to FHE and a foundation for a reader’s further exploration. As the demand for privacy-preserving computation continues to grow, we believe FHE has the potential to play an increasingly important role in the future of computing.</p>
 
 
-</section>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<hr>
-<ol>
-<li id="fn1"><p>https://www.researchgate.net/publication/332668112_Privacy-Preserving_User_Profile_Matching_in_Social_Networks<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>https://arxiv.org/abs/2603.26407<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>https://www.researchgate.net/publication/378851486_Private_Verification_in_Multi-stakeholder_Environment_and_its_Application_to_Stable_Matching<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
 </section>
 
 </main> <!-- /main -->
@@ -1336,12 +1306,12 @@ l_A,j=
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./other/logarithm-revisited.html" class="pagination-link" aria-label="Logarithm (Revisited)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Logarithm (Revisited)</span></span>
+      <a href="../conclusion/broader.html" class="pagination-link" aria-label="Further Directions: Broader">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Further Directions: Broader</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./ckks-under-the-hood.html" class="pagination-link" aria-label="CKKS Under The Hood">
+      <a href="../ckks-under-the-hood.html" class="pagination-link" aria-label="CKKS Under The Hood">
         <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">CKKS Under The Hood</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
