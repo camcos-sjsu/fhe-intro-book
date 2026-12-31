@@ -70,7 +70,7 @@ Now that we possess such a vector, we could e.g. use it as a flag (say via multi
 
 Many similar situations may come up in other matching mechanisms (for example, matching applicants and jobs, or students and schools). We can also generalize to bidirectional algorithms (for example, doing something only if Alice likes Bob *and* vice-versa) by multiplying vectors (after suitable transforms).
 
-### Situation 3: Offline Connections
+## Situation 3: Offline Connections
 
 1. Bob had an unfavorable experience dating a coworker, and now he wants to only match with users with *no* personal connection to his life. 
 2. On the other hand, Alice is feeling wary of online strangers and wants her profile only revealed to users she *does* have some personal connection with.
