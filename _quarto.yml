@@ -69,7 +69,7 @@ book:
         - other/shannon-entropy.qmd
         - other/adaptive-division.qmd
         - other/logarithm-revisited.qmd
-    - part: conclusion/intro.qmd.qmd
+    - part: conclusion/intro.qmd
       chapters:
         - conclusion/concrete.qmd
         - conclusion/broader.qmd
