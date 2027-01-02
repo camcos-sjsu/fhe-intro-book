@@ -71,7 +71,7 @@ book:
         - other/logarithm-revisited.qmd
     - part: conclusion/intro.qmd
       chapters:
-        - conclusion/concrete.qmd
+      #  - conclusion/concrete.qmd
         - conclusion/broader.qmd
         - conclusion/dating.qmd
 
