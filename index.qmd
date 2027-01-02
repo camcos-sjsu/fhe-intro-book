@@ -10,3 +10,9 @@ If you would like interactive practice for a stronger intuition on the four basi
 ::: {.callout-tip icon="false" title="**Publishing Tools**"}
 This book was originally created using [quarto](https://quarto.org/), and published using [Github Pages](https://docs.github.com/en/pages). A repository with the raw files of this book is hosted on [Github](https://github.com/camcos-sjsu/fhe-intro-book). Readers and participants in future CAMCOS semesters are welcome to build on this book with their own discoveries.
 :::
+
+::: {.callout-tip icon="false" title="**Downloadable PDF**"}
+For convenience, we offer a PDF version of this text that can be found [here](https://camcos-sjsu.github.io/fhe-intro-book/Introduction-to-FHE-in-CKKS.pdf), or by clicking the PDF icon in the top left corner of this site. The PDF contains the same content as the web version and allows for a continuous scroll as an alternative to page navigation, as well as offline use. 
+
+DISCLAIMER: Please note that the formatting of the PDF version may not be elegant in its current state. Our initial focus has been on the HTML version, and more work needs to be done to ensure the PDF version looks just as nice. 
+:::
