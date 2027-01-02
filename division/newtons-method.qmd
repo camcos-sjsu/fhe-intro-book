@@ -1,4 +1,4 @@
-## Newton's Method
+# Newton's Method
 
 We considered another approach with Newton's method, which finds the roots of a function $f(x)$. In this case, we can find the decimal value of $x^*=\frac{1}{d}$ so that $f(x)=\frac{1}{x}-x^*=0.$ Think of $x^*$ as an unknown decimal that we're looking for.
 
@@ -90,7 +90,7 @@ ggplot(digit_data, aes(iter, digits, color = method, linetype = method)) +
 
 The one catch with Newton's method is that in order to be effective, it has to initially guess reasonably close to the root.
 
-### Guessing a Starting Point
+## Guessing a Starting Point
 
 Naively, one (impossible) approach would be to make some different buckets of $n$ based on powers of $2$:
 
